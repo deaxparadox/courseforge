@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .utils import query_pinecone
 from .schema import (
     AboutMe,
     ChoosingNiche,
@@ -26,6 +27,7 @@ from .schema import (
 from .prompts import (
     about_me_prompt,
     choosing_niche_prompt,
+    choosing_niche_prompt_embedding,
     content_rolls_ideas_prompt,
     content_roll_script_prompt,
     course_structure_prompt,
@@ -66,12 +68,14 @@ async def home():
 async def choosing_niche(
     request: ChoosingNiche
 ):
+    response = query_pinecone(choosing_niche_prompt_embedding)
     result = get_gpt_response(
         choosing_niche_prompt,
         {
             "target_group": request.target_group,
             "problem": request.problem,
-            "benefit": request.benefit
+            "benefit": request.benefit,
+            "embedded_data": response
         }
     )
     result_list = [line.strip() for line in result.split("\n") if line.strip()]

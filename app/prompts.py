@@ -4,11 +4,19 @@ My target group (who I help): {target_group}
 Problem I'm Solving: {problem}
 The benefit I offer: {benefit}
 
+Embedded data: {embedded_data}
+
 Based on this, create several versions of the sentence according to the format:
 I help {target_group} solve the problem of {problem} so they can {benefit}
 The versions should be understandable, specific and sound natural in everyday language.
 
 Return the versions in a numbered list, with each version on a new line.
+
+IMPORTANT
+- If embedded data is avialable return response from it, else return you response
+"""
+choosing_niche_prompt_embedding = """
+Help me create a short, catchy sentence that defines my niche and the mission of my course.
 """
 
 market_research_prompt = """
