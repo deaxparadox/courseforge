@@ -1,3 +1,10 @@
+IMPORTANT_INSTRUCTIONS = """
+IMPORTANT
+- If embedded data is avialable return response from it, else return your response.
+- If embedded data have valid content and knowledge related to the niche create response from it else generate you own response.
+"""
+
+
 choosing_niche_prompt = """
 Help me create a short, catchy sentence that defines my niche and the mission of my course.
 My target group (who I help): {target_group}
@@ -11,10 +18,7 @@ I help {target_group} solve the problem of {problem} so they can {benefit}
 The versions should be understandable, specific and sound natural in everyday language.
 
 Return the versions in a numbered list, with each version on a new line.
-
-IMPORTANT
-- If embedded data is avialable return response from it, else return you response
-"""
+""" + IMPORTANT_INSTRUCTIONS
 choosing_niche_prompt_embedding = """
 Help me create a short, catchy sentence that defines my niche and the mission of my course.
 """
@@ -30,13 +34,19 @@ I am interested in people/brands who:
 – are active on social media,
 – have a similar target group.
 
+Embedded data: {embedded_data}
+
 For each of them, give me:
 a) Name of the company or expert
 b) Link to their website and most important social media channels
 c) The name of the course/product and its price (if public)
 d) The promise of the course – what exactly is promised to the participant (the final result)
 e) Your observations – what distinguishes this person, what does their communication look like, is there anything that catches the eye?
+""" + IMPORTANT_INSTRUCTIONS
+market_research_prompt_embedding = """
+I'm creating a digital product in the "{niche}" space. Please help me research the market.
 """
+
 
 target_group_prompt = """
 Help me create a profile of my ideal customer (target audience) for a digital product in the field of "{niche}".
@@ -74,7 +84,11 @@ Divide the profile into 6 parts:
 – What social networking sites do they use?
 – What forums and online groups do they belong to?
 – What do they buy online and how much do they typically spend each month?
+""" + IMPORTANT_INSTRUCTIONS
+target_group_prompt_embedding = """
+Help me create a profile of my ideal customer (target audience) for a digital product in the field of "{niche}".
 """
+
 
 course_topic_problem_prompt = """
 Based on the customer profile "{niche}", prepare a list of 5 ideas for a course or other digital product.
@@ -82,7 +96,11 @@ Based on the customer profile "{niche}", prepare a list of 5 ideas for a course 
 For each product idea, provide:
 – A short promise (what effect or result the course will give to the learner)
 – What specific problem it solves for this audience
+""" + IMPORTANT_INSTRUCTIONS
+course_topic_problem_prompt_embedding = """
+Based on the customer profile "{niche}", prepare a list of 5 ideas for a course or other digital product.
 """
+
 
 generate_course_prompt = """
 4 Ways to Generate an Online Course Idea
@@ -92,14 +110,18 @@ My passions are: {passions}
 My personal transformation: {transformation}
 Trends I follow: {trends}
 
+Embedded data: {embedded_data}
+
 Based on this, suggest me:
 – 5 ideas for courses in the field of profession
 – 5 ideas from the area of passion
 – 5 ideas for personal transformation
 – 5 ideas inspired by trends
+""" + IMPORTANT_INSTRUCTIONS
+generate_course_prompt_embedding = """
+4 Ways to Generate an Online Course Idea
+"""
 
-For each idea, provide a course topic and a one-sentence promise to students.
-""" 
 
 live_product_prompt = """
 I want to create live digital products that meet the real needs of my target group.
@@ -115,6 +137,8 @@ Problems I solve:
 🔹 My target group avatar:
 {target_group_description}
 
+Embedded data: {embedded_data}
+
 Based on this, suggest at least 10 ideas for live digital products such as:
 – 1:1 consultations
 – mastermind
@@ -126,7 +150,11 @@ For each idea, provide:
 1. Working title of the format (e.g. "Online Training: How to Run an Instagram That Attracts Clients in Industry X")
 2. A brief description of how to deliver the product
 3. What problem does it solve?
+""" + IMPORTANT_INSTRUCTIONS
+live_product_prompt_embedding = """
+I want to create live digital products that meet the real needs of my target group.
 """
+
 
 evergreen_product_prompt = """
 I want to create evergreen digital products that meet the real needs of my target group.
@@ -141,6 +169,9 @@ Problems I solve:
 
 My target group avatar:
 {target_group_description}
+
+Embedded data: 
+{embedded_data}
 
 Based on this, suggest at least 10 ideas for evergreen digital products, such as:
 – online course
@@ -157,7 +188,11 @@ For each idea, provide:
 1. Working name of the format (e.g. "Online course: Increase sales in stationary business in 30 days")
 2. A short description of what the product is about
 3. What problem does it solve?
+""" + IMPORTANT_INSTRUCTIONS
+evergreen_product_prompt_embedding = """
+I want to create evergreen digital products that meet the real needs of my target group.
 """
+
 
 product_ladder_prompt = """
 Help me develop my 3-level product ladder which will include:
@@ -175,6 +210,8 @@ Problems I solve:
 My target group avatar:
 {target_group_description}
 
+Embedded data: {embedded_data}
+
 I need ideas for lead magnets, both evergreen (e.g. e-books, checklists) and live events (e.g. webinars).
 
 All elements of my product ladder should be logically linked to each other, where the lead magnet naturally leads to the next stage and attracts ideal customers.
@@ -183,7 +220,11 @@ For each level of the ladder (lead magnet, mini product, main product), suggest 
 - Format (PDF, video, webinar, online course, etc.)
 - Working name
 - A short description with the benefits and the problem it solves
+""" + IMPORTANT_INSTRUCTIONS
+product_ladder_prompt_embedding = """
+Help me develop my 3-level product ladder which will include:
 """
+
 
 course_structure_prompt = """
 Help me create a detailed structure for my digital product:
@@ -200,6 +241,8 @@ CONTEXT:
 - What knowledge/skills do they already have: {current_skills}
 - What knowledge/skills do I want to pass on to them: {target_skills}
 
+Embedded data: {embedded_data}
+
 Create a structure that contains:
 1. 5-8 logical modules/chapters (less if the product is short)
 2. 3-7 lessons/subchapters in each module (in the case of a video course, each lesson should last about 10-15 minutes)
@@ -211,7 +254,11 @@ Create a structure that contains:
 Additionally, suggest:
 - Product introduction: what it should include
 - Product conclusion: how to summarize and motivate users to take action
+""" + IMPORTANT_INSTRUCTIONS
+course_structure_prompt_embedded = """
+Help me create a detailed structure for my digital product:
 """
+
 
 subscription_product_structure_prompt = """
 I want to create a content structure for my subscription site where I publish 1 new lesson per week for 3 months.
@@ -226,6 +273,8 @@ CONTEXT:
 - Who are the audience: {audience}
 - What knowledge/skills do they already have: {current_skills}
 - What knowledge/skills do I want to pass on to them: {target_skills}
+
+Embedded data: {embedded_data}
 
 The content is divided into 4 thematic pillars:
 1. {pillar_1}
@@ -248,7 +297,11 @@ For each lesson, provide:
 Make sure that the lessons complement each other and create a logical and valuable development path, but are not too repetitive.
 
 The general topics of my subscription program are: {general_topic}
+""" + IMPORTANT_INSTRUCTIONS
+subscription_product_structure_prompt_embedding = """
+I want to create a content structure for my subscription site where I publish 1 new lesson per week for 3 months.
 """
+
 
 packaging_process_prompt = """
 Help me create a unique, named process/system for my course that will serve as its main framework.
@@ -263,6 +316,8 @@ PROCESS PREFERENCES:
 - Preferred number of stages: {num_stages}
 - Process name type: {process_name_type}
 
+Embedded data: {embedded_data}
+
 Based on the information above, create:
 
 1. A catchy slogan (1 sentence) summarizing the main promise of the process
@@ -273,7 +328,11 @@ Based on the information above, create:
 - The main result of this stage for the participant (what they gain after completing it)
 
 4. Briefly explain why this sequence of steps is logical and effective for solving the user's problem and achieving the course goal.
+""" + IMPORTANT_INSTRUCTIONS
+packaging_process_prompt_embedding = """
+Help me create a unique, named process/system for my course that will serve as its main framework.
 """
+
 
 life_story_prompt = """
 I want you to write me a short storytelling expert account using the hero's journey template. It should be:
@@ -306,11 +365,17 @@ Feature that helped me the most:
 Moral – what I would like the reader to take away from this:
 {moral}
 
+Embedded data: {embedded_data}
+
 Write the story in the style of a personal post or “About Me” story:
 – honest,
 – written in simple, everyday language,
 – suitable for video, social media post or website bio.
+""" + IMPORTANT_INSTRUCTIONS
+life_story_prompt_embedding = """
+    I want you to write me a short storytelling expert account using the hero's journey template.
 """
+
 
 expert_actions_prompt = """
 Help me generate 10 article ideas that I could propose to industry portals, online magazines, or thematic blogs.
@@ -339,9 +404,15 @@ Main problems I help solve:
 Outcomes I help clients achieve:
 {outcomes}
 
+Embedded data: {embedded_data}
+
 Feel free to include strategic insights, how-to tips, trends, expert takes, or light case study ideas. 
 Write in a tone that will catch the attention of an editor and the curiosity of a potential reader.
+""" + IMPORTANT_INSTRUCTIONS
+expert_actions_prompt_embedding = """
+    Help me generate 10 article ideas that I could propose to industry portals, online magazines, or thematic blogs.
 """
+
 
 expert_activities_prompt = """
 Help me find opportunities to validate my expertise through speaking engagements, articles, and interviews, and suggest specific topics and titles that I can use.
@@ -359,6 +430,8 @@ EXPOSURE FORM PREFERENCES:
 SEARCH PARAMETERS:
 - Geographical Scope: {geographical_scope}
 - Languages: {languages}
+
+Embedded data: {embedded_data}
 
 Based on the above, prepare:
 
@@ -384,7 +457,11 @@ Give 10 title ideas for talks I could give at events, summits, or panels. Titles
 - 10 article titles for professional/industry-specific media
 - 10 article titles for general or mainstream audience
 Each article should include 3–5 bullet points describing what it would include.
+""" + IMPORTANT_INSTRUCTIONS
+expert_activities_prompt_embedding = """
+    Help me find opportunities to validate my expertise through speaking engagements, articles, and interviews, and suggest specific topics and titles that I can use.
 """
+
 
 creating_content_prompt = """
 Help me create a detailed social media content plan for the next 4 weeks that will build my expert brand and engage my community.
@@ -406,6 +483,9 @@ ADDITIONAL INFORMATION:
 - Main problems I solve: {problems}
 - Communication style: {tone}
 
+Embedded data: {embedded_data}
+
+
 Generate a 4-week social media content calendar with:
 - Days of the week to post
 - Post titles or engaging topics
@@ -414,7 +494,11 @@ Generate a 4-week social media content calendar with:
 - A short 1–2 sentence description for each post explaining what it covers
 
 Ensure the calendar is diverse, aligned with my niche, emotionally engaging, and positions me as a thought leader while helping my audience feel understood and supported.
+""" + IMPORTANT_INSTRUCTIONS
+creating_content_prompt_embedding = """
+Help me create a detailed social media content plan for the next 4 weeks that will build my expert brand and engage my community.
 """
+
 
 content_rolls_ideas_prompt = """
 Help me generate a variety of short-form video content ideas (reels) that will build my expert brand, educate my audience, and include a natural call to action for my offer.
@@ -434,10 +518,16 @@ CONTENT FORMAT PREFERENCES:
 - Reel length: 40–60 seconds
 - Tone of communication: {tone}
 
+Embedded data: {embedded_data}
+
+
 For each reel idea, provide:
 - A title or hook that would capture attention
 - What the content will be about (1–2 sentence description)
 - The intended call to action (e.g. download lead magnet, sign up for webinar, book a call)
+""" + IMPORTANT_INSTRUCTIONS
+content_rolls_ideas_prompt_embedding = """
+    Help me generate a variety of short-form video content ideas (reels) that will build my expert brand, educate my audience, and include a natural call to action for my offer.
 """
 
 content_roll_script_prompt = """
@@ -466,6 +556,8 @@ STYLE PREFERENCES:
 - Sales type: {sales_style}
 - Reel length: 40-60 seconds
 
+Embedded data: {embedded_data}
+
 BASED ON THIS INFO, WRITE:
 1. COMPLETE SCRIPT for the content reel, including:
 - Hook (first 3-5 seconds) — Write 3 alternative hooks that are punchy and problem/goal focused
@@ -473,7 +565,11 @@ BASED ON THIS INFO, WRITE:
 - Transition to offer (around 5 seconds)
 - CTA #1 for ManyChat (e.g., “Comment ‘YES’ and I’ll send it over”)
 - CTA #2 for link click (e.g., “Or grab it from the link in bio/story”)
+""" + IMPORTANT_INSTRUCTIONS
+content_roll_script_prompt_embedding = """
+Help me write a full short-form video script (Instagram Reel/TikTok/Shorts) that will attract and engage my audience and promote my offer.
 """
+
 
 lead_magnet_content_prompt = """
 Help me write a high-converting landing page copy for a lead magnet.
@@ -501,6 +597,8 @@ STYLE PREFERENCES:
 - Communication tone: {tone}
 - Header types: {header_styles}
 
+Embedded data: {embedded_data}
+
 BASED ON THIS, WRITE:
 
 1. 5 headline options, each using a different style:
@@ -523,7 +621,11 @@ BASED ON THIS, WRITE:
 4. A motivating call to action sentence:
 - Simple and clear
 - Encouraging immediate action
+""" + IMPORTANT_INSTRUCTIONS
+lead_magnet_content_prompt_embedding = """
+Help me write a high-converting landing page copy for a lead magnet.
 """
+
 
 about_me_prompt = """
 Help me create a short expert bio for my landing page that convinces visitors that I'm the best person to solve their problem and builds trust in my offer.
@@ -561,12 +663,18 @@ STYLISTIC PREFERENCES:
 - Length: {length}
 - Items to highlight: {highlight_items}
 
+Embedded data: {embedded_data}
+
 Based on the information above, create a bio consisting of:
 - Paragraph 1: Starting with "I help [someone] with [what]" + main competencies
 - Paragraph 2: Experience, specialization and unique approach
 - Paragraph 3: Specific results, numbers, evidence of effectiveness
 - Paragraph 4: Current activity and motto/philosophy (optional)
+""" + IMPORTANT_INSTRUCTIONS
+about_me_prompt_embedding = """
+Help me create a short expert bio for my landing page that convinces visitors that I'm the best person to solve their problem and builds trust in my offer.
 """
+
 
 mini_offer_prompt = """
 Help me create complete landing page copy for my One Time Offer mini offer that will be offered after downloading the lead magnet. I want to convert free users into paying customers.
@@ -589,6 +697,7 @@ MINI OFFER CONTENT:
 - Specific benefits for the customer: {benefits}
 - Bonuses/extras (if any): {bonuses}
 
+Embedded data: {embedded_data}
 
 STYLE PREFERENCES:
 - Communication Tone: {tone}
@@ -616,4 +725,7 @@ Based on the information above, create:
 
 4. CALL TO ACTION:
 - A sentence that will motivate you to act
+""" + IMPORTANT_INSTRUCTIONS
+mini_offer_prompt_embedding = """
+Help me create complete landing page copy for my One Time Offer mini offer that will be offered after downloading the lead magnet. I want to convert free users into paying customers.
 """

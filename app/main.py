@@ -23,29 +23,50 @@ from .schema import (
     PackagingProcess,
     ProductLadder,
     SubscriptionProductStructure,
-    TargetGroup)
+    TargetGroup
+)
 from .prompts import (
     about_me_prompt,
+    about_me_prompt_embedding,
     choosing_niche_prompt,
     choosing_niche_prompt_embedding,
     content_rolls_ideas_prompt,
+    content_rolls_ideas_prompt_embedding,
     content_roll_script_prompt,
+    content_roll_script_prompt_embedding,
     course_structure_prompt,
+    course_structure_prompt_embedded,
     course_topic_problem_prompt,
+    course_topic_problem_prompt_embedding,
     creating_content_prompt,
+    creating_content_prompt_embedding,
     evergreen_product_prompt,
+    evergreen_product_prompt_embedding,
     expert_actions_prompt,
+    expert_actions_prompt_embedding,
     expert_activities_prompt,
+    expert_activities_prompt_embedding,
     generate_course_prompt,
+    generate_course_prompt_embedding,
     lead_magnet_content_prompt,
+    lead_magnet_content_prompt_embedding,
     life_story_prompt,
+    life_story_prompt_embedding,
     live_product_prompt,
+    live_product_prompt_embedding,
     market_research_prompt,
+    market_research_prompt_embedding,
     mini_offer_prompt,
+    mini_offer_prompt_embedding,
     packaging_process_prompt,
+    packaging_process_prompt_embedding,
     product_ladder_prompt,
+    product_ladder_prompt_embedding,
     subscription_product_structure_prompt,
-    target_group_prompt)
+    subscription_product_structure_prompt_embedding,
+    target_group_prompt,
+    target_group_prompt_embedding
+)
 from .utils import get_gpt_response
 
 app = FastAPI()
@@ -84,58 +105,79 @@ async def choosing_niche(
 
 @app.post("/module1/market-research")
 async def market_research(request: MarketResearch):
-    result = get_gpt_response(market_research_prompt, {"niche": request.niche})
+    response = query_pinecone(market_research_prompt_embedding.format(request.niche))
+    result = get_gpt_response(
+        market_research_prompt, 
+        {
+            "niche": request.niche,
+            "embedded_data": response
+        }
+    )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module1/target-group")
 async def target_group(
     request: TargetGroup,
 ):
+    response = query_pinecone(target_group_prompt_embedding.format(request.niche))
     result = get_gpt_response(
         target_group_prompt,
         {
-            "niche": request.niche
+            "niche": request.niche,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module1/course-topic")
 async def course_topic(
     request: CourseTopic
 ):
+    response = query_pinecone(course_topic_problem_prompt_embedding.format(request.niche))
     result = get_gpt_response(
         course_topic_problem_prompt,
         {
-            "niche": request.niche
+            "niche": request.niche,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module1/generate-course")
 async def generate_course(
     request: GenerateCourse
 ):
+    response = query_pinecone(generate_course_prompt_embedding)
     result = get_gpt_response(
         generate_course_prompt,
         {
             "profession": request.profession,
             "passions": request.passions,
             "transformation": request.transformation,
-            "trends": request.trends
+            "trends": request.trends,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module2/live-product-ideas")
 async def live_product(
     request: LiveProduct
 ):
+    response = query_pinecone(
+        live_product_prompt_embedding
+    )
     result = get_gpt_response(
         live_product_prompt,
         {
             "niche": request.niche,
             "problems_list": request.problems_list,
-            "target_group_description": request.target_group_description
+            "target_group_description": request.target_group_description,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -145,34 +187,47 @@ async def live_product(
 async def evergreen_product(
     request: EvergreenProduct
 ):
+    response = query_pinecone(
+        evergreen_product_prompt_embedding
+    )
     result = get_gpt_response(
         evergreen_product_prompt,
         {
             "niche": request.niche,
             "problems_list": request.problems_list,
-            "target_group_description": request.target_group_description
+            "target_group_description": request.target_group_description,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module2/product-ladder")
 async def product_ladder(
     request: ProductLadder
 ):
+    response = query_pinecone(
+        product_ladder_prompt_embedding
+    )
     result = get_gpt_response(
         product_ladder_prompt,
         {
             "niche": request.niche,
             "problems_list": request.problems_list,
-            "target_group_description": request.target_group_description
+            "target_group_description": request.target_group_description,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module2/course-structure")
 async def course_structure(
     request: CourseStructure
 ):
+    response = query_pinecone(
+        course_structure_prompt_embedded
+    )
     result = get_gpt_response(
         course_structure_prompt,
         {
@@ -183,7 +238,8 @@ async def course_structure(
             "main_problem": request.main_problem,
             "audience": request.audience,
             "current_skills": request.current_skills,
-            "target_skills": request.target_skills
+            "target_skills": request.target_skills,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -192,6 +248,7 @@ async def course_structure(
 async def subscription_product_structure(
     request: SubscriptionProductStructure
 ):
+    response = query_pinecone(subscription_product_structure_prompt_embedding)
     result = get_gpt_response(
         subscription_product_structure_prompt,
         {
@@ -206,7 +263,8 @@ async def subscription_product_structure(
             "pillar_2": request.pillar_2,
             "pillar_3": request.pillar_3,
             "pillar_4": request.pillar_4,
-            "general_topic": request.general_topic
+            "general_topic": request.general_topic,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -215,6 +273,7 @@ async def subscription_product_structure(
 async def packaging_process(
     request: PackagingProcess
 ):
+    response = query_pinecone(packaging_process_prompt_embedding)
     result = get_gpt_response(
         packaging_process_prompt,
         {
@@ -223,7 +282,8 @@ async def packaging_process(
             "main_problem": request.main_problem,
             "target_outcome": request.target_outcome,
             "num_stages": request.num_stages,
-            "process_name_type": request.process_name_type
+            "process_name_type": request.process_name_type,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -232,6 +292,7 @@ async def packaging_process(
 async def life_story(
     request: LifeStory
 ):
+    response = query_pinecone(life_story_prompt_embedding)
     result = get_gpt_response(
         life_story_prompt,
         {
@@ -241,7 +302,8 @@ async def life_story(
             "path": request.path,
             "result": request.result,
             "key_trait": request.key_trait,
-            "moral": request.moral
+            "moral": request.moral,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -250,13 +312,15 @@ async def life_story(
 async def expert_actions(
     request: ExpertActions
 ):
+    response = query_pinecone(expert_actions_prompt_embedding)
     result = get_gpt_response(
         expert_actions_prompt,
         {
             "niche": request.niche,
             "target_group": request.target_group,
             "problems": request.problems,
-            "outcomes": request.outcomes
+            "outcomes": request.outcomes,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -265,6 +329,7 @@ async def expert_actions(
 async def expert_activities(
     request: ExpertActivities
 ):
+    response = query_pinecone(expert_activities_prompt_embedding)
     result = get_gpt_response(
         expert_activities_prompt,
         {
@@ -275,7 +340,8 @@ async def expert_activities(
             "problems": request.problems,
             "exposure_forms": request.exposure_forms,
             "geographical_scope": request.geographical_scope,
-            "languages": request.languages
+            "languages": request.languages,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -284,6 +350,7 @@ async def expert_activities(
 async def creating_content(
     request: CreatingContent
 ):
+    response = query_pinecone(creating_content_prompt_embedding)
     result = get_gpt_response(
         creating_content_prompt,
         {
@@ -295,7 +362,8 @@ async def creating_content(
             "categories": request.categories,
             "expertise": request.expertise,
             "problems": request.problems,
-            "tone": request.tone
+            "tone": request.tone,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -304,6 +372,7 @@ async def creating_content(
 async def content_rolls_ideas(
     request: ContentRollsIdeas
 ):
+    response = query_pinecone(content_rolls_ideas_prompt_embedding)
     result = get_gpt_response(
         content_rolls_ideas_prompt,
         {
@@ -314,7 +383,8 @@ async def content_rolls_ideas(
             "offer_type": request.offer_type,
             "offer_title": request.offer_title,
             "reel_types": request.reel_types,
-            "tone": request.tone
+            "tone": request.tone,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -323,6 +393,7 @@ async def content_rolls_ideas(
 async def content_roll_script(
     request: ContentRollScript
 ):
+    response = query_pinecone(content_roll_script_prompt_embedding)
     result = get_gpt_response(
         content_roll_script_prompt,
         {
@@ -339,7 +410,8 @@ async def content_roll_script(
             "reel_tips": request.reel_tips,
             "expertise": request.expertise,
             "tone": request.tone,
-            "sales_style": request.sales_style
+            "sales_style": request.sales_style,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -348,6 +420,7 @@ async def content_roll_script(
 async def lead_magnet_content(
     request: LeadMagnetContent
 ):
+    response = query_pinecone(lead_magnet_content_prompt_embedding)
     result = get_gpt_response(
         lead_magnet_content_prompt,
         {
@@ -365,7 +438,8 @@ async def lead_magnet_content(
             "benefits": request.benefits,
             "includes_tools": request.includes_tools,
             "tone": request.tone,
-            "header_styles": request.header_styles
+            "header_styles": request.header_styles,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -374,6 +448,7 @@ async def lead_magnet_content(
 async def about_me(
     request: AboutMe
 ):
+    response = query_pinecone(about_me_prompt_embedding)
     result = get_gpt_response(
         about_me_prompt,
         {
@@ -399,7 +474,8 @@ async def about_me(
             "tone": request.tone,
             "perspective": request.perspective,
             "length": request.length,
-            "highlight_items": request.highlight_items
+            "highlight_items": request.highlight_items,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
@@ -408,6 +484,7 @@ async def about_me(
 async def mini_offer(
     request: MiniOffer
 ):
+    response = query_pinecone(mini_offer_prompt_embedding)
     result = get_gpt_response(
         mini_offer_prompt,
         {
@@ -423,7 +500,8 @@ async def mini_offer(
             "benefits": request.benefits,
             "bonuses": request.bonuses,
             "tone": request.tone,
-            "sales_style": request.sales_style
+            "sales_style": request.sales_style,
+            "embedded_data": response
         }
     )
     return JSONResponse(content={"result": result})
