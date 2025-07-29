@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .utils import query_pinecone
 from .schema import (
@@ -70,14 +71,25 @@ from .prompts import (
 from .utils import get_gpt_response
 
 app = FastAPI()
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Range", "Content-Length", "Accept-Ranges"]  # Important for range requests
 )
+app.mount(
+    "/static",
+    StaticFiles(
+        directory='static',
+        check_dir=True,
+        html=True
+    ),
+    name='static'
+)
+
+
 
 @app.get("/", response_class=JSONResponse)
 async def home():
@@ -105,7 +117,8 @@ async def choosing_niche(
 
 @app.post("/module1/market-research")
 async def market_research(request: MarketResearch):
-    response = query_pinecone(market_research_prompt_embedding.format(request.niche))
+    print("########################", request.niche)
+    response = query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
     result = get_gpt_response(
         market_research_prompt, 
         {
