@@ -20,12 +20,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
     title: "II. Course Creation Accelerator",
     count: 6,
     children: [
-      "Live Product iDEAS",
-      "Evergreen",
-      "Product Ladder",
-      "Course Structure",
-      "Subscription Product",
-      "Packaging Process"
+      "Types of live online product",
+      "Types of evergreen internet product",
+      "product ladder",
+      "Course structure outline",
+      "How to create a structure for a subscription website",
+      "Packaging in the process"
     ],
   },
   {
@@ -33,8 +33,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
     title: "III. Expert Positioning Formula",
     count: 4,
     children: [
-      "Expert Avatar - Life Story",
-      "3 expert actions - articles",
+      "Expert Avatar",
+      "3 expert actions",
       "3 expert activities - articles, offline appearances, interviews",
       "Creating content a month in advance"
       
@@ -45,11 +45,11 @@ import { useNavigate, useLocation } from 'react-router-dom';
     title: "IV. Magnetic Marketing System",
     count: 5,
     children: [
-      "Ideas for content rolls",
-      "Script for the content roll",
-      "Content for lead magnet page",
-      "Text ABOUT YOU on the landing page",
-      "Mini offer - product ideas + headline and benefits"
+      "A series of factual films",
+      "A series of factual films",
+      "Lead Magnet",
+      "Marketing Funnel Basics",
+      "Preminum offer"
     ]
   }
 ];

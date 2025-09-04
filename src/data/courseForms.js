@@ -21,22 +21,22 @@ export const courseForms = {
     { label: "Your Personal Transformation:", name: "personalTransformation", type: "text" },
     { label: "Trends You Follow:", name: "trends", type: "text" }
   ],
-  "Live Product iDEAS": [
+  "Types of live online product": [
     { label: "Niche:", name: "niche", type: "text" },
     { label: "Problem to Solve:", name: "problems_list", type: "text" },
     { label: "Target Group Description:", name: "target_group_description", type: "text" }
   ],
-  "Evergreen": [
+  "Types of evergreen internet product": [
     { label: "Niche:", name: "niche", type: "text" },
     { label: "Problem to Solve:", name: "problems_list", type: "text" },
     { label: "Target Group Description:", name: "target_group_description", type: "text" }
   ],
-  "Product Ladder":[
+  "product ladder":[
     { label: "Niche:", name: "niche", type: "text" },
     { label: "Problem to Solve:", name: "problems_list", type: "text" },
     { label: "Target Group Description:", name: "target_group_description", type: "text" }
   ],
-  "Course Structure": [
+  "Course structure outline": [
     { label: "Product Type:", name: "productType", type: "text" },
     { label: "Product Title:", name: "productTitle", type: "text" },
     { label: "Product Promise:", name: "keyPromise", type: "text" },
@@ -46,7 +46,7 @@ export const courseForms = {
     { label: "Current Product Level:", name: "currentSkills", type: "text" },
     { label: "Target Product Level:", name: "targetSkills", type: "text" }
   ],
-  "Subscription Product": [
+  "How to create a structure for a subscription website": [
     { label: "Product Title:", name: "productTitle", type: "text" },
     { label: "Key Promise:", name: "keyPromise", type: "text" },
     { label: "Niche:", name: "niche", type: "text" },
@@ -60,7 +60,7 @@ export const courseForms = {
     { label: "Pillar 4 – Enter Subject:", name: "pillar4", type: "text" },
     { label: "General Topic:", name: "generalTopic", type: "text" }
   ],
-  "Packaging Process": [
+  "Packaging in the process": [
     { label: "Course Title:", name: "courseTitle", type: "text" },
     { label: "Niche:", name: "niche", type: "text" },
     { label: "Main Problem:", name: "mainProblem", type: "text" },
@@ -68,7 +68,7 @@ export const courseForms = {
     { label: "Number of Stages:", name: "numStages", type: "number" },
     { label: "Process Name Type:", name: "processNameType", type: "text" }
   ],
-  "Expert Avatar - Life Story": [
+  "Expert Avatar": [
     { label: "Starting Point:", name: "starting_point", type: "text" },
     { label: "Problem:", name: "problem", type: "text" },
     { label: "Breakthrough:", name: "breakthrough", type: "text" },
@@ -77,13 +77,13 @@ export const courseForms = {
     { label: "Key Trait:", name: "key_trait", type: "text" },
     { label: "Moral:", name: "moral", type: "text" }
   ],
-  "Expert Actions - Articles": [
+  "3 expert actions": [
     { label: "My brand's niche and theme:", name: "brandNicheTheme", type: "text" },
     { label: "Target group (avatar):", name: "targetGroup", type: "text" },
     { label: "Problems I help solve:", name: "problemsSolved", type: "text" },
     { label: "What effects do I help you achieve:", name: "effectsAchieved", type: "text" }
   ],
-  "Expert Activities - Articles, Offline Appearances, Interviews": [
+  "3 expert activities - articles, offline appearances, interviews": [
     { label: "Primary field/niche:", name: "primaryFieldNiche", type: "text" },
     { label: "Experience and achievements:", name: "experienceAchievements", type: "text" },
     { label: "Unique approach/methodology:", name: "uniqueApproach", type: "text" },
@@ -93,7 +93,7 @@ export const courseForms = {
     { label: "Geographical Scope:", name: "geographicalScope", type: "text" },
     { label: "Languages:", name: "languages", type: "text" }
   ],
-  "Creating Content a Month in Advance": [
+  "Creating content a month in advance": [
     { label: "Target Platform:", name: "targetPlatform", type: "text" },
     { label: "Posting frequency:", name: "postingFrequency", type: "text" },
     { label: "Main topic/niche:", name: "mainTopicNiche", type: "text" },
@@ -104,7 +104,7 @@ export const courseForms = {
     { label: "Problems you solve:", name: "problems", type: "text" },
     { label: "Content tone:", name: "tone", type: "text" }
   ],
-  "Ideas for content rolls": [
+  "A series of factual films": [
     { label: "Your Niche:", name: "niche", type: "text" },
     { label: "Target Audience:", name: "audience", type: "text" },
     { label: "Main Problems You Solve:", name: "problems", type: "text" },
@@ -114,7 +114,7 @@ export const courseForms = {
     { label: "Reel Types:", name: "reel_types", type: "text" },
     { label: "Content Tone:", name: "tone", type: "text" }
   ],
-  "Script for the content roll": [
+  "A series of factual films": [
     { label: "Your Niche:", name: "niche", type: "text" },
     { label: "Offer Type:", name: "offer_type", type: "text" },
     { label: "Offer Title:", name: "offer_title", type: "text" },
@@ -130,7 +130,7 @@ export const courseForms = {
     { label: "Tone:", name: "tone", type: "text" },
     { label: "Sales Style:", name: "sales_style", type: "text" }
   ],
-  "Content for lead magnet page": [
+  "Lead Magnet": [
     { label: "Lead Magnet Type:", name: "lead_magnet_type", type: "text" },
     { label: "Lead Magnet Title:", name: "lead_magnet_title", type: "text" },
     { label: "Topic:", name: "topic", type: "text" },
@@ -147,7 +147,7 @@ export const courseForms = {
     { label: "Tone:", name: "tone", type: "text" },
     { label: "Header Style:", name: "header_style", type: "text" }
   ],
-  "Text ABOUT YOU on the landing page": [
+  "Marketing Funnel Basics": [
     { label: "Name & Surname:", name: "name_surname", type: "text" },
     { label: "Specialization:", name: "specialization", type: "text" },
     { label: "Target Group:", name: "target_group", type: "text" },
@@ -172,7 +172,7 @@ export const courseForms = {
     { label: "Length:", name: "length", type: "text" },
     { label: "Highlight Items:", name: "highlight_items", type: "text" }
   ],
-  "Mini offer - product ideas + headline and benefits": [
+  "Preminum offer": [
     { label: "Mini Offer Type:", name: "mini_offer_type", type: "text" },
     { label: "Mini Offer Title:", name: "mini_offer_title", type: "text" },
     { label: "Niche:", name: "niche", type: "text" },

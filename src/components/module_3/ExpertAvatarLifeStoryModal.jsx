@@ -5,7 +5,7 @@ import toast, { Toaster } from 'react-hot-toast';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const ExpertAvatarLifeStoryModal = ({ onClose }) => {
-  const formConfig = courseForms['Expert Avatar - Life Story'] || [];
+  const formConfig = courseForms['Expert Avatar'] || [];
   const [formData, setFormData] = useState({});
   const [apiResponse, setApiResponse] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -62,7 +62,7 @@ export const ExpertAvatarLifeStoryModal = ({ onClose }) => {
     <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[450px] bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
       <Toaster position="top-right" />
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
-        <h2 className="text-[15px] font-bold text-white">Expert Avatar - Life Story</h2>
+        <h2 className="text-[15px] font-bold text-white">Expert Avatar</h2>
         <button
           className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
           onClick={onClose}

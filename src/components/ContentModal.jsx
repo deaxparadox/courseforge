@@ -83,7 +83,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
         trends: formData.trends,
       };
     } else if (heading === 'Target Group') {
-      url = `http://116.202.210.102:8111/module1/target-group`;
+      url = `${API_BASE_URL}/module1/target-group`;
       payload = {
         niche: formData.niche,
       };
@@ -139,7 +139,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
     }
   };
 
-  if (heading === '3 expert actions - articles') {
+  if (heading === '3 expert actions') {
     return <ExpertActionsArticlesModal onClose={onClose} />;
   }
 
