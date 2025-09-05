@@ -1,6 +1,10 @@
 from pydantic import BaseModel
 
 
+class QuestionBase(BaseModel):
+    question: str
+
+
 class ChoosingNiche(BaseModel):
     target_group: str
     problem: str
@@ -187,3 +191,7 @@ class MiniOffer(BaseModel):
     bonuses: str
     tone: str
     sales_style: str
+    
+    
+class UserRegisterBase(BaseModel):
+    email: str

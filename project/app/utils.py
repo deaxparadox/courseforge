@@ -12,11 +12,28 @@ from .clients import (
 )
 
 
-def get_gpt_response(prompt_template: str, placeholders: dict) -> str:
-    prompt = prompt_template.format(**placeholders)
+def get_gpt_response(
+    *, 
+    prompt_template: str | None = None, 
+    placeholders: dict | None = None, 
+    question: str | None = None,
+    system_prompt: str | None = None
+) -> str:
+    if prompt_template and placeholders:
+        prompt = prompt_template.format(**placeholders)
+        messages = [{"role": "system", "content": prompt}]
+    if question:
+        if system_prompt:
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": question}
+            ]    
+        else:
+            messages = [{"role": "user", "content": question}]    
+        
     response = client_openrouter.chat.completions.create(
         model="gpt-4",
-        messages=[{"role": "system", "content": prompt}],
+        messages=messages
     )
     return response.choices[0].message.content 
 

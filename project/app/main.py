@@ -1,8 +1,20 @@
-from fastapi import FastAPI
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from fastapi import (
+    Depends, 
+    FastAPI,
+    status
+)
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 
+from .database import get_db
+from .models import (
+    Messages,
+    Users
+)
 from .utils import query_pinecone
 from .schema import (
     AboutMe,
@@ -23,12 +35,15 @@ from .schema import (
     MiniOffer,
     PackagingProcess,
     ProductLadder,
+    QuestionBase,
     SubscriptionProductStructure,
-    TargetGroup
+    TargetGroup,
+    UserRegisterBase
 )
 from .prompts import (
     about_me_prompt,
     about_me_prompt_embedding,
+    chatbot_prompt,
     choosing_niche_prompt,
     choosing_niche_prompt_embedding,
     content_rolls_ideas_prompt,
@@ -90,12 +105,32 @@ app.mount(
 )
 
 
-
 @app.get("/", response_class=JSONResponse)
 async def home():
-    return JSONResponse(content={
-        "message": "Welcome to the Course Creation Assistant API"}, status_code=200
+    return JSONResponse(
+        content={"message": "Welcome to the Course Creation Assistant API"}, status_code=200
     )
+
+
+@app.post('/register')
+async def register_user(register_base: UserRegisterBase, session: Session = Depends(get_db)):
+    results = session.query(Users).filter_by(email=register_base.email).exists()
+    if results:
+        return JSONResponse(content={"error": "User already exists"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    user = Users(email=register_base.email)
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return JSONResponse(content={"message": "User registered successfully"}, status=status.HTTP_202_ACCEPTED)
+    
+    
+@app.post('/chat', response_class=JSONResponse)
+async def chat_now(question_base: QuestionBase):
+    result = get_gpt_response(question=question_base.question, system_prompt=chatbot_prompt)
+    result_list = [line.strip() for line in result.split("\n") if line.strip()]
+    return JSONResponse(content={"result": result_list}, status_code=200) 
+
 
 @app.post("/module1/choosing-niche")
 async def choosing_niche(
