@@ -18,14 +18,61 @@ import { ScriptContentRollModal } from './module_4/ScriptContentRollModal';
 import { LeadMagnetPageModal } from './module_4/LeadMagnetPageModal';
 import { AboutYouLandingPageModal } from './module_4/AboutYouLandingPageModal';
 import { MiniOfferModal } from './module_4/MiniOfferModal';
+import Chat from './Chat';
 
 const DashboardLayout = () => {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
-  const selectedTitle = params.get('title') || '';
+  // Remove local selectedTitle, use state for external value
+  const [selectedTitle, setSelectedTitle] = useState('');
+  // const selectedTitle = params.get('title') || '';
+  const lastParam = location.pathname.split("/").filter(Boolean).pop();
   const [modalOpen, setModalOpen] = useState(false);
   // Track if Choosing a Niche is completed
   const [nicheCompleted, setNicheCompleted] = useState(!!localStorage.getItem('response_Choosing a Niche'));
+
+  
+  //Listen for postMessage from parent (WordPress)
+  useEffect(() => {
+    function handleMessage(event) {
+      if (event.data && event.data.type === 'sidebarSelect') {
+        console.log('Received postMessage event:', event.data);
+        setSelectedTitle(event.data.value || '');
+        setModalOpen(true);
+      }
+    }
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
+
+  // // Auto-open modal when selectedTitle changes (for URL-based navigation)
+  useEffect(() => {
+    console.log('selectedTitle updated:', selectedTitle);
+    if (selectedTitle && !modalOpen) {
+      setModalOpen(true);
+    }
+  }, [selectedTitle, modalOpen]);
+
+  // // NEW: Check for initial state on app load
+  useEffect(() => {
+    // Check if we're in an iframe
+    if (window.parent !== window) {
+      // We're in an iframe, try to get initial state from parent
+      console.log('App loaded in iframe, requesting initial state...');
+      
+      // Request initial state from parent
+      window.parent.postMessage({ type: 'requestInitialState' }, '*');
+      
+      // Also try to extract from URL if available
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTitle = urlParams.get('title');
+      if (urlTitle) {
+        console.log('Found title in URL:', urlTitle);
+        setSelectedTitle(urlTitle);
+        setModalOpen(true);
+      }
+    }
+  }, []);
 
   // Keep in sync with localStorage (in case of manual clear, etc.)
   useEffect(() => {
@@ -36,21 +83,22 @@ const DashboardLayout = () => {
 
   return (
     <div className='flex flex-col h-screen'>
-      <Navbar />
+      {/* <Navbar /> */}
       <div className='flex flex-1'>
-        <Sidebar nicheCompleted={nicheCompleted} />
+        {/* <Sidebar nicheCompleted={nicheCompleted} /> */}
         <div className='flex-1'>
           <ContentArea selectedTitle={selectedTitle} />
         </div>
       </div>
       {modalOpen && (
         <div className="fixed bottom-20 right-6 z-50">
-          {selectedTitle === 'Live Product iDEAS' ? (
+          {selectedTitle==='wow-courses-formula-3'?(<Chat onClose={()=>setModalOpen(false)}></Chat>)
+          :selectedTitle === 'Live Product iDEAS' ? (
             <LiveProductIdeasModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Evergreen' ? (
             <EvergreenModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Product Ladder' ? (
-            <ProductLadderModal onClose={() => setModalOpen(false)} />
+            <ProductLadderModal onClose={() => setModalOpen(fxalse)} />
           ) : selectedTitle === 'Course Structure' ? (
             <CourseStructureModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Subscription Product' ? (

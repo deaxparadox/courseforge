@@ -1,0 +1,226 @@
+import React, { useState, useRef, useEffect } from "react";
+
+export const Chatbot = ({ onClose }) => {
+  const [messages, setMessages] = useState([
+    {
+      id: "1",
+      text: `Tell me more about yourself, 
+I'll help you build your online business. 
+`,
+      isUser: false,
+      timestamp: new Date(),
+    },
+  ]);
+  const [inputValue, setInputValue] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+
+  const listRef = useRef(null);        
+  const messagesEndRef = useRef(null); 
+  const inputRef = useRef(null);
+
+  const Baseurl = import.meta.env.VITE_API_BASE_URL;
+
+  // Helper: are we close enough to the bottom that we should auto-scroll?
+  const isNearBottom = () => {
+    const el = listRef.current;
+    if (!el) return true;
+    const threshold = 120; // px
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    return distanceFromBottom <= threshold;
+  };
+
+  const scrollToBottom = (smooth = true) => {
+    const el = messagesEndRef.current;
+    if (!el) return;
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "end" });
+  };
+
+  useEffect(() => {
+    requestAnimationFrame(() => scrollToBottom(false));
+  }, []);
+
+  // When messages or typing bubble changes, auto-scroll if user is near bottom
+  useEffect(() => {
+    if (isNearBottom()) {
+      requestAnimationFrame(() => scrollToBottom(true));
+    }
+  }, [messages, isTyping]);
+const simulateTyping = async (text) => {
+
+   
+  await new Promise((resolve) =>
+    setTimeout(resolve, 500 + Math.random() * 500)
+  );
+
+
+  const newMessage = {
+    id: Date.now().toString(),
+    text: "",
+    isUser: false,
+    timestamp: new Date(),
+  };
+    setIsTyping(false);
+
+  setMessages((prev) => [...prev, newMessage]);
+
+  for (let i = 0; i < text.length; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 10)); 
+    setMessages((prev) =>
+      prev.map((msg) =>
+        msg.id === newMessage.id
+          ? { ...msg, text: msg.text + text[i] }
+          : msg
+      )
+    );
+  }
+};
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!inputValue.trim() || loading) return;
+
+    const userMessage = {
+      id: Date.now().toString(),
+      text: inputValue,
+      isUser: true,
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInputValue("");
+    setLoading(true);
+
+    // scroll after user's message is rendered
+    requestAnimationFrame(() => scrollToBottom(true));
+      setIsTyping(true);
+
+    try {
+      const response = await fetch(Baseurl + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: userMessage.text }),
+      });
+
+      const data = await response.json();
+
+    
+      const botResponse =
+        data.result;
+
+        let text="";
+
+        botResponse.forEach(part=>text=text+" "+part);
+
+      text=text.trim().length>0?text:"Sorry, I couldn't generate a response. Please try again.";
+
+
+      await simulateTyping(text);
+    } catch (error) {
+      await simulateTyping("Sorry, something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+      
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit(e);
+    }
+  };
+
+  return (
+    <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[500px] bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
+        <h2 className="text-[15px] font-bold text-white">Wow AI</h2>
+        {onClose && (
+          <button
+            className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
+            onClick={onClose}
+            title="Close"
+          >
+            &times;
+          </button>
+        )}
+      </div>
+
+      {/* Messages Container */}
+      <div
+        ref={listRef}
+        className="flex-1 p-4 overflow-y-auto space-y-4 scroll-smooth"
+      >
+        {messages.map((message) => (
+          <div
+            key={message.id}
+            className={`flex ${message.isUser ? "justify-end" : "justify-start"}`}
+          >
+            <div
+              className={`max-w-[80%] p-3 rounded-lg text-sm ${
+                message.isUser
+                  ? "bg-[#5035f6] text-white rounded-br-none"
+                  : "bg-gray-100 text-gray-800 rounded-bl-none"
+              }`}
+            >
+              {message.text}
+            </div>
+          </div>
+        ))}
+
+        {/* Typing Animation (stays just above the sentinel) */}
+        {isTyping && (
+          <div className="flex justify-start">
+            <div className="bg-gray-100 text-gray-800 p-3 rounded-lg rounded-bl-none max-w-[80%]">
+              <div className="flex space-x-1 items-center">
+                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                <div
+                  className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                  style={{ animationDelay: "0.1s" }}
+                ></div>
+                <div
+                  className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                  style={{ animationDelay: "0.2s" }}
+                ></div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Sentinel to scroll to */}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input Form */}
+      <div className="p-4 border-t border-gray-100">
+        <form onSubmit={handleSubmit} className="flex space-x-2">
+          <input
+            ref={inputRef}
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={() => requestAnimationFrame(() => scrollToBottom(true))}
+            placeholder="Type your message..."
+            disabled={loading || isTyping}
+            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5035f6] disabled:bg-gray-50 disabled:cursor-not-allowed"
+          />
+          <button
+            type="submit"
+            disabled={loading || isTyping || !inputValue.trim()}
+            className="bg-[#5035f6] text-white px-4 py-2 rounded-lg hover:bg-[#3d28b1] disabled:bg-gray-400 disabled:text-gray-100 disabled:cursor-not-allowed transition-colors"
+          >
+            {loading ? (
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            ) : (
+              "Send"
+            )}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default Chatbot;
