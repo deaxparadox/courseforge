@@ -38,7 +38,7 @@ const DashboardLayout = () => {
       if (event.data && event.data.type === 'sidebarSelect') {
         console.log('Received postMessage event:', event.data);
         setSelectedTitle(event.data.value || '');
-        setModalOpen(true);
+        // setModalOpen(true);
       }
     }
     window.addEventListener('message', handleMessage);
@@ -46,12 +46,12 @@ const DashboardLayout = () => {
   }, []);
 
   // // Auto-open modal when selectedTitle changes (for URL-based navigation)
-  useEffect(() => {
-    console.log('selectedTitle updated:', selectedTitle);
-    if (selectedTitle && !modalOpen) {
-      setModalOpen(true);
-    }
-  }, [selectedTitle, modalOpen]);
+  // useEffect(() => {
+  //   console.log('selectedTitle updated:', selectedTitle);
+  //   if (selectedTitle && !modalOpen) {
+  //     setModalOpen(true);
+  //   }
+  // }, [selectedTitle, modalOpen]);
 
   // // NEW: Check for initial state on app load
   useEffect(() => {
@@ -87,7 +87,7 @@ const DashboardLayout = () => {
       <div className='flex flex-1'>
         {/* <Sidebar nicheCompleted={nicheCompleted} /> */}
         <div className='flex-1'>
-          {/* <ContentArea selectedTitle={selectedTitle} /> */}
+          <ContentArea selectedTitle={selectedTitle} />
         </div>
       </div>
       {modalOpen && (
@@ -98,7 +98,7 @@ const DashboardLayout = () => {
           ) : selectedTitle === 'Evergreen' ? (
             <EvergreenModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Product Ladder' ? (
-            <ProductLadderModal onClose={() => setModalOpen(false)} />
+            <ProductLadderModal onClose={() => setModalOpen(fxalse)} />
           ) : selectedTitle === 'Course Structure' ? (
             <CourseStructureModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Subscription Product' ? (
