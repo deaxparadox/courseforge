@@ -87,7 +87,7 @@ const DashboardLayout = () => {
       <div className='flex flex-1'>
         {/* <Sidebar nicheCompleted={nicheCompleted} /> */}
         <div className='flex-1'>
-          <ContentArea selectedTitle={selectedTitle} />
+          {/* <ContentArea selectedTitle={selectedTitle} /> */}
         </div>
       </div>
       {modalOpen && (
@@ -98,7 +98,7 @@ const DashboardLayout = () => {
           ) : selectedTitle === 'Evergreen' ? (
             <EvergreenModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Product Ladder' ? (
-            <ProductLadderModal onClose={() => setModalOpen(fxalse)} />
+            <ProductLadderModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Course Structure' ? (
             <CourseStructureModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Subscription Product' ? (
