@@ -138,8 +138,8 @@ async def choosing_niche(
 ):
     response = query_pinecone(choosing_niche_prompt_embedding)
     result = get_gpt_response(
-        choosing_niche_prompt,
-        {
+        prompt_template=choosing_niche_prompt,
+        placeholders={
             "target_group": request.target_group,
             "problem": request.problem,
             "benefit": request.benefit,
@@ -155,8 +155,8 @@ async def market_research(request: MarketResearch):
     print("########################", request.niche)
     response = query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
     result = get_gpt_response(
-        market_research_prompt, 
-        {
+        prompt_template=market_research_prompt, 
+        placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
@@ -168,10 +168,10 @@ async def market_research(request: MarketResearch):
 async def target_group(
     request: TargetGroup,
 ):
-    response = query_pinecone(target_group_prompt_embedding.format(request.niche))
+    response = query_pinecone(target_group_prompt_embedding.format(niche=request.niche))
     result = get_gpt_response(
-        target_group_prompt,
-        {
+        prompt_template=target_group_prompt,
+        placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
@@ -183,10 +183,10 @@ async def target_group(
 async def course_topic(
     request: CourseTopic
 ):
-    response = query_pinecone(course_topic_problem_prompt_embedding.format(request.niche))
+    response = query_pinecone(course_topic_problem_prompt_embedding.format(niche=request.niche))
     result = get_gpt_response(
-        course_topic_problem_prompt,
-        {
+        prompt_template=course_topic_problem_prompt,
+        placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
@@ -200,8 +200,8 @@ async def generate_course(
 ):
     response = query_pinecone(generate_course_prompt_embedding)
     result = get_gpt_response(
-        generate_course_prompt,
-        {
+        prompt_template=generate_course_prompt,
+        placeholders={
             "profession": request.profession,
             "passions": request.passions,
             "transformation": request.transformation,
@@ -220,8 +220,8 @@ async def live_product(
         live_product_prompt_embedding
     )
     result = get_gpt_response(
-        live_product_prompt,
-        {
+        prompt_template=live_product_prompt,
+        placeholders={
             "niche": request.niche,
             "problems_list": request.problems_list,
             "target_group_description": request.target_group_description,
@@ -239,8 +239,8 @@ async def evergreen_product(
         evergreen_product_prompt_embedding
     )
     result = get_gpt_response(
-        evergreen_product_prompt,
-        {
+        prompt_template=evergreen_product_prompt,
+        placeholders={
             "niche": request.niche,
             "problems_list": request.problems_list,
             "target_group_description": request.target_group_description,
@@ -258,8 +258,8 @@ async def product_ladder(
         product_ladder_prompt_embedding
     )
     result = get_gpt_response(
-        product_ladder_prompt,
-        {
+        prompt_template=product_ladder_prompt,
+        placeholders={
             "niche": request.niche,
             "problems_list": request.problems_list,
             "target_group_description": request.target_group_description,
@@ -277,8 +277,8 @@ async def course_structure(
         course_structure_prompt_embedded
     )
     result = get_gpt_response(
-        course_structure_prompt,
-        {
+        prompt_template=course_structure_prompt,
+        placeholders={
             "product_type": request.product_type,
             "product_title": request.product_title,
             "key_promise": request.key_promise,
@@ -298,8 +298,8 @@ async def subscription_product_structure(
 ):
     response = query_pinecone(subscription_product_structure_prompt_embedding)
     result = get_gpt_response(
-        subscription_product_structure_prompt,
-        {
+        prompt_template=subscription_product_structure_prompt,
+        placeholders={
             "product_title": request.product_title,
             "key_promise": request.key_promise,
             "niche": request.niche,
@@ -323,8 +323,8 @@ async def packaging_process(
 ):
     response = query_pinecone(packaging_process_prompt_embedding)
     result = get_gpt_response(
-        packaging_process_prompt,
-        {
+        prompt_template=packaging_process_prompt,
+        placeholders={
             "course_title": request.course_title,
             "niche": request.niche,
             "main_problem": request.main_problem,
@@ -342,8 +342,8 @@ async def life_story(
 ):
     response = query_pinecone(life_story_prompt_embedding)
     result = get_gpt_response(
-        life_story_prompt,
-        {
+        prompt_template=life_story_prompt,
+        placeholders={
             "starting_point": request.starting_point,
             "problem": request.problem,
             "breakthrough": request.breakthrough,
@@ -362,8 +362,8 @@ async def expert_actions(
 ):
     response = query_pinecone(expert_actions_prompt_embedding)
     result = get_gpt_response(
-        expert_actions_prompt,
-        {
+        prompt_template=expert_actions_prompt,
+        placeholders={
             "niche": request.niche,
             "target_group": request.target_group,
             "problems": request.problems,
@@ -379,8 +379,8 @@ async def expert_activities(
 ):
     response = query_pinecone(expert_activities_prompt_embedding)
     result = get_gpt_response(
-        expert_activities_prompt,
-        {
+        prompt_template=expert_activities_prompt,
+        placeholders={
             "niche": request.niche,
             "experience_achievements": request.experience_achievements,
             "methodology_approach": request.methodology_approach,
@@ -400,8 +400,8 @@ async def creating_content(
 ):
     response = query_pinecone(creating_content_prompt_embedding)
     result = get_gpt_response(
-        creating_content_prompt,
-        {
+        prompt_template=creating_content_prompt,
+        placeholders={
             "platform": request.platform,
             "frequency": request.frequency,
             "niche": request.niche,
@@ -422,8 +422,8 @@ async def content_rolls_ideas(
 ):
     response = query_pinecone(content_rolls_ideas_prompt_embedding)
     result = get_gpt_response(
-        content_rolls_ideas_prompt,
-        {
+        prompt_template=content_rolls_ideas_prompt,
+        placeholders={
             "niche": request.niche,
             "audience": request.audience,
             "problems": request.problems,
@@ -443,8 +443,8 @@ async def content_roll_script(
 ):
     response = query_pinecone(content_roll_script_prompt_embedding)
     result = get_gpt_response(
-        content_roll_script_prompt,
-        {
+        prompt_template=content_roll_script_prompt,
+        placeholders={
             "niche": request.niche,
             "offer_type": request.offer_type,
             "offer_title": request.offer_title,
@@ -470,8 +470,8 @@ async def lead_magnet_content(
 ):
     response = query_pinecone(lead_magnet_content_prompt_embedding)
     result = get_gpt_response(
-        lead_magnet_content_prompt,
-        {
+        prompt_template=lead_magnet_content_prompt,
+        placeholders={
             "lead_magnet_type": request.lead_magnet_type,
             "lead_magnet_title": request.lead_magnet_title,
             "topic": request.topic,
@@ -498,8 +498,8 @@ async def about_me(
 ):
     response = query_pinecone(about_me_prompt_embedding)
     result = get_gpt_response(
-        about_me_prompt,
-        {
+        prompt_template=about_me_prompt,
+        placeholders={
             "name_surname": request.name_surname,
             "specialization": request.specialization,
             "target_group": request.target_group,
@@ -534,8 +534,8 @@ async def mini_offer(
 ):
     response = query_pinecone(mini_offer_prompt_embedding)
     result = get_gpt_response(
-        mini_offer_prompt,
-        {
+        prompt_template=mini_offer_prompt,
+        placeholders={
             "mini_offer_type": request.mini_offer_type,
             "mini_offer_title": request.mini_offer_title,
             "niche": request.niche,
