@@ -46,12 +46,10 @@ const DashboardLayout = () => {
   }, []);
 
   // // Auto-open modal when selectedTitle changes (for URL-based navigation)
-  // useEffect(() => {
-  //   console.log('selectedTitle updated:', selectedTitle);
-  //   if (selectedTitle && !modalOpen) {
-  //     setModalOpen(true);
-  //   }
-  // }, [selectedTitle, modalOpen]);
+  useEffect(() => {
+    console.log('selectedTitle updated:', selectedTitle);
+      setModalOpen(false); 
+  }, [selectedTitle]);
 
   // // NEW: Check for initial state on app load
   useEffect(() => {
@@ -87,7 +85,7 @@ const DashboardLayout = () => {
       <div className='flex flex-1'>
         {/* <Sidebar nicheCompleted={nicheCompleted} /> */}
         <div className='flex-1'>
-          <ContentArea selectedTitle={selectedTitle} />
+          {/* <ContentArea selectedTitle={selectedTitle} /> */}
         </div>
       </div>
       {modalOpen && (
