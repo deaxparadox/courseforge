@@ -79,6 +79,18 @@ const DashboardLayout = () => {
     return () => window.removeEventListener('storage', handler);
   }, []);
 
+  
+  useEffect(()=>{
+
+    if(modalOpen){
+       document.getElementById('my-custom-iframe-container').style.width='150px';
+        document.getElementById('my-custom-iframe-container').style.height='150px';
+    }else{
+        document.getElementById('my-custom-iframe-container').style.width='500px';
+        document.getElementById('my-custom-iframe-container').style.height='600px';
+    }
+
+  },[modalOpen])
   return (
     <div className='flex flex-col h-screen'>
       {/* <Navbar /> */}
@@ -89,14 +101,14 @@ const DashboardLayout = () => {
         </div>
       </div>
       {modalOpen && (
-        <div className="fixed bottom-20 right-6 z-50">
+        <div className="fixed bottom-20 right-6 z-1 " id="chat-interface">
           {selectedTitle==='wow-courses-formula-3'?(<Chat onClose={()=>setModalOpen(false)}></Chat>)
           :selectedTitle === 'Live Product iDEAS' ? (
             <LiveProductIdeasModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Evergreen' ? (
             <EvergreenModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Product Ladder' ? (
-            <ProductLadderModal onClose={() => setModalOpen(fxalse)} />
+            <ProductLadderModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Course Structure' ? (
             <CourseStructureModal onClose={() => setModalOpen(false)} />
           ) : selectedTitle === 'Subscription Product' ? (
