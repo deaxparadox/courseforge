@@ -80,17 +80,7 @@ const DashboardLayout = () => {
   }, []);
 
   
-  useEffect(()=>{
 
-    if(modalOpen){
-       document.getElementById('my-custom-iframe-container').style.width='150px';
-        document.getElementById('my-custom-iframe-container').style.height='150px';
-    }else{
-        document.getElementById('my-custom-iframe-container').style.width='500px';
-        document.getElementById('my-custom-iframe-container').style.height='600px';
-    }
-
-  },[modalOpen])
   return (
     <div className='flex flex-col h-screen'>
       {/* <Navbar /> */}
