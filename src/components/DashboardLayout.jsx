@@ -46,10 +46,16 @@ const DashboardLayout = () => {
   }, []);
 
   // // Auto-open modal when selectedTitle changes (for URL-based navigation)
-  useEffect(() => {
-    console.log('selectedTitle updated:', selectedTitle);
-     document.getElementById("my-chatbot-iframe").style.display = 'none';
-  }, [selectedTitle]);
+useEffect(() => {
+  console.log('selectedTitle updated:', selectedTitle);
+  // tell parent to close iframe
+  window.parent.postMessage({ type: 'closeChat' }, '*');
+}, [selectedTitle]);
+
+function closeModal() {
+  // also tell parent
+  window.parent.postMessage({ type: 'closeChat' }, '*');
+}
 
   // // NEW: Check for initial state on app load
   useEffect(() => {
@@ -79,13 +85,12 @@ const DashboardLayout = () => {
     return () => window.removeEventListener('storage', handler);
   }, []);
 
-  function closeModal() {
+  // function closeModal() {
     
     // Optionally clear selectedTitle when closing
     // setSelectedTitle('');
-     document.getElementById("my-chatbot-iframe").style.display = 'none';
-
-  }
+    //  document.getElementById("my-chatbot-iframe").style.display = 'none';
+  // }
 
 
 
