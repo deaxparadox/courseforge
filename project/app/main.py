@@ -85,6 +85,7 @@ from .prompts import (
 )
 from .utils import get_gpt_response
 
+
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
@@ -152,7 +153,6 @@ async def choosing_niche(
 
 @app.post("/module1/market-research")
 async def market_research(request: MarketResearch):
-    print("########################", request.niche)
     response = query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
     result = get_gpt_response(
         prompt_template=market_research_prompt, 
@@ -528,7 +528,8 @@ async def about_me(
     )
     return JSONResponse(content={"result": result})
 
-@app.post("/module4/mini-offer")
+
+@app.post("/module5/mini-offer")
 async def mini_offer(
     request: MiniOffer
 ):

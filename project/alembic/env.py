@@ -9,6 +9,7 @@ import app.config as server_config
 from app.database import Base
 from app.models import (
     Messages,
+    Sessions,
     Users,
 )
 
