@@ -41,7 +41,7 @@ const DashboardLayout = () => {
         // setModalOpen(true);
       }
          if(event.data && event.data.type === 'customerDetail') {
-        localStorage.setItem('customerEmail', event.data.customerBillingEmail || 'admin@34');
+        localStorage.setItem('customerEmail', event.data.value.customerBillingEmail || 'admin@34');
     }
   }
    
