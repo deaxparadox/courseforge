@@ -1,47 +1,50 @@
 from pydantic import BaseModel
 
+    
+class UserRegisterBase(BaseModel):
+    email: str
 
-class QuestionBase(BaseModel):
+class QuestionBase(UserRegisterBase):
     question: str
 
 
-class ChoosingNiche(BaseModel):
+class ChoosingNiche(UserRegisterBase):
     target_group: str
     problem: str
     benefit: str
 
-class MarketResearch(BaseModel):
+class MarketResearch(UserRegisterBase):
     niche: str
 
-class TargetGroup(BaseModel):
+class TargetGroup(UserRegisterBase):
     niche: str
 
-class CourseTopic(BaseModel):
+class CourseTopic(UserRegisterBase):
     niche: str
 
 
-class GenerateCourse(BaseModel):
+class GenerateCourse(UserRegisterBase):
     profession: str
     passions: str
     transformation: str
     trends: str
     
-class LiveProduct(BaseModel):
+class LiveProduct(UserRegisterBase):
     niche: str
     problems_list: str
     target_group_description: str
     
-class EvergreenProduct(BaseModel):
+class EvergreenProduct(UserRegisterBase):
     niche: str
     problems_list: str
     target_group_description: str
     
-class ProductLadder(BaseModel):
+class ProductLadder(UserRegisterBase):
     niche: str
     problems_list: str
     target_group_description: str
     
-class CourseStructure(BaseModel):
+class CourseStructure(UserRegisterBase):
     product_type: str
     product_title: str
     key_promise: str
@@ -51,7 +54,7 @@ class CourseStructure(BaseModel):
     current_skills: str
     target_skills: str
     
-class SubscriptionProductStructure(BaseModel):
+class SubscriptionProductStructure(UserRegisterBase):
     product_title: str
     key_promise: str
     niche: str
@@ -65,7 +68,7 @@ class SubscriptionProductStructure(BaseModel):
     pillar_4: str
     general_topic: str
     
-class PackagingProcess(BaseModel):
+class PackagingProcess(UserRegisterBase):
     course_title: str
     niche: str
     main_problem: str
@@ -73,7 +76,7 @@ class PackagingProcess(BaseModel):
     num_stages: str
     process_name_type: str
     
-class LifeStory(BaseModel):
+class LifeStory(UserRegisterBase):
     starting_point: str
     problem: str
     breakthrough: str
@@ -82,13 +85,13 @@ class LifeStory(BaseModel):
     key_trait: str
     moral: str
     
-class ExpertActions(BaseModel):
+class ExpertActions(UserRegisterBase):
     niche: str
     target_group: str
     problems: str
     outcomes: str
     
-class ExpertActivities(BaseModel):
+class ExpertActivities(UserRegisterBase):
     niche: str
     experience_achievements: str
     methodology_approach: str
@@ -98,7 +101,7 @@ class ExpertActivities(BaseModel):
     geographical_scope: str
     languages: str
     
-class CreatingContent(BaseModel):
+class CreatingContent(UserRegisterBase):
     platform: str
     frequency: str
     niche: str
@@ -109,7 +112,7 @@ class CreatingContent(BaseModel):
     problems: str
     tone: str
     
-class ContentRollsIdeas(BaseModel):
+class ContentRollsIdeas(UserRegisterBase):
     niche: str
     audience: str
     problems: str
@@ -119,7 +122,7 @@ class ContentRollsIdeas(BaseModel):
     reel_types: str
     tone: str
     
-class ContentRollScript(BaseModel):
+class ContentRollScript(UserRegisterBase):
     niche: str
     offer_type: str
     offer_title: str
@@ -135,7 +138,7 @@ class ContentRollScript(BaseModel):
     tone: str
     sales_style: str
     
-class LeadMagnetContent(BaseModel):
+class LeadMagnetContent(UserRegisterBase):
     lead_magnet_type: str
     lead_magnet_title: str
     topic: str
@@ -152,7 +155,7 @@ class LeadMagnetContent(BaseModel):
     tone: str
     header_styles: str
     
-class AboutMe(BaseModel):
+class AboutMe(UserRegisterBase):
     name_surname: str
     specialization: str
     target_group: str
@@ -177,7 +180,7 @@ class AboutMe(BaseModel):
     length: str
     highlight_items: str
     
-class MiniOffer(BaseModel):
+class MiniOffer(UserRegisterBase):
     mini_offer_type: str
     mini_offer_title: str
     niche: str
@@ -192,6 +195,3 @@ class MiniOffer(BaseModel):
     tone: str
     sales_style: str
     
-    
-class UserRegisterBase(BaseModel):
-    email: str

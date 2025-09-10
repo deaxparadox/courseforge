@@ -6,3 +6,4 @@ env/
 nohup.out
 logs
 *.docx
+assets/kb/**/*.txt

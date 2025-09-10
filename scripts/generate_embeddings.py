@@ -396,8 +396,9 @@ def main():
         elif args.data_type == 'dir' and args.input_dir:
             _input_dir = Path(args.input_dir).absolute()
             print(f"Input dir", _input_dir)
-            files = glob.glob(os.path.join(_input_dir, "*.txt"))
+            files = glob.glob(os.path.join(_input_dir, "**/*.txt"))
             for file in files:
+                # print(file)
                 generator.embed_from_file(str(file))
             
         else:

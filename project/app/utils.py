@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from pinecone import Pinecone, ServerlessSpec
+from sqlalchemy.orm import Session
 
 from .clients import (
     client_openrouter,
@@ -10,6 +11,7 @@ from .clients import (
     client_pinecone,
     client_pinecone_index
 )
+from .models import Messages, Users
 
 
 def get_gpt_response(
@@ -18,7 +20,7 @@ def get_gpt_response(
     placeholders: dict | None = None, 
     question: str | None = None,
     system_prompt: str | None = None
-) -> str:
+) -> tuple[str, str]:
     if prompt_template and placeholders:
         prompt = prompt_template.format(**placeholders)
         messages = [{"role": "system", "content": prompt}]
@@ -35,7 +37,7 @@ def get_gpt_response(
         model="gpt-4",
         messages=messages
     )
-    return response.choices[0].message.content 
+    return messages, response.choices[0].message.content 
 
 
 
@@ -69,3 +71,14 @@ def query_pinecone(query: str, top_k=5) -> str:
     full_text = "\n".join(full_text_list)
 
     return full_text
+
+
+def save_query_and_response(user_query: str, assistant_response: str, db: Session, user: Users):
+    message_dict = {
+        "user": user_query,
+        "assistant": assistant_response
+    }
+    message = Messages(message=message_dict, user_id=user.id)
+    db.add(message)
+    db.commit()
+    return message

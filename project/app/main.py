@@ -1,5 +1,9 @@
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
+import json
+import typing
+
+from mailbox import Message
 from fastapi import (
     Depends, 
     FastAPI,
@@ -10,12 +14,12 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
+from .dependencies import get_user_by_mail
 from .database import get_db
 from .models import (
     Messages,
     Users
 )
-from .utils import query_pinecone
 from .schema import (
     AboutMe,
     ChoosingNiche,
@@ -83,7 +87,7 @@ from .prompts import (
     target_group_prompt,
     target_group_prompt_embedding
 )
-from .utils import get_gpt_response
+from .utils import get_gpt_response, query_pinecone, save_query_and_response
 
 
 app = FastAPI()
@@ -127,18 +131,26 @@ async def register_user(register_base: UserRegisterBase, session: Session = Depe
     
     
 @app.post('/chat', response_class=JSONResponse)
-async def chat_now(question_base: QuestionBase):
-    result = get_gpt_response(question=question_base.question, system_prompt=chatbot_prompt)
+async def chat_now(dep = Depends(get_user_by_mail)):
+    question_base: QuestionBase = QuestionBase(**(dep.get('request_schema')))
+    user = dep.get('user')
+    db: Session = dep.get('db')
+    user_query, result = get_gpt_response(question=question_base.question, system_prompt=chatbot_prompt)
     result_list = [line.strip() for line in result.split("\n") if line.strip()]
+    save_query_and_response(user_query=user_query, assistant_response=json.dumps(result_list), db=db, user=user)
     return JSONResponse(content={"result": result_list}, status_code=200) 
 
 
 @app.post("/module1/choosing-niche")
 async def choosing_niche(
-    request: ChoosingNiche
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ChoosingNiche = ChoosingNiche(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(choosing_niche_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=choosing_niche_prompt,
         placeholders={
             "target_group": request.target_group,
@@ -148,58 +160,77 @@ async def choosing_niche(
         }
     )
     result_list = [line.strip() for line in result.split("\n") if line.strip()]
+    save_query_and_response(user_query, json.dumps(result_list), db, user)
     return JSONResponse(content={"result": result_list}, status_code=200) 
 
 
 @app.post("/module1/market-research")
-async def market_research(request: MarketResearch):
+async def market_research(dep = Depends(get_user_by_mail)):
+    request: MarketResearch = MarketResearch(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=market_research_prompt, 
         placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module1/target-group")
 async def target_group(
-    request: TargetGroup,
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail),
 ):
+    request: TargetGroup = TargetGroup(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(target_group_prompt_embedding.format(niche=request.niche))
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=target_group_prompt,
         placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module1/course-topic")
 async def course_topic(
-    request: CourseTopic
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: CourseTopic = CourseTopic(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(course_topic_problem_prompt_embedding.format(niche=request.niche))
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=course_topic_problem_prompt,
         placeholders={
             "niche": request.niche,
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module1/generate-course")
 async def generate_course(
-    request: GenerateCourse
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: GenerateCourse = GenerateCourse(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
     response = query_pinecone(generate_course_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=generate_course_prompt,
         placeholders={
             "profession": request.profession,
@@ -209,17 +240,22 @@ async def generate_course(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module2/live-product-ideas")
 async def live_product(
-    request: LiveProduct
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: LiveProduct = LiveProduct(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(
         live_product_prompt_embedding
     )
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=live_product_prompt,
         placeholders={
             "niche": request.niche,
@@ -228,17 +264,22 @@ async def live_product(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module2/evergreen-product-ideas")
 async def evergreen_product(
-    request: EvergreenProduct
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: EvergreenProduct = EvergreenProduct(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(
         evergreen_product_prompt_embedding
     )
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=evergreen_product_prompt,
         placeholders={
             "niche": request.niche,
@@ -247,17 +288,22 @@ async def evergreen_product(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module2/product-ladder")
 async def product_ladder(
-    request: ProductLadder
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ProductLadder = ProductLadder(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(
         product_ladder_prompt_embedding
     )
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=product_ladder_prompt,
         placeholders={
             "niche": request.niche,
@@ -266,17 +312,22 @@ async def product_ladder(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module2/course-structure")
 async def course_structure(
-    request: CourseStructure
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: CourseStructure = CourseStructure(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(
         course_structure_prompt_embedded
     )
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=course_structure_prompt,
         placeholders={
             "product_type": request.product_type,
@@ -290,14 +341,19 @@ async def course_structure(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module2/subscription-product-structure")
 async def subscription_product_structure(
-    request: SubscriptionProductStructure
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: SubscriptionProductStructure = SubscriptionProductStructure(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(subscription_product_structure_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=subscription_product_structure_prompt,
         placeholders={
             "product_title": request.product_title,
@@ -315,14 +371,19 @@ async def subscription_product_structure(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module2/packaging-process")
 async def packaging_process(
-    request: PackagingProcess
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: PackagingProcess = PackagingProcess(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(packaging_process_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=packaging_process_prompt,
         placeholders={
             "course_title": request.course_title,
@@ -334,14 +395,19 @@ async def packaging_process(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module3/life-story")
 async def life_story(
-    request: LifeStory
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: LifeStory = LifeStory(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(life_story_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=life_story_prompt,
         placeholders={
             "starting_point": request.starting_point,
@@ -354,14 +420,19 @@ async def life_story(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module3/expert-actions")
 async def expert_actions(
-    request: ExpertActions
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ExpertActions = ExpertActions(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(expert_actions_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=expert_actions_prompt,
         placeholders={
             "niche": request.niche,
@@ -371,14 +442,19 @@ async def expert_actions(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module3/expert-activities")
 async def expert_activities(
-    request: ExpertActivities
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ExpertActivities = ExpertActivities(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(expert_activities_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=expert_activities_prompt,
         placeholders={
             "niche": request.niche,
@@ -392,14 +468,19 @@ async def expert_activities(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module3/creating-content")
 async def creating_content(
-    request: CreatingContent
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: CreatingContent = CreatingContent(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(creating_content_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=creating_content_prompt,
         placeholders={
             "platform": request.platform,
@@ -414,14 +495,20 @@ async def creating_content(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
+
 
 @app.post("/module4/content-rolls-ideas")
 async def content_rolls_ideas(
-    request: ContentRollsIdeas
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ContentRollsIdeas = ContentRollsIdeas(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(content_rolls_ideas_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=content_rolls_ideas_prompt,
         placeholders={
             "niche": request.niche,
@@ -435,14 +522,19 @@ async def content_rolls_ideas(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module4/content-roll-script")
 async def content_roll_script(
-    request: ContentRollScript
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: ContentRollScript = ContentRollScript(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(content_roll_script_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=content_roll_script_prompt,
         placeholders={
             "niche": request.niche,
@@ -462,14 +554,19 @@ async def content_roll_script(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module4/lead-magnet-content")
 async def lead_magnet_content(
-    request: LeadMagnetContent
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: LeadMagnetContent = LeadMagnetContent(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(lead_magnet_content_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=lead_magnet_content_prompt,
         placeholders={
             "lead_magnet_type": request.lead_magnet_type,
@@ -490,14 +587,19 @@ async def lead_magnet_content(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 @app.post("/module4/about-me")
 async def about_me(
-    request: AboutMe
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: AboutMe = AboutMe(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(about_me_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=about_me_prompt,
         placeholders={
             "name_surname": request.name_surname,
@@ -526,15 +628,20 @@ async def about_me(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})
 
 
 @app.post("/module5/mini-offer")
 async def mini_offer(
-    request: MiniOffer
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    request: MiniOffer = MiniOffer(**(dep.get("request_schema")))
+    user = dep.get("user")
+    db: Session = dep.get("db")
+    
     response = query_pinecone(mini_offer_prompt_embedding)
-    result = get_gpt_response(
+    user_query, result = get_gpt_response(
         prompt_template=mini_offer_prompt,
         placeholders={
             "mini_offer_type": request.mini_offer_type,
@@ -553,4 +660,5 @@ async def mini_offer(
             "embedded_data": response
         }
     )
+    save_query_and_response(user_query, result, db, user)
     return JSONResponse(content={"result": result})

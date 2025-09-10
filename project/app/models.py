@@ -1,8 +1,10 @@
+import enum
 import uuid
 
 from sqlalchemy import (
     Column, 
     DateTime,
+    Enum,
     ForeignKey, 
     func,
     Integer, 
@@ -15,10 +17,15 @@ from sqlalchemy.dialects.postgresql import JSONB
 from .database import Base
 
 
+class MessageRole(enum.Enum):
+    USER = "user"
+    ASSISTANT = "assistant"
+
+
 class Users(Base):
     __tablename__ = 'users'
     
-    id = Column(String, primary_key=True, default=str(uuid.uuid4))
+    id = Column(String, primary_key=True, default=str(uuid.uuid4()))
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     email = Column(String, unique=True)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())    
