@@ -95,11 +95,12 @@ const simulateTyping = async (text) => {
     requestAnimationFrame(() => scrollToBottom(true));
       setIsTyping(true);
 
+    const email=localStorage.getItem('customerEmail') ;``
     try {
       const response = await fetch(Baseurl + "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: userMessage.text }),
+        body: JSON.stringify({ question: userMessage.text,email }),
       });
 
       const data = await response.json();
@@ -132,7 +133,7 @@ const simulateTyping = async (text) => {
   };
 
   return (
-    <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[500px] bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
+    <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[450px]  bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
         <h2 className="text-[15px] font-bold text-white">Wow AI</h2>
