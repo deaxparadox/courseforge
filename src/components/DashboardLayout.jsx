@@ -40,7 +40,11 @@ const DashboardLayout = () => {
         setSelectedTitle(event.data.value || '');
         // setModalOpen(true);
       }
+         if(event.data && event.data.type === 'customerDetail') {
+        localStorage.setItem('customerEmail', event.data.customerBillingEmail || 'admin@34');
     }
+  }
+   
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
   }, []);
