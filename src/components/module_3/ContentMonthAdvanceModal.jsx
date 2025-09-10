@@ -27,6 +27,8 @@ export const ContentMonthAdvanceModal = ({ onClose }) => {
     e.preventDefault();
     setLoading(true);
     setApiResponse(null);
+
+    const email = localStorage.getItem('customerEmail');
     try {
       const payload = {
         platform: formData.targetPlatform || '',
@@ -37,7 +39,8 @@ export const ContentMonthAdvanceModal = ({ onClose }) => {
         categories: formData.categories || '',
         expertise: formData.expertise || '',
         problems: formData.problems || '',
-        tone: formData.tone || ''
+        tone: formData.tone || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module3/creating-content`, {
         method: 'POST',

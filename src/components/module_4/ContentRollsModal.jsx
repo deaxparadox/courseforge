@@ -30,6 +30,7 @@ export const ContentRollsModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the API_BASE_URL variable for the endpoint
     const url = `${API_BASE_URL}/module4/content-rolls-ideas`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       niche: formData.niche || "",
       audience: formData.audience || "",
@@ -38,7 +39,8 @@ export const ContentRollsModal = ({ onClose }) => {
       offer_type: formData.offer_type || "",
       offer_title: formData.offer_title || "",
       reel_types: formData.reel_types || "",
-      tone: formData.tone || ""
+      tone: formData.tone || "",
+      email
     };
     try {
       const response = await fetch(url, {

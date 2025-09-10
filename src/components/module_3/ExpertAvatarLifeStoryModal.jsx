@@ -20,6 +20,8 @@ export const ExpertAvatarLifeStoryModal = ({ onClose }) => {
     setLoading(true);
     setApiResponse(null);
     try {
+
+      const email=localStorage.getItem('customerEmail') ;
       const payload = {
         starting_point: formData.starting_point || '',
         problem: formData.problem || '',
@@ -27,7 +29,8 @@ export const ExpertAvatarLifeStoryModal = ({ onClose }) => {
         path: formData.path || '',
         result: formData.result || '',
         key_trait: formData.key_trait || '',
-        moral: formData.moral || ''
+        moral: formData.moral || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module3/life-story`, {
         method: 'POST',

@@ -5,7 +5,7 @@ import toast, { Toaster } from 'react-hot-toast';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const MiniOfferModal = ({ onClose }) => {
-  const formConfig = courseForms['Preminum offer'] || [];
+  const formConfig = courseForms['Premium Offer'] || [];
   const [formData, setFormData] = useState({});
   const [apiResponse, setApiResponse] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -30,6 +30,7 @@ export const MiniOfferModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the API_BASE_URL variable for the endpoint
     const url = `${API_BASE_URL}/module4/mini-offer`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       mini_offer_type: formData.mini_offer_type || "",
       mini_offer_title: formData.mini_offer_title || "",
@@ -43,7 +44,8 @@ export const MiniOfferModal = ({ onClose }) => {
       benefits: formData.benefits || "",
       bonuses: formData.bonuses || "",
       tone: formData.tone || "",
-      sales_style: formData.sales_style || ""
+      sales_style: formData.sales_style || "",
+      email
     };
     try {
       const response = await fetch(url, {

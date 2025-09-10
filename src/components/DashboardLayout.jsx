@@ -19,6 +19,9 @@ import { LeadMagnetPageModal } from './module_4/LeadMagnetPageModal';
 import { AboutYouLandingPageModal } from './module_4/AboutYouLandingPageModal';
 import { MiniOfferModal } from './module_4/MiniOfferModal';
 import Chat from './Chat';
+import MarketingFunnelModal from './module_4/MarketingFunnelModal';
+import PremiumOffer from './module_5/PremiumOffer';
+import FactualFilms from './module_4/FactualFilms';
 
 const DashboardLayout = () => {
   // const location = useLocation();
@@ -26,7 +29,8 @@ const DashboardLayout = () => {
   // Remove local selectedTitle, use state for external value
   const [selectedTitle, setSelectedTitle] = useState('');
   // const selectedTitle = params.get('title') || '';
-  // const lastParam = location.pathname.split("/").filter(Boolean).pop();
+  // console.log(selectedTitle);
+  const lastParam = location.pathname.split("/").filter(Boolean).pop();
   const [modalOpen, setModalOpen] = useState(false);
   // Track if Choosing a Niche is completed
   const [nicheCompleted, setNicheCompleted] = useState(!!localStorage.getItem('response_Choosing a Niche'));
@@ -109,8 +113,7 @@ function closeModal() {
       </div>
       { (
         <div className="fixed bottom-20 right-6 z-50" id="chat-modal">
-          {selectedTitle==='wow-courses-formula-3'?(<Chat onClose={closeModal}></Chat>)
-          :selectedTitle === 'Live Product iDEAS' ? (
+          {selectedTitle === 'Live Product iDEAS' ? (
             <LiveProductIdeasModal onClose={closeModal} />
           ) : selectedTitle === 'Evergreen' ? (
             <EvergreenModal onClose={closeModal} />
@@ -138,8 +141,16 @@ function closeModal() {
             <AboutYouLandingPageModal onClose={closeModal} />
           ) : selectedTitle === 'Mini offer - product ideas + headline and benefits' ? (
             <MiniOfferModal onClose={closeModal} />
-          ) : (
-            <ContentModal heading={selectedTitle || 'Assistant'} onClose={closeModal} onNicheComplete={() => setNicheCompleted(true)} />
+          ) : selectedTitle==='Marketing Funnel' ?
+          ( <MarketingFunnelModal onClose={closeModal}/>)
+           : selectedTitle==='Premium Offer'?
+         (  <PremiumOffer onClose={closeModal}></PremiumOffer>)
+           : selectedTitle==='A series of factual films'?
+       (    <FactualFilms onClose={closeModal}></FactualFilms>)
+          : (
+            // <ContentModal heading={selectedTitle || 'Assistant'} onClose={closeModal} onNicheComplete={() => setNicheCompleted(true)} />
+            <Chat onClose={closeModal}></Chat>
+          
           )}
         </div>
       )}

@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { courseForms } from '../../data/courseForms';
-import toast, { Toaster } from 'react-hot-toast';
+import  { Toaster } from 'react-hot-toast';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -22,6 +22,7 @@ export const AboutYouLandingPageModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the new API endpoint URL
     const url = `${API_BASE_URL}/module4/about-me`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       name_surname: formData.name_surname || "",
       specialization: formData.specialization || "",
@@ -45,7 +46,8 @@ export const AboutYouLandingPageModal = ({ onClose }) => {
       tone: formData.tone || "",
       perspective: formData.perspective || "",
       length: formData.length || "",
-      highlight_items: formData.highlight_items || ""
+      highlight_items: formData.highlight_items || "",
+      email
     };
     try {
       const response = await fetch(url, {

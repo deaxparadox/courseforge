@@ -30,6 +30,7 @@ export const CourseStructureModal = ({ onClose }) => {
     setApiResponse(null);
     try {
       // Map camelCase formData to snake_case for API
+      const email=localStorage.getItem('customerEmail') ;
       const payload = {
         product_type: formData.productType || '',
         product_title: formData.productTitle || '',
@@ -38,7 +39,8 @@ export const CourseStructureModal = ({ onClose }) => {
         main_problem: formData.mainProblem || '',
         audience: formData.audience || '',
         current_skills: formData.currentSkills || '',
-        target_skills: formData.targetSkills || ''
+        target_skills: formData.targetSkills || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module2/course-structure`, {
         method: 'POST',

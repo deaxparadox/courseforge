@@ -30,6 +30,7 @@ export const SubscriptionProductModal = ({ onClose }) => {
     setApiResponse(null);
     try {
       // Map camelCase formData to snake_case for API
+      const email=localStorage.getItem('customerEmail') ;
       const payload = {
         product_title: formData.productTitle || '',
         key_promise: formData.keyPromise || '',
@@ -42,7 +43,8 @@ export const SubscriptionProductModal = ({ onClose }) => {
         pillar_2: formData.pillar2 || '',
         pillar_3: formData.pillar3 || '',
         pillar_4: formData.pillar4 || '',
-        general_topic: formData.generalTopic || ''
+        general_topic: formData.generalTopic || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module2/subscription-product-structure`, {
         method: 'POST',

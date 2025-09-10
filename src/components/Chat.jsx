@@ -95,7 +95,7 @@ const simulateTyping = async (text) => {
     requestAnimationFrame(() => scrollToBottom(true));
       setIsTyping(true);
 
-    const email=localStorage.getItem('customerEmail') ;``
+    const email=localStorage.getItem('customerEmail') ;
     try {
       const response = await fetch(Baseurl + "/chat", {
         method: "POST",

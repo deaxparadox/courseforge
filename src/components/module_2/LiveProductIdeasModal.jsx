@@ -30,11 +30,15 @@ export const LiveProductIdeasModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the API_BASE_URL variable for the endpoint
     const url = `${API_BASE_URL}/module2/live-product-ideas`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       niche: formData.niche,
       problems_list: formData.problems_list,
       target_group_description: formData.target_group_description,
+      email
     };
+
+    
     try {
       const response = await fetch(url, {
         method: 'POST',

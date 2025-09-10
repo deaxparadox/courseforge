@@ -30,6 +30,7 @@ export const ScriptContentRollModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the new API endpoint
     const url = `${API_BASE_URL}/module4/content-roll-script`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       niche: formData.niche || "",
       offer_type: formData.offer_type || "",
@@ -44,7 +45,8 @@ export const ScriptContentRollModal = ({ onClose }) => {
       reel_tips: formData.reel_tips || "",
       expertise: formData.expertise || "",
       tone: formData.tone || "",
-      sales_style: formData.sales_style || ""
+      sales_style: formData.sales_style || "",
+      email
     };
     try {
       const response = await fetch(url, {

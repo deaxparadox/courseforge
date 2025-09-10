@@ -30,13 +30,15 @@ export const PackagingProcessModal = ({ onClose }) => {
     setApiResponse(null);
     try {
       // Map camelCase formData to snake_case for API
+      const email=localStorage.getItem('customerEmail') ;
       const payload = {
         course_title: formData.courseTitle || '',
         niche: formData.niche || '',
         main_problem: formData.mainProblem || '',
         target_outcome: formData.targetOutcome || '',
         num_stages: formData.numStages || '',
-        process_name_type: formData.processNameType || ''
+        process_name_type: formData.processNameType || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module2/packaging-process`, {
         method: 'POST',

@@ -22,6 +22,7 @@ export const LeadMagnetPageModal = ({ onClose }) => {
     setApiResponse(null);
     // Use the API_BASE_URL variable for the endpoint
     const url = `${API_BASE_URL}/module4/lead-magnet-content`;
+    const email=localStorage.getItem('customerEmail') ;
     const payload = {
       lead_magnet_type: formData.lead_magnet_type || "",
       lead_magnet_title: formData.lead_magnet_title || "",
@@ -37,7 +38,8 @@ export const LeadMagnetPageModal = ({ onClose }) => {
       benefits: formData.benefits || "",
       includes_tools: formData.includes_tools || "",
       tone: formData.tone || "",
-      header_styles: formData.header_style || ""
+      header_styles: formData.header_style || "",
+      email
     };
     try {
       const response = await fetch(url, {

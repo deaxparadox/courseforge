@@ -19,12 +19,15 @@ export const ExpertActionsArticlesModal = ({ onClose }) => {
     e.preventDefault();
     setLoading(true);
     setApiResponse(null);
+
+    const email = localStorage.getItem('customerEmail');
     try {
       const payload = {
         niche: formData.brandNicheTheme || '',
         target_group: formData.targetGroup || '',
         problems: formData.problemsSolved || '',
-        outcomes: formData.effectsAchieved || ''
+        outcomes: formData.effectsAchieved || '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module3/expert-actions`, {
         method: 'POST',

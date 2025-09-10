@@ -27,6 +27,7 @@ export const ExpertActivitiesModal = ({ onClose }) => {
     e.preventDefault();
     setLoading(true);
     setApiResponse(null);
+    const email=localStorage.getItem('customerEmail') ;
     try {
       const payload = {
         niche: formData.primaryFieldNiche || '',
@@ -36,7 +37,8 @@ export const ExpertActivitiesModal = ({ onClose }) => {
         problems: formData.mainProblemsSolved || '',
         exposure_forms: '',
         geographical_scope: '',
-        languages: ''
+        languages: '',
+        email
       };
       const response = await fetch(`${API_BASE_URL}/module3/expert-activities`, {
         method: 'POST',
