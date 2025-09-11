@@ -29,7 +29,7 @@ export const MiniOfferModal = ({ onClose }) => {
     setLoading(true);
     setApiResponse(null);
     // Use the API_BASE_URL variable for the endpoint
-    const url = `${API_BASE_URL}/module4/mini-offer`;
+    const url = `${API_BASE_URL}/module5/mini-offer`;
     const email=localStorage.getItem('customerEmail') ;
     const payload = {
       mini_offer_type: formData.mini_offer_type || "",

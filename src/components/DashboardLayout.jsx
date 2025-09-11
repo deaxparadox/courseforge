@@ -22,6 +22,7 @@ import Chat from './Chat';
 import MarketingFunnelModal from './module_4/MarketingFunnelModal';
 import PremiumOffer from './module_5/PremiumOffer';
 import FactualFilms from './module_4/FactualFilms';
+import { ExpertActionsArticlesModal } from './module_3/ExpertActionsArticlesModal';
 
 const DashboardLayout = () => {
   // const location = useLocation();
@@ -125,7 +126,9 @@ function closeModal() {
             <PackagingProcessModal onClose={closeModal} />
           ) : selectedTitle === 'Expert Avatar' ? (
             <ExpertAvatarLifeStoryModal onClose={closeModal} />
-          ) : selectedTitle === '3 expert activities - articles, offline appearances, interviews' ? (
+          ):selectedTitle==='3 expert actions'?(
+          <ExpertActionsArticlesModal onClose={closeModal}/>)
+           : selectedTitle === '3 expert activities - articles, offline appearances, interviews' ? (
             <ExpertActivitiesModal onClose={closeModal} />
           ) : selectedTitle === 'Creating content a month in advance' ? (
             <ContentMonthAdvanceModal onClose={closeModal} />
@@ -137,12 +140,9 @@ function closeModal() {
             <LeadMagnetPageModal onClose={closeModal} />
           ) : selectedTitle === 'Text ABOUT YOU on the landing page' ? (
             <AboutYouLandingPageModal onClose={closeModal} />
-          ) : selectedTitle === 'Mini offer - product ideas + headline and benefits' ? (
+          ) : selectedTitle === 'Mini offer' ? (
             <MiniOfferModal onClose={closeModal} />
-          ) : selectedTitle==='Marketing Funnel' ?
-          ( <MarketingFunnelModal onClose={closeModal}/>)
-           : selectedTitle==='Premium Offer'?
-         (  <PremiumOffer onClose={closeModal}></PremiumOffer>)
+          ) 
            : selectedTitle==='A series of factual films'?
        (    <FactualFilms onClose={closeModal}></FactualFilms>)
           : (
