@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { courseForms } from '../data/courseForms';
 import toast, { Toaster } from 'react-hot-toast';
 import { ExpertActionsArticlesModal } from './module_3/ExpertActionsArticlesModal';
+import Chatbot from './Chat';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -143,11 +144,15 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
     return <ExpertActionsArticlesModal onClose={onClose} />;
   }
 
+  if(isDefault){
+    return <Chatbot></Chatbot>
+  }
+
   return (
     <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[450px] bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
       <Toaster position="top-right" />
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
-        <h2 className="text-[15px] font-bold text-white">{isDefault ? 'Assistant' : heading}</h2>
+        <h2 className="text-[15px] font-bold text-white">{ heading}</h2>
         <button
           className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
           onClick={onClose}
@@ -157,9 +162,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
         </button>
       </div>
       <div className="flex-1 p-4 overflow-y-auto">
-        {isDefault ? (
-          <p className="text-gray-700 text-lg mt-2">Please start with choosing a niche.</p>
-        ) : (
+       
           <form ref={formRef} onSubmit={handleSubmit}>
             {formConfig.map(field => (
               <div key={field.name} className="mb-4">
@@ -177,7 +180,6 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
               <button type="submit" className="w-full bg-[#5035f6] text-white py-2 rounded hover:bg-[#3d28b1] cursor-pointer">Submit</button>
             )}
           </form>
-        )}
         {loading && (
           <div className="mt-4 flex justify-center items-center">
             <div className="loader border-4 border-gray-200 border-t-[#5035f6] rounded-full w-8 h-8 animate-spin"></div>

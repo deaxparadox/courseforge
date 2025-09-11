@@ -148,8 +148,8 @@ function closeModal() {
            : selectedTitle==='A series of factual films'?
        (    <FactualFilms onClose={closeModal}></FactualFilms>)
           : (
-            // <ContentModal heading={selectedTitle || 'Assistant'} onClose={closeModal} onNicheComplete={() => setNicheCompleted(true)} />
-            <Chat onClose={closeModal}></Chat>
+            <ContentModal heading={selectedTitle || 'Assistant'} onClose={closeModal} onNicheComplete={() => setNicheCompleted(true)} />
+
           
           )}
         </div>
