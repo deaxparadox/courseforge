@@ -16,6 +16,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
   const formRef = useRef(null);
   const [selectedPoint, setSelectedPoint] = useState('');
 
+  
   useEffect(() => {
     setFormData({});
     const saved = localStorage.getItem(`response_${heading}`);
@@ -56,6 +57,8 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
     e.preventDefault();
     setLoading(true);
     setApiResponse(null);
+    
+    const email=localStorage.getItem('customerEmail');
     let url = '';
     let payload = {};
     if (heading === 'Choosing a Niche') {
@@ -64,16 +67,19 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
         target_group: formData.targetGroup,
         problem: formData.problem,
         benefit: formData.benefit,
+        email
       };
     } else if (heading === 'Market Research') {
       url = `${API_BASE_URL}/module1/market-research`;
       payload = {
         niche: formData.niche,
+        email
       };
     } else if (heading === 'The Topic of the Course and the Problem you are solving') {
       url = `${API_BASE_URL}/module1/course-topic`;
       payload = {
         niche: formData.niche,
+        email
       };
     } else if (heading === '4 Ways to Generate an Online Course Idea') {
       url = `${API_BASE_URL}/module1/generate-course`;
@@ -82,11 +88,13 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
         passions: formData.passions,
         transformation: formData.personalTransformation,
         trends: formData.trends,
+        email
       };
     } else if (heading === 'Target Group') {
       url = `${API_BASE_URL}/module1/target-group`;
       payload = {
         niche: formData.niche,
+        email
       };
     } else {
       setApiResponse({ info: 'API integration for this form is not implemented yet.' });

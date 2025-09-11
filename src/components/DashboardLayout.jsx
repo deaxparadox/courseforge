@@ -30,8 +30,7 @@ const DashboardLayout = () => {
   const [selectedTitle, setSelectedTitle] = useState('');
   // const selectedTitle = params.get('title') || '';
   // console.log(selectedTitle);
-  const lastParam = location.pathname.split("/").filter(Boolean).pop();
-  const [modalOpen, setModalOpen] = useState(false);
+  // const lastParam = location.pathname.split("/").filter(Boolean).pop();
   // Track if Choosing a Niche is completed
   const [nicheCompleted, setNicheCompleted] = useState(!!localStorage.getItem('response_Choosing a Niche'));
 
@@ -42,7 +41,6 @@ const DashboardLayout = () => {
       if (event.data && event.data.type === 'sidebarSelect') {
         console.log('Received postMessage event:', event.data);
         setSelectedTitle(event.data.value || '');
-        // setModalOpen(true);
       }
          if(event.data && event.data.type === 'customerDetail') {
         localStorage.setItem('customerEmail', event.data.value.customerBillingEmail || 'admin@34');
@@ -81,7 +79,7 @@ function closeModal() {
       if (urlTitle) {
         console.log('Found title in URL:', urlTitle);
         setSelectedTitle(urlTitle);
-        setModalOpen(true);
+
       }
     }
   }, []);
@@ -113,19 +111,19 @@ function closeModal() {
       </div>
       { (
         <div className="fixed bottom-20 right-6 z-50" id="chat-modal">
-          {selectedTitle === 'Live Product iDEAS' ? (
+          {selectedTitle === 'Types of live online product' ? (
             <LiveProductIdeasModal onClose={closeModal} />
-          ) : selectedTitle === 'Evergreen' ? (
+          ) : selectedTitle === 'Types of evergreen internet product' ? (
             <EvergreenModal onClose={closeModal} />
           ) : selectedTitle === 'Product Ladder' ? (
             <ProductLadderModal onClose={closeModal} />
-          ) : selectedTitle === 'Course Structure' ? (
+          ) : selectedTitle === 'Course structure outline' ? (
             <CourseStructureModal onClose={closeModal} />
-          ) : selectedTitle === 'Subscription Product' ? (
+          ) : selectedTitle === 'How to create a structure for a subscription website' ? (
             <SubscriptionProductModal onClose={closeModal} />
-          ) : selectedTitle === 'Packaging Process' ? (
+          ) : selectedTitle === 'Packaging in the process' ? (
             <PackagingProcessModal onClose={closeModal} />
-          ) : selectedTitle === 'Expert Avatar - Life Story' ? (
+          ) : selectedTitle === 'Expert Avatar' ? (
             <ExpertAvatarLifeStoryModal onClose={closeModal} />
           ) : selectedTitle === '3 expert activities - articles, offline appearances, interviews' ? (
             <ExpertActivitiesModal onClose={closeModal} />

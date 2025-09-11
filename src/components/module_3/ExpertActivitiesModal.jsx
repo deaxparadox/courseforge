@@ -5,7 +5,7 @@ import toast, { Toaster } from 'react-hot-toast';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const ExpertActivitiesModal = ({ onClose }) => {
-  const formConfig = courseForms['Expert Activities - Articles, Offline Appearances, Interviews'] || [];
+  const formConfig = courseForms['3 expert activities - articles, offline appearances, interviews'] || [];
   const [formData, setFormData] = useState({});
   const [apiResponse, setApiResponse] = useState(null);
   const [loading, setLoading] = useState(false);
