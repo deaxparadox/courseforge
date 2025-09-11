@@ -152,8 +152,8 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
     return <ExpertActionsArticlesModal onClose={onClose} />;
   }
 
-  if(isDefault){
-    return <Chatbot></Chatbot>
+  if(formConfig.length==0){
+    return <Chatbot onClose={onClose}></Chatbot>
   }
 
   return (
