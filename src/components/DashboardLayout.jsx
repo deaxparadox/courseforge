@@ -25,11 +25,11 @@ import FactualFilms from './module_4/FactualFilms';
 import { ExpertActionsArticlesModal } from './module_3/ExpertActionsArticlesModal';
 
 const DashboardLayout = () => {
-  // const location = useLocation();
-  // const params = new URLSearchParams(location.search);
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
   // Remove local selectedTitle, use state for external value
-  const [selectedTitle, setSelectedTitle] = useState('');
-  // const selectedTitle = params.get('title') || '';
+  // const [selectedTitle, setSelectedTitle] = useState('');
+  const selectedTitle = params.get('title') || '';
   // console.log(selectedTitle);
   // const lastParam = location.pathname.split("/").filter(Boolean).pop();
   // Track if Choosing a Niche is completed

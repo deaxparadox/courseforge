@@ -1,8 +1,13 @@
 import React, { useState, useRef, useEffect } from "react";
+// import parse from "html-react-parser";
+// import DOMPurify from "dompurify";
+
+import { ChatMessage } from "./TextFormat";
 
 export const Chatbot = ({ onClose }) => {
   const [messages, setMessages] = useState([
     {
+
       id: "1",
       text: `Tell me more about yourself, 
 I'll help you build your online business. 
@@ -111,9 +116,9 @@ const simulateTyping = async (text) => {
 
         let text="";
 
-        botResponse.forEach(part=>text=text+" "+part);
+        
 
-      text=text.trim().length>0?text:"Sorry, I couldn't generate a response. Please try again.";
+      text=botResponse?botResponse:"Sorry, I couldn't generate a response. Please try again.";
 
 
       await simulateTyping(text);
@@ -159,13 +164,18 @@ const simulateTyping = async (text) => {
             className={`flex ${message.isUser ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[80%] p-3 rounded-lg text-sm ${
+              className={`max-w-[80%] p-3 pb-0 rounded-lg text-sm ${
                 message.isUser
                   ? "bg-[#5035f6] text-white rounded-br-none"
                   : "bg-gray-100 text-gray-800 rounded-bl-none"
-              }`}
+
+              }`
+            }
             >
-              {message.text}
+
+
+              <ChatMessage content={message.text}></ChatMessage>
+
             </div>
           </div>
         ))}
