@@ -25,7 +25,7 @@ class MessageRole(enum.Enum):
 class Users(Base):
     __tablename__ = 'users'
     
-    id = Column(String, primary_key=True, default=str(uuid.uuid4()))
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     email = Column(String, unique=True)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())    
@@ -54,7 +54,9 @@ class Messages(Base):
     
 class Sessions(Base):
     __tablename__ = 'sessions'
-    id = Column(String, primary_key=True)
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
     # message = relationship("Messages", back_populates="session", cascade="all, delete-orphan")
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), nullable=True)
     # user = relationship("Users", back_populates="sessions")

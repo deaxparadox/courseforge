@@ -308,7 +308,7 @@ class EmbeddingGenerator:
         
         return chunks
     
-    def query_similar(self, query_text: str, top_k: int = 5) -> List[Dict]:
+    def query_similar(self, query_text: str, top_k: int = 1) -> List[Dict]:
         """Query for similar embeddings"""
         try:
             # Generate embedding for query
