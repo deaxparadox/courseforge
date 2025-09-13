@@ -1,4 +1,5 @@
 import asyncio
+import json
 import os
 from uuid import uuid4
 from typing import Literal, Optional
@@ -8,6 +9,7 @@ from openai import OpenAI
 from pinecone import Pinecone, ServerlessSpec
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
+import tiktoken
 
 from .config import HISTORY_QUERY_LIMIT, PINECONE_TOP_K
 from .clients import (
@@ -17,76 +19,7 @@ from .clients import (
     client_pinecone_index
 )
 from .models import Messages, Sessions, Users
-
-
-async def get_gpt_response(
-    *, 
-    prompt_template: str | None = None, 
-    placeholders: dict | None = None, 
-    question: str | None = None,
-    system_prompt: str | None = None,
-    history: list[dict] | None = None
-) -> tuple[str, str]:
-    
-    msg = []
-    msg_with_hist = []
-    
-    if history:
-        msg_with_hist += history
-        
-    if prompt_template and placeholders:
-        prompt = prompt_template.format(**placeholders)
-        msg_with_hist = [{"role": "user", "content": prompt}]
-        msg = [{"role": "user", "content": prompt}]
-    
-    if question:
-        msg_with_hist.append({"role": "user", "content": question})
-        msg.append({"role": "user", "content": question})
-    
-    if system_prompt:
-        msg_with_hist.insert(0, {"role": "system", "content": system_prompt})
-        msg.insert(0, {'role': "system", "content": system_prompt})
-        
-    response = client_openrouter.chat.completions.create(
-        model="gpt-4",
-        messages=msg_with_hist
-    )
-    return msg, response.choices[0].message.content 
-
-
-
-
-async def embed_query(query: str):
-    response = client_embedding.embeddings.create(
-        model='text-embedding-3-large',
-        input=query,
-    )
-    return response.data[0].embedding
-
-generate_user_message_embedding = embed_query
-
-
-async def query_pinecone(query: str, top_k: int =PINECONE_TOP_K) -> str:
-    embedding_query = await embed_query(query)
-
-    response = client_pinecone_index.query(
-        vector=embedding_query,
-        top_k=top_k,
-        include_metadata=True
-    )
-
-    results = []
-    for match in response["matches"]:
-        results.append({
-            "id": match['id'],
-            "score": match['score'],
-            "text": match["metadata"]['text']
-        })
-
-    full_text_list = [x['text'] for x in results]
-    full_text = "\n".join(full_text_list)
-
-    return full_text
+from .services.openai_service import embed_query
 
 
 
@@ -193,28 +126,3 @@ async def get_history(user: Users, session: Sessions, db: Session):
                 last_histories.append(message)
     return last_histories
 
-
-async def store_user_message_embedding(user_id: str, message_id: int, embedding: list[float], text: str):
-    client_pinecone_index.upsert(
-        vectors=[
-            {
-                "id": f"{user_id}:{message_id}",
-                "values": embedding,
-                "metadata": {
-                    "user_id": user_id,
-                    "message_id": message_id,
-                    "text": text
-                }
-            }
-        ]
-    )
-    
-
-async def query_user_message_embeddings(user_id: str, embedding: list[float], top_k: int = PINECONE_TOP_K):
-    result = client_pinecone_index.query(
-        vector=embedding,
-        top_k=top_k,
-        filter={"user_id": {"$eq": user_id}},
-        include_metadata=True
-    )
-    return result

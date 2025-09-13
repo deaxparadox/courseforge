@@ -93,16 +93,16 @@ from .prompts import (
 )
 from .utils import (
     create_message,
-    generate_user_message_embedding,
     get_history,
     get_or_create_session,
-    get_gpt_response, 
-    query_pinecone, 
-    query_user_message_embeddings,
     save_query_and_response,
+)
+from .services.openrouter_service import get_gpt_response, summarize_text
+from .services.openai_service import generate_user_message_embedding
+from .services.pinecone_service import (
+    query_pinecone,
     store_user_message_embedding 
 )
-
 
 app = FastAPI()
 app.add_middleware(
@@ -202,6 +202,7 @@ async def choosing_niche(
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(choosing_niche_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=choosing_niche_prompt,
             placeholders={
@@ -233,6 +234,7 @@ async def market_research(dep = Depends(get_user_by_mail)):
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=market_research_prompt, 
             placeholders={
@@ -263,6 +265,7 @@ async def target_group(
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(target_group_prompt_embedding.format(niche=request.niche))
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=target_group_prompt,
             placeholders={
@@ -292,6 +295,7 @@ async def course_topic(
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(course_topic_problem_prompt_embedding.format(niche=request.niche))
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=course_topic_problem_prompt,
             placeholders={
@@ -321,6 +325,7 @@ async def generate_course(
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(generate_course_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=generate_course_prompt,
             placeholders={
@@ -355,6 +360,7 @@ async def live_product(
         response = await query_pinecone(
             live_product_prompt_embedding
         )
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=live_product_prompt,
             placeholders={
@@ -389,6 +395,7 @@ async def evergreen_product(
         response = await query_pinecone(
             evergreen_product_prompt_embedding
         )
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=evergreen_product_prompt,
             placeholders={
@@ -423,6 +430,7 @@ async def product_ladder(
         response = await query_pinecone(
             product_ladder_prompt_embedding
         )
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=product_ladder_prompt,
             placeholders={
@@ -458,6 +466,7 @@ async def course_structure(
         response = await query_pinecone(
             course_structure_prompt_embedded
         )
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=course_structure_prompt,
             placeholders={
@@ -495,6 +504,7 @@ async def subscription_product_structure(
         last_histories = get_history(user, session, db)
         
         response = await query_pinecone(subscription_product_structure_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=subscription_product_structure_prompt,
             placeholders={
@@ -533,9 +543,10 @@ async def packaging_process(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(packaging_process_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=packaging_process_prompt,
             placeholders={
@@ -571,6 +582,7 @@ async def life_story(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(life_story_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=life_story_prompt,
             placeholders={
@@ -607,6 +619,7 @@ async def expert_actions(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(expert_actions_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=expert_actions_prompt,
             placeholders={
@@ -640,6 +653,7 @@ async def expert_activities(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(expert_activities_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=expert_activities_prompt,
             placeholders={
@@ -676,6 +690,7 @@ async def creating_content(
         session: Sessions = dep.get('session')
         last_histories = await get_history(user, session, db)
         response = await query_pinecone(creating_content_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=creating_content_prompt,
             placeholders={
@@ -712,9 +727,10 @@ async def content_rolls_ideas(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(content_rolls_ideas_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=content_rolls_ideas_prompt,
             placeholders={
@@ -749,9 +765,10 @@ async def content_roll_script(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(content_roll_script_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=content_roll_script_prompt,
             placeholders={
@@ -795,6 +812,7 @@ async def lead_magnet_content(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(lead_magnet_content_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=lead_magnet_content_prompt,
             placeholders={
@@ -839,6 +857,7 @@ async def about_me(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(about_me_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=about_me_prompt,
             placeholders={
@@ -891,6 +910,7 @@ async def mini_offer(
         last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(mini_offer_prompt_embedding)
+        response = await summarize_text(response)
         user_query, result = await get_gpt_response(
             prompt_template=mini_offer_prompt,
             placeholders={
