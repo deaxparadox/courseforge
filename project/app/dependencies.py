@@ -13,9 +13,9 @@ async def get_user_by_mail(
 ) -> dict[typing.Any, Users, Session]:
     request_payload = await request_schema.json()
     # create and get user 
-    user: Users = get_or_create_user(email=request_payload.get("email"), db=db)
+    user: Users = await get_or_create_user(email=request_payload.get("email"), db=db)
     # get the latest session id
-    session = get_or_create_session(user, db)
+    session = await get_or_create_session(user, db)
     return {
         "request_schema": request_payload, 
         "user": user, 

@@ -154,10 +154,11 @@ async def create_session(
     try:
         user: Users = dep.get("user")
         db: Session = dep.get('db')
-        session = get_or_create_session(user, db, "create")
+        session = await get_or_create_session(user, db, "create")
         return JSONResponse(content={"message": "New session created successfully"}, status_code=status.HTTP_201_CREATED)
     except Exception as e:
-        return JSONResponse(countent={"error": "Error creating new session"}, status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        print(format_exc())
+        return JSONResponse(content={"error": "Error creating new session"}, status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
     
     
 @app.post('/chat', response_class=JSONResponse)
@@ -167,24 +168,24 @@ async def chat_now(dep = Depends(get_user_by_mail)):
         user: Users = dep.get('user')
         db: Session = dep.get('db')
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        user_query, result = await get_gpt_response(
             question=question_base.question, 
             system_prompt=chatbot_prompt, 
             history=last_histories
         )
         # result_list = ["".join([line, "<br>"]) for line in result.split("\n") if line.strip() if line.strip()]
-        message = save_query_and_response(
+        message = await save_query_and_response(
             user_query=user_query, 
             assistant_response=result, 
             db=db, 
             user=user,
             session=session
         )
-        user_query_response = create_message(user_query, result)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result}, status_code=200) 
     except Exception as e:
         print(format_exc())
@@ -199,9 +200,9 @@ async def choosing_niche(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(choosing_niche_prompt_embedding)
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(choosing_niche_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=choosing_niche_prompt,
             placeholders={
                 "target_group": request.target_group,
@@ -213,11 +214,11 @@ async def choosing_niche(
             history=last_histories
         )
         # result_list = [line.strip() for line in result.split("\n") if line.strip()]
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result}, status_code=200) 
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing choose niche: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -230,9 +231,9 @@ async def market_research(dep = Depends(get_user_by_mail)):
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(market_research_prompt_embedding.format(niche=request.niche))
+        user_query, result = await get_gpt_response(
             prompt_template=market_research_prompt, 
             placeholders={
                 "niche": request.niche,
@@ -241,11 +242,11 @@ async def market_research(dep = Depends(get_user_by_mail)):
             history=last_histories
         )
         # result_list = [line.strip() for line in result.split("\n") if line.strip()]
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing market research: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -260,9 +261,9 @@ async def target_group(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(target_group_prompt_embedding.format(niche=request.niche))
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(target_group_prompt_embedding.format(niche=request.niche))
+        user_query, result = await get_gpt_response(
             prompt_template=target_group_prompt,
             placeholders={
                 "niche": request.niche,
@@ -270,11 +271,11 @@ async def target_group(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing target group: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -289,9 +290,9 @@ async def course_topic(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(course_topic_problem_prompt_embedding.format(niche=request.niche))
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(course_topic_problem_prompt_embedding.format(niche=request.niche))
+        user_query, result = await get_gpt_response(
             prompt_template=course_topic_problem_prompt,
             placeholders={
                 "niche": request.niche,
@@ -299,11 +300,11 @@ async def course_topic(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing course topic: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -318,9 +319,9 @@ async def generate_course(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(generate_course_prompt_embedding)
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(generate_course_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=generate_course_prompt,
             placeholders={
                 "profession": request.profession,
@@ -331,11 +332,11 @@ async def generate_course(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing generate course: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -350,11 +351,11 @@ async def live_product(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(
             live_product_prompt_embedding
         )
-        user_query, result = get_gpt_response(
+        user_query, result = await get_gpt_response(
             prompt_template=live_product_prompt,
             placeholders={
                 "niche": request.niche,
@@ -364,11 +365,11 @@ async def live_product(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
             return JSONResponse(content={"error": f"Error processing live product idea: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -383,12 +384,12 @@ async def evergreen_product(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(
+        response = await query_pinecone(
             evergreen_product_prompt_embedding
         )
-        user_query, result = get_gpt_response(
+        user_query, result = await get_gpt_response(
             prompt_template=evergreen_product_prompt,
             placeholders={
                 "niche": request.niche,
@@ -398,11 +399,11 @@ async def evergreen_product(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing evergreen product: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -417,12 +418,12 @@ async def product_ladder(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(
+        response = await query_pinecone(
             product_ladder_prompt_embedding
         )
-        user_query, result = get_gpt_response(
+        user_query, result = await get_gpt_response(
             prompt_template=product_ladder_prompt,
             placeholders={
                 "niche": request.niche,
@@ -433,11 +434,11 @@ async def product_ladder(
             history=last_histories
             
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing product ladder: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -452,12 +453,12 @@ async def course_structure(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(
+        response = await query_pinecone(
             course_structure_prompt_embedded
         )
-        user_query, result = get_gpt_response(
+        user_query, result = await get_gpt_response(
             prompt_template=course_structure_prompt,
             placeholders={
                 "product_type": request.product_type,
@@ -472,11 +473,11 @@ async def course_structure(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing course structure: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -493,8 +494,8 @@ async def subscription_product_structure(
         session: Sessions = dep.get('session')
         last_histories = get_history(user, session, db)
         
-        response = query_pinecone(subscription_product_structure_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(subscription_product_structure_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=subscription_product_structure_prompt,
             placeholders={
                 "product_title": request.product_title,
@@ -513,11 +514,11 @@ async def subscription_product_structure(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing subscription product structure: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -534,8 +535,8 @@ async def packaging_process(
         session: Sessions = dep.get('session')
         last_histories = get_history(user, session, db)
         
-        response = query_pinecone(packaging_process_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(packaging_process_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=packaging_process_prompt,
             placeholders={
                 "course_title": request.course_title,
@@ -548,11 +549,11 @@ async def packaging_process(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing package processing: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -567,10 +568,10 @@ async def life_story(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(life_story_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(life_story_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=life_story_prompt,
             placeholders={
                 "starting_point": request.starting_point,
@@ -584,11 +585,11 @@ async def life_story(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing left story: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -603,10 +604,10 @@ async def expert_actions(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(expert_actions_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(expert_actions_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=expert_actions_prompt,
             placeholders={
                 "niche": request.niche,
@@ -617,11 +618,11 @@ async def expert_actions(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing expert action: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -636,10 +637,10 @@ async def expert_activities(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(expert_activities_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(expert_activities_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=expert_activities_prompt,
             placeholders={
                 "niche": request.niche,
@@ -654,11 +655,11 @@ async def expert_activities(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing expert activites: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -673,9 +674,9 @@ async def creating_content(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
-        response = query_pinecone(creating_content_prompt_embedding)
-        user_query, result = get_gpt_response(
+        last_histories = await get_history(user, session, db)
+        response = await query_pinecone(creating_content_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=creating_content_prompt,
             placeholders={
                 "platform": request.platform,
@@ -691,11 +692,11 @@ async def creating_content(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing creating content: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -713,8 +714,8 @@ async def content_rolls_ideas(
         session: Sessions = dep.get('session')
         last_histories = get_history(user, session, db)
         
-        response = query_pinecone(content_rolls_ideas_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(content_rolls_ideas_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=content_rolls_ideas_prompt,
             placeholders={
                 "niche": request.niche,
@@ -729,11 +730,11 @@ async def content_rolls_ideas(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing content role idea: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -750,8 +751,8 @@ async def content_roll_script(
         session: Sessions = dep.get('session')
         last_histories = get_history(user, session, db)
         
-        response = query_pinecone(content_roll_script_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(content_roll_script_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=content_roll_script_prompt,
             placeholders={
                 "niche": request.niche,
@@ -772,11 +773,11 @@ async def content_roll_script(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing content roll script: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -791,10 +792,10 @@ async def lead_magnet_content(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(lead_magnet_content_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(lead_magnet_content_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=lead_magnet_content_prompt,
             placeholders={
                 "lead_magnet_type": request.lead_magnet_type,
@@ -816,11 +817,11 @@ async def lead_magnet_content(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing lead magnet: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -835,10 +836,10 @@ async def about_me(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(about_me_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(about_me_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=about_me_prompt,
             placeholders={
                 "name_surname": request.name_surname,
@@ -868,11 +869,11 @@ async def about_me(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing About me: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -887,10 +888,10 @@ async def mini_offer(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
-        response = query_pinecone(mini_offer_prompt_embedding)
-        user_query, result = get_gpt_response(
+        response = await query_pinecone(mini_offer_prompt_embedding)
+        user_query, result = await get_gpt_response(
             prompt_template=mini_offer_prompt,
             placeholders={
                 "mini_offer_type": request.mini_offer_type,
@@ -910,11 +911,11 @@ async def mini_offer(
             },
             history=last_histories
         )
-        message = save_query_and_response(user_query, result, db, user, session)
-        user_query_response = create_message(user_query, result)
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
-        user_message_embedding = generate_user_message_embedding(user_query_response_json)
-        store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing mini offer: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)

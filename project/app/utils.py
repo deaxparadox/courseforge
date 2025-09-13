@@ -1,3 +1,4 @@
+import asyncio
 import os
 from uuid import uuid4
 from typing import Literal, Optional
@@ -18,7 +19,7 @@ from .clients import (
 from .models import Messages, Sessions, Users
 
 
-def get_gpt_response(
+async def get_gpt_response(
     *, 
     prompt_template: str | None = None, 
     placeholders: dict | None = None, 
@@ -55,7 +56,7 @@ def get_gpt_response(
 
 
 
-def embed_query(query: str):
+async def embed_query(query: str):
     response = client_embedding.embeddings.create(
         model='text-embedding-3-large',
         input=query,
@@ -65,7 +66,7 @@ def embed_query(query: str):
 generate_user_message_embedding = embed_query
 
 
-def query_pinecone(query: str, top_k: int =PINECONE_TOP_K) -> str:
+async def query_pinecone(query: str, top_k: int =PINECONE_TOP_K) -> str:
     embedding_query = embed_query(query)
 
     response = client_pinecone_index.query(
@@ -89,26 +90,27 @@ def query_pinecone(query: str, top_k: int =PINECONE_TOP_K) -> str:
 
 
 
-def check_for_id(_id: str, models: Literal['Sessions', "Users"], db: Session) -> bool:
+async def check_for_id(_id: str, models: Literal['Sessions', "Users"], db: Session) -> bool:
     if models == 'Sessions':
         return db.query(Sessions).filter(Sessions.id == _id).first() is not None
     if models == 'Users':
         return db.query(Users).filter(Users.id == _id).first() is not None
 
 
-def generate_uuid_for(models: Literal['Sessions', "Users"], db: Session):
+async def generate_uuid_for(models: Literal['Sessions', "Users"], db: Session):
     while True:
         uid = str(uuid4())
-        value = check_for_id(uid, models, db)
+        value = await check_for_id(uid, models, db)
         if value:
+            asyncio.sleep(0.3)
             continue
         return uid
 
 
-def get_or_create_user(email: str, db: Sessions):
+async def get_or_create_user(email: str, db: Sessions):
     user: Users = db.query(Users).filter_by(email=email).first()
     if not user:
-        uid = generate_uuid_for("Users", db)
+        uid = await generate_uuid_for("Users", db)
         user = Users(email=email, id=uid)
         db.add(user)
         db.commit()
@@ -116,7 +118,7 @@ def get_or_create_user(email: str, db: Sessions):
     return user
 
 
-def _create_session(user: Users, db: Session) -> Sessions:
+async def _create_session(user: Users, db: Session) -> Sessions:
     """
     Create a new session
     
@@ -127,7 +129,7 @@ def _create_session(user: Users, db: Session) -> Sessions:
     Returns:
         `Sessions` models object 
     """
-    uid = generate_uuid_for("Sessions", db)
+    uid = await generate_uuid_for("Sessions", db)
     session = Sessions(user_id=user.id, id=uid)
     db.add(session)
     db.commit()
@@ -136,7 +138,7 @@ def _create_session(user: Users, db: Session) -> Sessions:
 
 
 
-def get_or_create_session(user: Users, db: Session, action: Optional[Literal['create']] = None) -> Sessions:
+async def get_or_create_session(user: Users, db: Session, action: Optional[Literal['create']] = None) -> Sessions:
     """
     Create a new session
     
@@ -149,19 +151,19 @@ def get_or_create_session(user: Users, db: Session, action: Optional[Literal['cr
         `Sessions` models object 
     """
     if action == 'create':
-        session = _create_session(user, db)
+        session = await _create_session(user, db)
     else:
         session = db.query(Sessions).filter_by(user_id=user.id).order_by(desc("created_at")).limit(1).first()
         if not session:
-            session = _create_session(user, db)
+            session = await _create_session(user, db)
     return session
 
 
-def create_message(user_query: list, assistant_response: str):
+async def create_message(user_query: list, assistant_response: str):
     user_query.append({"assistant": assistant_response})
     return user_query
 
-def save_query_and_response(
+async def save_query_and_response(
     user_query: str, 
     assistant_response: str, 
     db: Session, 
@@ -169,8 +171,8 @@ def save_query_and_response(
     session: Optional[Sessions] = None
 ):
     if not session:
-        session = get_or_create_session(user, db)
-    message_dict = create_message(user_query, assistant_response)
+        session = await get_or_create_session(user, db)
+    message_dict = await create_message(user_query, assistant_response)
     # print("storing message:", message_dict)
     message = Messages(message=message_dict, user_id=user.id, session_id=session.id)
     db.add(message)
@@ -178,7 +180,7 @@ def save_query_and_response(
     return message
 
 
-def get_history(user: Users, session: Sessions, db: Session):
+async def get_history(user: Users, session: Sessions, db: Session):
     histories = db.query(Messages).filter_by(user_id=user.id, session_id=session.id).order_by(desc("created_at")).limit(HISTORY_QUERY_LIMIT).all()
     print("history len", len(histories))
     histories = [x.message for x in histories]
@@ -192,7 +194,7 @@ def get_history(user: Users, session: Sessions, db: Session):
     return last_histories
 
 
-def store_user_message_embedding(user_id: str, message_id: int, embedding: list[float], text: str):
+async def store_user_message_embedding(user_id: str, message_id: int, embedding: list[float], text: str):
     client_pinecone_index.upsert(
         vectors=[
             {
@@ -208,7 +210,7 @@ def store_user_message_embedding(user_id: str, message_id: int, embedding: list[
     )
     
 
-def query_user_message_embeddings(user_id: str, embedding: list[float], top_k: int = PINECONE_TOP_K):
+async def query_user_message_embeddings(user_id: str, embedding: list[float], top_k: int = PINECONE_TOP_K):
     result = client_pinecone_index.query(
         vector=embedding,
         top_k=top_k,
