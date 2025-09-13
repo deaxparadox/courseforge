@@ -67,7 +67,7 @@ generate_user_message_embedding = embed_query
 
 
 async def query_pinecone(query: str, top_k: int =PINECONE_TOP_K) -> str:
-    embedding_query = embed_query(query)
+    embedding_query = await embed_query(query)
 
     response = client_pinecone_index.query(
         vector=embedding_query,
