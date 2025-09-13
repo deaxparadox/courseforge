@@ -5,26 +5,95 @@ import React, { useState, useRef, useEffect } from "react";
 import { ChatMessage } from "./TextFormat";
 
 export const Chatbot = ({ onClose }) => {
-  const [messages, setMessages] = useState([
-    {
-
-      id: "1",
-      text: `Tell me more about yourself, 
-I'll help you build your online business. 
-`,
-      isUser: false,
-      timestamp: new Date(),
-    },
-  ]);
+  const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
+  const [isTyping, setIsTyping] = useState(false); const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false)
+  const [message, setMessage] = useState({})
 
-  const listRef = useRef(null);        
-  const messagesEndRef = useRef(null); 
+  const listRef = useRef(null);
+  const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
   const Baseurl = import.meta.env.VITE_API_BASE_URL;
+
+  useEffect(() => {
+    if (message?.sucess) {
+      setTimeout(() => {
+        setShowResetConfirm(false);
+        setMessage({})
+      }, 2000)
+    }
+  }, [message])
+
+  useEffect(() => {
+    const saved = localStorage.getItem(`response_wow_ai`);
+    if (saved) {
+      setMessages(saved ? JSON.parse(saved) : null);
+    } else {
+      setMessages([
+        {
+
+          id: "1",
+          text: `Tell me more about yourself,
+I'll help you build your online business.
+`,
+          isUser: false,
+          timestamp: new Date(),
+        },
+      ])
+    }
+  }, [])
+
+  useEffect(() => {
+    if (messages?.length > 0) {
+      localStorage.setItem(`response_wow_ai`, JSON.stringify(messages));
+    }
+  }, [messages])
+
+  const handleReset = async () => {
+    setResetLoading(true);
+    setMessage({});
+    const url = `${Baseurl}/create-session`;
+    const email = localStorage.getItem('customerEmail');
+    const payload = {
+      email
+    };
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      console.log(data)
+      if (response?.status === 201) {
+        setMessage({ sucess: data.message });
+        localStorage.removeItem(`response_wow_ai`)
+        setMessages([
+          {
+
+            id: "1",
+            text: `Tell me more about yourself,
+I'll help you build your online business.
+`,
+            isUser: false,
+            timestamp: new Date(),
+          },
+        ])
+      } else {
+        setMessage({ error: "Server Error" })
+      }
+      setResetLoading(false);
+
+    } catch (error) {
+      setMessage({ error: "Server Error" });
+      setResetLoading(false);
+    }
+  };
 
   // Helper: are we close enough to the bottom that we should auto-scroll?
   const isNearBottom = () => {
@@ -51,35 +120,35 @@ I'll help you build your online business.
       requestAnimationFrame(() => scrollToBottom(true));
     }
   }, [messages, isTyping]);
-const simulateTyping = async (text) => {
-
-   
-  await new Promise((resolve) =>
-    setTimeout(resolve, 500 + Math.random() * 500)
-  );
+  const simulateTyping = async (text) => {
 
 
-  const newMessage = {
-    id: Date.now().toString(),
-    text: "",
-    isUser: false,
-    timestamp: new Date(),
-  };
+    await new Promise((resolve) =>
+      setTimeout(resolve, 500 + Math.random() * 500)
+    );
+
+
+    const newMessage = {
+      id: Date.now().toString(),
+      text: "",
+      isUser: false,
+      timestamp: new Date(),
+    };
     setIsTyping(false);
 
-  setMessages((prev) => [...prev, newMessage]);
+    setMessages((prev) => [...prev, newMessage]);
 
-  for (let i = 0; i < text.length; i++) {
-    await new Promise((resolve) => setTimeout(resolve, 10)); 
-    setMessages((prev) =>
-      prev.map((msg) =>
-        msg.id === newMessage.id
-          ? { ...msg, text: msg.text + text[i] }
-          : msg
-      )
-    );
-  }
-};
+    for (let i = 0; i < text.length; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === newMessage.id
+            ? { ...msg, text: msg.text + text[i] }
+            : msg
+        )
+      );
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -98,27 +167,27 @@ const simulateTyping = async (text) => {
 
     // scroll after user's message is rendered
     requestAnimationFrame(() => scrollToBottom(true));
-      setIsTyping(true);
+    setIsTyping(true);
 
-    const email=localStorage.getItem('customerEmail') ;
+    const email = localStorage.getItem('customerEmail');
     try {
       const response = await fetch(Baseurl + "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: userMessage.text,email }),
+        body: JSON.stringify({ question: userMessage.text, email }),
       });
 
       const data = await response.json();
 
-    
+
       const botResponse =
         data.result;
 
-        let text="";
+      let text = "";
 
-        
 
-      text=botResponse?botResponse:"Sorry, I couldn't generate a response. Please try again.";
+
+      text = botResponse ? botResponse : "Sorry, I couldn't generate a response. Please try again.";
 
 
       await simulateTyping(text);
@@ -126,7 +195,7 @@ const simulateTyping = async (text) => {
       await simulateTyping("Sorry, something went wrong. Please try again.");
     } finally {
       setLoading(false);
-      
+
     }
   };
 
@@ -140,16 +209,22 @@ const simulateTyping = async (text) => {
   return (
     <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[450px]  bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
-        <h2 className="text-[15px] font-bold text-white">Wow AI</h2>
+      <div className="flex items-center w-full px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
+        <h2 className="text-[15px] font-bold text-white w-[70%]">Wow AI</h2>
         {onClose && (
-          <button
-            className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
-            onClick={onClose}
-            title="Close"
-          >
-            &times;
-          </button>
+
+          <div className='w-[30%] flex items-center justify-end'>
+            <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
+              Reset
+            </button>
+            <button
+              className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
+              onClick={onClose}
+              title="Close"
+            >
+              &times;
+            </button>
+          </div>
         )}
       </div>
 
@@ -164,13 +239,12 @@ const simulateTyping = async (text) => {
             className={`flex ${message.isUser ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[80%] p-3 pb-0 rounded-lg text-sm ${
-                message.isUser
-                  ? "bg-[#5035f6] text-white rounded-br-none"
-                  : "bg-gray-100 text-gray-800 rounded-bl-none"
+              className={`max-w-[80%] p-3 pb-0 rounded-lg text-sm ${message.isUser
+                ? "bg-[#5035f6] text-white rounded-br-none"
+                : "bg-gray-100 text-gray-800 rounded-bl-none"
 
-              }`
-            }
+                }`
+              }
             >
 
 
@@ -230,6 +304,42 @@ const simulateTyping = async (text) => {
           </button>
         </form>
       </div>
+      {showResetConfirm && (
+        <div className="absolute inset-0 bg-black/20 flex rounded-xl justify-center items-center z-50">
+          <div className="bg-white flex flex-col gap-3 rounded-lg shadow-xl p-6 w-96 max-w-[80%]">
+            {message?.sucess ? <p className='text-sm text-green-500 py-3'>{message?.sucess}</p> : resetLoading ?
+              <div className="py-3 flex justify-center items-center">
+                <div className="loader border-4 border-gray-200 border-t-[#5035f6] rounded-full w-8 h-8 animate-spin"></div>
+              </div>
+              :
+              <>
+                <h3 className="text-md font-semibold text-gray-800">End session and create new?</h3>
+                <p className="text-sm text-gray-600">
+                  This will clear your current form and start a new session.
+                </p>
+                {message?.error && <p className='text-red-500 text-sm'>{message?.error}</p>}
+                <div className="flex justify-end space-x-3">
+                  <button
+                    onClick={() => {
+                      setShowResetConfirm(false)
+                      setMessage({})
+                    }}
+                    className="px-4 py-2 cursor-pointer text-sm rounded border border-gray-300 hover:bg-gray-100"
+                  >
+                    No
+                  </button>
+                  <button
+                    onClick={handleReset}
+                    disabled={resetLoading}
+                    className="px-4 py-2 cursor-pointer text-sm rounded bg-[#5035f6] text-white hover:bg-[#4328f3]"
+                  >
+                    Yes
+                  </button>
+                </div>
+              </>}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
