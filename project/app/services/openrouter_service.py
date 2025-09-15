@@ -25,7 +25,7 @@ def chunk_text(text: str, model: str = OPENROUTER_MODEL_OPENAI_GPT_4O, max_token
 
 
 
-async def summarize_text(text: str, model="gpt-4o", max_chunk_tokens=2000, summary_tokens=400):
+async def summarize_text(text: str, model="gpt-4o", max_chunk_tokens=2000, summary_tokens=400) -> str:
     """Summarize large text in batches."""
     summaries = []
 

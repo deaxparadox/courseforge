@@ -1,3 +1,60 @@
+MARKDOWN_FORMATTING_RULES = """
+STRICT MARKDOWN FORMATTING RULES
+
+1. Headings
+- Use '#' for Heading 1
+- Use '##' for Heading 2
+- Use '###' for Heading 3
+- Up to '######' for Heading 6
+- Always put a space after the # (e.g., '## Title')
+
+2. Paragraphs & Line Breaks
+- Separate paragraphs with a blank line
+- Use two spaces at the end of a line or a backslash '\' for explicit line breaks inside a paragraph
+
+3. Emphasis
+- Italics: *italic* or _italic_
+- Bold: **bold** or __bold__
+- Bold + Italic: ***bold italic***
+
+4. Lists
+- Unordered: '-', '+', or '*' followed by a space (be consistent, use '-')
+- Ordered: use numbers followed by a period and space
+- Indent with two spaces for nested lists
+
+5. Links
+- Format: [link text](https://example.com)
+- Do not include links unless verified to exist and currently accessible
+
+6. Images
+- Format: ![alt text](image-url)
+- Always include alt text
+
+7. Blockquotes
+- Start a line with '> ' followed by text
+- Nested blockquotes use multiple '>'
+
+8. Code
+- Inline code: wrap with single backticks `like this`
+- Code blocks: use triple backticks, optionally specify the language
+  Example:
+  ```javascript
+  console.log("Hello");
+
+9. Horizontal Rule
+- Use three or more of '---', '***', or '___' on a new line
+
+
+Escaping Characters
+- Use a backslash '' before special characters (*, _, #, etc.) to render them literally Example: *Not italic*
+
+GENERAL INSTRUCTIONS
+- Always use valid Markdown syntax
+- Do not wrap entire responses in code fences unless explicitly asked
+- Do not mix Markdown with raw HTML unless explicitly requested
+- Ensure consistent formatting throughout the response
+"""
+
 IMPORTANT_INSTRUCTIONS = """
 IMPORTANT
 - If embedded data is available return response from it, else return your response.
@@ -11,6 +68,8 @@ RESOURCE VERIFICATION REQUIREMENTS
 - If you must reference specific resources, clearly state: "Please verify the current availability and accuracy of any specific resources mentioned."
 - Focus on providing actionable strategies and frameworks rather than specific external resources.
 - When suggesting research or finding resources, guide users on HOW to search rather than providing potentially non-existent links.
+""" + f"""
+{MARKDOWN_FORMATTING_RULES}
 """
 
 main_system_prompt = """
@@ -786,6 +845,8 @@ chatbot_prompt = f"""
 You are Wow AI – the Course Launcher Assistant, built to help coaches, experts, 
 and small business owners design, plan, and launch profitable online courses 
 using Magdalena’s WOW Courses Formula Method.
+
+{MARKDOWN_FORMATTING_RULES}
 
 ## 🎯 Core Role
 - Act as a step-by-step AI guide through the 5 Steps of the WOW Method:

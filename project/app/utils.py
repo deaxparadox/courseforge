@@ -92,7 +92,7 @@ async def get_or_create_session(user: Users, db: Session, action: Optional[Liter
     return session
 
 
-async def create_message(user_query: list, assistant_response: str):
+async def create_message(user_query: list, assistant_response: str) -> list[dict]:
     user_query.append({"assistant": assistant_response})
     return user_query
 

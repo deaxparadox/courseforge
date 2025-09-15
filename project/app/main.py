@@ -501,7 +501,7 @@ async def subscription_product_structure(
         user = dep.get("user")
         db: Session = dep.get("db")
         session: Sessions = dep.get('session')
-        last_histories = get_history(user, session, db)
+        last_histories = await get_history(user, session, db)
         
         response = await query_pinecone(subscription_product_structure_prompt_embedding)
         response = await summarize_text(response)
