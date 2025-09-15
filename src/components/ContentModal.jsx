@@ -3,6 +3,7 @@ import { courseForms } from '../data/courseForms';
 import toast, { Toaster } from 'react-hot-toast';
 import { ExpertActionsArticlesModal } from './module_3/ExpertActionsArticlesModal';
 import Chatbot from './Chat';
+import { MarkdownRendererInitailData } from './TextFormat';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -258,35 +259,11 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
                 {(heading === 'Market Research' || heading === 'Target Group' || heading === 'The Topic of the Course and the Problem you are solving' || heading === '4 Ways to Generate an Online Course Idea') && (
                   <div className="mb-2 text-xs text-gray-500 italic">Please save your result for future reference.</div>
                 )}
-                <ol className="list-decimal pl-5 space-y-2">
-                  {Array.isArray(apiResponse.result)
-                    ? apiResponse.result.map((item, idx) => (
-                      heading === 'Choosing a Niche' ? (
-                        <li
-                          key={idx}
-                          onDoubleClick={() => handlePointDoubleClick(item.replace(/^\d+\.\s*/, ''))}
-                          className="cursor-pointer"
-                        >
-                          {item.replace(/^\d+\.\s*/, '')}
-                        </li>
-                      ) : (
-                        <li key={idx}>{item.replace(/^\d+\.\s*/, '')}</li>
-                      )
-                    ))
-                    : apiResponse.result.split(/\n\d+\./).filter(Boolean).map((item, idx) => (
-                      heading === 'Choosing a Niche' ? (
-                        <li
-                          key={idx}
-                          onDoubleClick={() => handlePointDoubleClick(item.trim().replace(/^\d+\.\s*/, ''))}
-                          className="cursor-pointer"
-                        >
-                          {item.trim().replace(/^\d+\.\s*/, '')}
-                        </li>
-                      ) : (
-                        <li key={idx}>{item.trim().replace(/^\d+\.\s*/, '')}</li>
-                      )
-                    ))}
-                </ol>
+                <MarkdownRendererInitailData
+                  content={apiResponse.result}
+                  heading={heading}
+                  handlePointDoubleClick={handlePointDoubleClick}
+                />
                 {selectedPoint && (
                   <div className="mt-4 p-2 bg-green-100 border border-green-300 rounded text-green-800 text-sm">
                     <b>Selected:</b> {selectedPoint}
