@@ -185,7 +185,7 @@ async def chat_now(dep = Depends(get_user_by_mail)):
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result}, status_code=200) 
     except Exception as e:
         print(format_exc())
@@ -219,7 +219,7 @@ async def choosing_niche(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result}, status_code=200) 
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing choose niche: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -248,7 +248,7 @@ async def market_research(dep = Depends(get_user_by_mail)):
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing market research: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -278,7 +278,7 @@ async def target_group(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing target group: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -308,7 +308,7 @@ async def course_topic(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing course topic: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -341,7 +341,7 @@ async def generate_course(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing generate course: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -375,7 +375,7 @@ async def live_product(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
             return JSONResponse(content={"error": f"Error processing live product idea: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -410,7 +410,7 @@ async def evergreen_product(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing evergreen product: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -446,7 +446,7 @@ async def product_ladder(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing product ladder: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -486,7 +486,7 @@ async def course_structure(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing course structure: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -528,7 +528,7 @@ async def subscription_product_structure(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing subscription product structure: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -564,7 +564,7 @@ async def packaging_process(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing package processing: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -601,7 +601,7 @@ async def life_story(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing left story: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -635,7 +635,7 @@ async def expert_actions(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing expert action: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -673,7 +673,7 @@ async def expert_activities(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing expert activites: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -711,7 +711,7 @@ async def creating_content(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing creating content: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -750,7 +750,7 @@ async def content_rolls_ideas(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing content role idea: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -794,7 +794,7 @@ async def content_roll_script(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing content roll script: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -839,7 +839,7 @@ async def lead_magnet_content(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing lead magnet: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -892,7 +892,7 @@ async def about_me(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing About me: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
@@ -935,7 +935,7 @@ async def mini_offer(
         user_query_response = await create_message(user_query, result)
         user_query_response_json = json.dumps(user_query_response)
         user_message_embedding = await generate_user_message_embedding(user_query_response_json)
-        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing mini offer: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)

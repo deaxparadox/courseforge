@@ -55,7 +55,13 @@ async def query_pinecone(query: str, top_k: int = PINECONE_TOP_K) -> str:
 
 
 
-async def store_user_message_embedding(user_id: str, message_id: int, embedding: list[float], text: str):
+async def store_user_message_embedding(
+    user_id: str, 
+    message_id: int, 
+    embedding: list[float], 
+    text: str, 
+    session_id: str | None = None
+):
     client_pinecone_index.upsert(
         vectors=[
             {
@@ -64,6 +70,7 @@ async def store_user_message_embedding(user_id: str, message_id: int, embedding:
                 "metadata": {
                     "user_id": user_id,
                     "message_id": message_id,
+                    "session_id": session_id,
                     "text": text
                 }
             }
