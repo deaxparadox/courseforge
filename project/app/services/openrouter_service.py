@@ -96,3 +96,22 @@ async def get_gpt_response(
         messages=msg_with_hist
     )
     return msg, response.choices[0].message.content 
+
+
+
+async def get_demo_gpt_response(
+    *,
+    messages: str 
+):
+    resp = await client_openrouter.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=messages,
+        temperature=0.7
+    )
+    return resp.choices[0].message.content
+        
+    # response = client_openrouter.chat.completions.create(
+    #     model=OPENROUTER_MODEL_OPENAI_GPT_4O,
+    #     messages=msg_with_hist
+    # )
+    # return msg, response.choices[0].message.content 

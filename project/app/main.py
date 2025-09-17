@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 
+from .demo.controller import demo_controller
 from .dependencies import get_user_by_mail
 from .database import get_db
 from .models import (
@@ -190,6 +191,12 @@ async def chat_now(dep = Depends(get_user_by_mail)):
     except Exception as e:
         print(format_exc())
         return JSONResponse(content={"error": f"Error chat: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+@app.post("/demo/chat")
+async def chat(dep = Depends(get_user_by_mail)):
+    return
+
 
 @app.post("/module1/choosing-niche")
 async def choosing_niche(
