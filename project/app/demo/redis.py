@@ -17,6 +17,6 @@ def load_state(user_id: str, session_id: str) -> ConversationState:
         return ConversationState(**json.loads(raw))
     return ConversationState(user_id=user_id, session_id=session_id, step="ebook_titles")
 
-def save_state(state: ConversationState):
-    _key = _create_demo_key(user_id=state.user_id, session_id=state.session_id)
+def save_state(state: ConversationState, user_id, session_id):
+    _key = _create_demo_key(user_id=user_id, session_id=session_id)
     r.set(f"{_key}", state.json(), ex=3600)

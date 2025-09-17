@@ -6,7 +6,7 @@ from .schema import ConversationState, DemoUserInput
 from .redis import load_state, save_state
 from .validators import validate_output
 from ..prompts.demo_semi_structure_prompt import state_machine
-from ..services.openrouter_service import get_demo_gpt_response
+from ..services.openrouter_service import get_demo_gpt_response, summarize_text
 
 
 state_machine_options: list[str] = [
@@ -49,27 +49,18 @@ async def demo_controller(dep):
     user_input = DemoUserInput(**(request))
     
     state = load_state(user.id, session.id)
-    step_def = state_machine[state.step]
-    
-
-    # Otherwise, call LLM for generation
+    step_prompt = user_input.question
     context = state.data.copy()
-    context.update(user_input)
-    messages = build_prompt(step_def, context)
-
-    raw = await get_demo_gpt_response(messages)
-    try:
-        parsed = json.loads(raw)
-    except:
-        parsed = {"error": "Invalid JSON", "raw": raw}
-
-    if not validate_output(parsed, step_def["schema"]):
-        return {"session_id": session.id, "error": "Validation failed", "raw": raw}
-
+    messages = build_prompt(step_prompt, context)
+    raw = await get_demo_gpt_response(messages=messages)
+    
     # Save and advance
-    next_state = _get_next_state(step_def)
-    state.data[state.step] = parsed
-    state.step = step_def["next"] or state.step
-    save_state(state)
+    next_state = _get_next_state(state.step)
+    state.data[state.step] = {
+        "user": user_input.question,
+        "assistant": raw
+    }
+    state.step = next_state
+    save_state(state, user.id, session.id)
 
-    return {"message": parsed}
+    return {"result": raw}

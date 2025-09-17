@@ -195,7 +195,14 @@ async def chat_now(dep = Depends(get_user_by_mail)):
 
 @app.post("/demo/chat")
 async def chat(dep = Depends(get_user_by_mail)):
-    return
+    try:
+        return await demo_controller(dep)
+    except Exception as e:
+        print(format_exc())
+        return JSONResponse(
+            content={"error": f"Error processing demo chat: {str(e)}"},
+            status_code=404
+        )
 
 
 @app.post("/module1/choosing-niche")

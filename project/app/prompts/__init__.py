@@ -1,3 +1,9 @@
+CRITIAL_LANGUAGE_RESPONSE_FEATURE = f"""
+CRITICAL:
+- Always generating response in polish.
+"""
+
+
 MARKDOWN_FORMATTING_RULES = """
 STRICT MARKDOWN FORMATTING RULES
 
@@ -68,6 +74,8 @@ RESOURCE VERIFICATION REQUIREMENTS
 - If you must reference specific resources, clearly state: "Please verify the current availability and accuracy of any specific resources mentioned."
 - Focus on providing actionable strategies and frameworks rather than specific external resources.
 - When suggesting research or finding resources, guide users on HOW to search rather than providing potentially non-existent links.
+""" + f"""
+{CRITIAL_LANGUAGE_RESPONSE_FEATURE}
 """ + f"""
 {MARKDOWN_FORMATTING_RULES}
 """

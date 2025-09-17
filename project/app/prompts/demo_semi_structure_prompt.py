@@ -1,5 +1,7 @@
 from typing import Literal
 
+from . import CRITIAL_LANGUAGE_RESPONSE_FEATURE
+
 demo_semi_structure_prompt: str = f"""
 You are Wow AI, a demo assistant built for a fixed campaign flow.
 
@@ -23,12 +25,14 @@ You are Wow AI, a demo assistant built for a fixed campaign flow.
 🔹 Style:
 - Use simple, energetic, motivational tone.
 - Show confidence but don’t overwhelm with options.
-""" 
+""" + f"""
+{CRITIAL_LANGUAGE_RESPONSE_FEATURE}
+"""
 
 
 state_machine: dict[str , dict[str | dict[str, int | str | dict[str | dict[str, dict[str, dict | list]]]]] | None] = {
     "ebook_titles": {
-        "prompt": "Generate 5 ebook titles (3–5 words) and subheadings for the niche: '{{niche}}'. Each item: {title, subheading}.",
+        "prompt": "Generate 5 ebook titles (3–5 words) and subheadings for the niche: '{question}'. Each item: title, subheading.",
         "schema": {
             "type": "array",
             "minItems": 5,
@@ -45,7 +49,7 @@ state_machine: dict[str , dict[str | dict[str, int | str | dict[str | dict[str, 
         "next": "webinar_title"
     },
     "webinar_title": {
-        "prompt": "Generate 3 catchy webinar titles to sell the ebook '{{ebook_choice}}'. Use Magdalena’s framework.",
+        "prompt": "Generate 3 catchy webinar titles to sell the ebook '{question}'. Use Magdalena’s framework.",
         "schema": {
             "type": "array",
             "minItems": 3,
@@ -55,7 +59,7 @@ state_machine: dict[str , dict[str | dict[str, int | str | dict[str | dict[str, 
         "next": "optin_benefits"
     },
     "optin_benefits": {
-        "prompt": "Generate 3 short bullet-point benefits for an opt-in page promoting '{{webinar_choice}}'.",
+        "prompt": "Generate 3 short bullet-point benefits for an opt-in page promoting '{question}'.",
         "schema": {
             "type": "array",
             "minItems": 3,
@@ -75,7 +79,7 @@ state_machine: dict[str , dict[str | dict[str, int | str | dict[str | dict[str, 
         "next": "wrapup"
     },
     "wrapup": {
-        "prompt": "Summarize the full campaign: ebook '{{ebook_choice}}', webinar '{{webinar_choice}}', benefits, and reels. Suggest next action.",
+        "prompt": "Summarize the full campaign: ebook '{ebook_choice}', webinar '{webinar_choice}', benefits, and reels. Suggest next action.",
         "schema": {"type": "string"},
         "next": None
     }
