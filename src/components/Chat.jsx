@@ -4,9 +4,9 @@ import React, { useState, useRef, useEffect } from "react";
 
 import { ChatMessage } from "./TextFormat";
 
-export const Chatbot = ({ onClose }) => {
-  const params = new URLSearchParams(location.search);
-  const selectedTitle = params.get('title') || '';
+export const Chatbot = ({ onClose,selectedTitle }) => {
+  // const params = new URLSearchParams(location.search);
+  // const selectedTitle = params.get('title') || '';
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);

@@ -204,7 +204,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
   }
 
   if (formConfig.length == 0) {
-    return <Chatbot onClose={onClose}></Chatbot>
+    return <Chatbot onClose={onClose} selectedTitle={heading}></Chatbot>
   }
 
   return (
