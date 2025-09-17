@@ -5,6 +5,8 @@ import React, { useState, useRef, useEffect } from "react";
 import { ChatMessage } from "./TextFormat";
 
 export const Chatbot = ({ onClose }) => {
+  const params = new URLSearchParams(location.search);
+  const selectedTitle = params.get('title') || '';
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
@@ -28,7 +30,8 @@ export const Chatbot = ({ onClose }) => {
   }, [message])
 
   useEffect(() => {
-    const saved = localStorage.getItem(`response_wow_ai`);
+    const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
+    const saved = localStorage.getItem(path);
     if (saved) {
       setMessages(saved ? JSON.parse(saved) : null);
     } else {
@@ -48,7 +51,8 @@ I'll help you build your online business.
 
   useEffect(() => {
     if (messages?.length > 0) {
-      localStorage.setItem(`response_wow_ai`, JSON.stringify(messages));
+      const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
+      localStorage.setItem(path, JSON.stringify(messages));
     }
   }, [messages])
 
@@ -72,7 +76,8 @@ I'll help you build your online business.
       console.log(data)
       if (response?.status === 201) {
         setMessage({ sucess: data.message });
-        localStorage.removeItem(`response_wow_ai`)
+        const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
+        localStorage.removeItem(path)
         setMessages([
           {
 
@@ -170,8 +175,10 @@ I'll help you build your online business.
     setIsTyping(true);
 
     const email = localStorage.getItem('customerEmail');
+
+    const path = selectedTitle === "wow-ai" ? '/demo/chat' : '/chat'
     try {
-      const response = await fetch(Baseurl + "/chat", {
+      const response = await fetch(Baseurl + path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: userMessage.text, email }),
