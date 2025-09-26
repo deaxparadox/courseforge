@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 // import DOMPurify from "dompurify";
 
 import { ChatMessage } from "./TextFormat";
+import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 
 export const Chatbot = ({ onClose,selectedTitle }) => {
   // const params = new URLSearchParams(location.search);
@@ -13,6 +14,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
   const [isTyping, setIsTyping] = useState(false); const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [resetLoading, setResetLoading] = useState(false)
   const [message, setMessage] = useState({})
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const listRef = useRef(null);
   const messagesEndRef = useRef(null);
@@ -214,7 +216,7 @@ I'll help you build your online business.
   };
 
   return (
-    <div className="fixed bottom-20 right-6 z-50 w-[400px] h-[450px]  bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200">
+    <div className={`fixed bottom-20 right-6 z-50  ${isExpanded ? "w-[800px] h-[600px]" : "w-[400px] h-[450px]"}   bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
       {/* Header */}
       <div className="flex items-center w-full px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
         <h2 className="text-[15px] font-bold text-white w-[70%]">Wow AI</h2>
@@ -223,6 +225,13 @@ I'll help you build your online business.
           <div className='w-[30%] flex items-center justify-end'>
             <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
               Reset
+            </button>
+            <button
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className="text-white text-xl font-bold ml-2 cursor-pointer w-[25px] h-[25px]"
+              title={isExpanded ? "Collapse" : "Expand"}
+            >
+              {isExpanded ? <FiMinimize2 /> : <FiMaximize2 />}
             </button>
             <button
               className="text-white hover:text-gray-200 text-2xl font-bold ml-2 cursor-pointer"
