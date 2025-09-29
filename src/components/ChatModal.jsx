@@ -79,7 +79,7 @@ function ChatModal({
             onClick={() => setShowResetConfirm(true)}
             className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold"
           >
-            Reset
+            Nastawić
           </button>
           <button
             onClick={() => setIsExpanded((prev) => !prev)}
@@ -124,7 +124,7 @@ function ChatModal({
                   <div className="loader border-4 border-gray-200 border-t-[#5035f6] rounded-full w-6 h-6 animate-spin"></div>
                 </div>
               ) : (
-                "Submit"
+                "Składać"
               )}
             </button>
           )}
@@ -136,7 +136,7 @@ function ChatModal({
           >
             {apiResponse.result ? (
               <>
-                <div className="font-bold mb-2">Result:</div>
+                <div className="font-bold mb-2">Wynik:</div>
                 <MarkdownRendererData
                   content={apiResponse.result}
                 ></MarkdownRendererData>

@@ -220,7 +220,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
 
           <div className='w-[30%] flex items-center justify-end'>
             <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
-              Reset
+              Nastawić
             </button>
             <button
               onClick={() => setIsExpanded((prev) => !prev)}
@@ -311,7 +311,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             ) : (
-              "Send"
+              "Wysłać"
             )}
           </button>
         </form>

@@ -124,7 +124,7 @@ export const MarketingFunnelModal = ({ onClose }) => {
               type="submit"
               className="w-full bg-[#5035f6] text-white py-2 rounded hover:bg-[#3d28b1] cursor-pointer"
             >
-              Submit
+              Składać
             </button>
           )}
         </form>
@@ -137,7 +137,7 @@ export const MarketingFunnelModal = ({ onClose }) => {
           <div ref={responseRef} className="mt-4 p-3 bg-gray-100 rounded text-sm text-gray-800 border border-gray-200">
             {apiResponse.result ? (
               <>
-                <div className="font-bold mb-2">Result:</div>
+                <div className="font-bold mb-2">Wynik:</div>
                 <ol className="list-decimal pl-5 space-y-2">
                   {Array.isArray(apiResponse.result)
                     ? apiResponse.result.map((item, idx) => <li key={idx}>{item.replace(/^\d+\.\s*/, "")}</li>)

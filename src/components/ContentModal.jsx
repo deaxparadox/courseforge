@@ -216,7 +216,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
         <h2 className="text-[15px] w-[70%] font-bold text-white">{heading}</h2>
         <div className='w-[30%] flex items-center justify-end'>
           <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
-            Reset
+            Nastawić
           </button>
           <button
               onClick={() => setIsExpanded((prev) => !prev)}
@@ -254,14 +254,14 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
               <div className="flex justify-center items-center">
                 <div className="loader border-4 border-gray-200 border-t-[#5035f6] rounded-full w-6 h-6 animate-spin"></div>
               </div>
-              : "Submit"}</button>
+              : "Składać"}</button>
           )}
         </form>
         {apiResponse && (
           <div ref={responseRef} className="mt-4 p-3 bg-gray-100 rounded text-sm text-gray-800 border border-gray-200">
             {apiResponse.result ? (
               <>
-                <div className="font-bold mb-2">Result:</div>
+                <div className="font-bold mb-2">Wynik:</div>
                 {heading === 'Choosing a Niche' && (
                   <div className="mb-2 text-xs text-gray-500 italic">Double-click on a niche below to copy it and save for future reference.</div>
                 )}
