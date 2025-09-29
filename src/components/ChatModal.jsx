@@ -150,7 +150,8 @@ function ChatModal({
               className="w-full bg-[#5035f6] text-white py-2 rounded hover:bg-[#3d28b1] cursor-pointer mt-4"
               onClick={handleRegenerate}
             >
-              Regenerate
+              
+            Zregenerować
             </button>
           </div>
         )}
@@ -167,10 +168,11 @@ function ChatModal({
             ) : (
               <>
                 <h3 className="text-md font-semibold text-gray-800">
-                  End session and create new?
+                  
+                 Zakończyć sesję i utworzyć nową?
                 </h3>
                 <p className="text-sm text-gray-600">
-                  This will clear your current form and start a new session.
+                  Spowoduje to wyczyszczenie bieżącego formularza i rozpoczęcie nowej sesji.
                 </p>
                 {message?.error && (
                   <p className="text-red-500 text-sm">{message?.error}</p>

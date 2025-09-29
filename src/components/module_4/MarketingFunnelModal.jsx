@@ -156,7 +156,8 @@ export const MarketingFunnelModal = ({ onClose }) => {
               className="w-full bg-[#5035f6] text-white py-2 rounded hover:bg-[#3d28b1] cursor-pointer mt-4"
               onClick={handleRegenerate}
             >
-              Regenerate
+              
+            Zregenerować
             </button>
           </div>
         )}

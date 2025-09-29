@@ -41,9 +41,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
         {
 
           id: "1",
-          text: `Tell me more about yourself,
-I'll help you build your online business.
-`,
+          text: `Opowiedz mi więcej o sobie, a pomogę Ci rozwinąć Twój biznes online..`,
           isUser: false,
           timestamp: new Date(),
         },
@@ -84,9 +82,7 @@ I'll help you build your online business.
           {
 
             id: "1",
-            text: `Tell me more about yourself,
-I'll help you build your online business.
-`,
+            text: `Opowiedz mi więcej o sobie, a pomogę Ci rozwinąć Twój biznes online..`,
             isUser: false,
             timestamp: new Date(),
           },
@@ -196,12 +192,12 @@ I'll help you build your online business.
 
 
 
-      text = botResponse ? botResponse : "Sorry, I couldn't generate a response. Please try again.";
+      text = botResponse ? botResponse : "Przepraszamy, nie udało mi się wygenerować odpowiedzi. Spróbuj ponownie.";
 
 
       await simulateTyping(text);
     } catch (error) {
-      await simulateTyping("Sorry, something went wrong. Please try again.");
+      await simulateTyping("Przepraszamy, coś poszło nie tak. Spróbuj ponownie.");
     } finally {
       setLoading(false);
 
@@ -303,7 +299,7 @@ I'll help you build your online business.
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => requestAnimationFrame(() => scrollToBottom(true))}
-            placeholder="Type your message..."
+            placeholder="Wpisz wiadomość..."
             disabled={loading || isTyping}
             className="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5035f6] disabled:bg-gray-50 disabled:cursor-not-allowed"
           />
@@ -329,9 +325,10 @@ I'll help you build your online business.
               </div>
               :
               <>
-                <h3 className="text-md font-semibold text-gray-800">End session and create new?</h3>
+                <h3 className="text-md font-semibold text-gray-800">
+                 Zakończyć sesję i utworzyć nową?</h3>
                 <p className="text-sm text-gray-600">
-                  This will clear your current form and start a new session.
+                  Spowoduje to wyczyszczenie bieżącego formularza i rozpoczęcie nowej sesji.
                 </p>
                 {message?.error && <p className='text-red-500 text-sm'>{message?.error}</p>}
                 <div className="flex justify-end space-x-3">
