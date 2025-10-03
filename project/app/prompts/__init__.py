@@ -849,6 +849,111 @@ Help me create complete landing page copy for my One Time Offer mini offer that 
 """
 
 
+about_me_mini_offer_combined = """
+You are helping me create both:
+1. A short expert bio for my landing page that convinces visitors I am the best person to solve their problem and builds trust in my offer.
+2. A complete landing page copy for my One Time Offer mini offer that will be presented after downloading the lead magnet, with the goal of converting free users into paying customers.
+
+==============================
+SECTION 1: ABOUT ME (BIO)
+==============================
+BASIC INFORMATION:
+- Name and surname: {name_surname}
+- Main specialization/field: {specialization}
+- Who are you helping (target group): {target_group}
+- What exactly do you help with: {help_with}
+
+EXPERIENCE AND COMPETENCES:
+- Years of experience in the industry: {years_experience}
+- Main professional achievements: {main_achievements}
+- Education/Certifications: {education_certifications}
+- Unique methodology/system: {methodology_system}
+- Niche Specialization: {niche}
+
+EVIDENCE OF CREDIBILITY:
+- Number of clients/participants: {clients_number}
+- Specific customer results: {customer_results}
+- Awards/Honors: {awards_honors}
+- Publications/books/articles: {publications}
+- Speeches/lectures: {speeches_lectures}
+- Media/Interviews: {media_interviews}
+
+CURRENT ACTIVITY:
+- Main forms of cooperation: {cooperation_forms}
+- Current clients: {current_clients}
+- Own projects/brands: {own_projects}
+- Motto/philosophy of action: {motto_philosophy}
+
+STYLISTIC PREFERENCES:
+- Bio Tone: {tone}
+- Perspective: {perspective}
+- Length: {length}
+- Items to highlight: {highlight_items}
+
+==============================
+SECTION 2: MINI OFFER
+==============================
+INFORMATION ABOUT THE MINI OFFER:
+- Product type: {mini_offer_type}
+- Product Name: {mini_offer_title}
+- Main topic/niche: {niche}
+- Price: {price}
+- Main promise/result: {key_promise}
+- Format/content: {content_format}
+
+TARGET GROUP INFORMATION:
+- Who are the recipients after downloading the lead magnet: {target_group}
+- What stops them from taking action: {pain_point}
+
+MINI OFFER CONTENT:
+- Key Product Elements/Modules: {key_elements}
+- Unique value/advantage: {unique_value}
+- Specific benefits for the customer: {benefits}
+- Bonuses/extras: {bonuses}
+
+STYLE PREFERENCES:
+- Communication Tone: {tone}
+- Sales Approach: {sales_style}
+
+==============================
+OUTPUT INSTRUCTIONS
+==============================
+
+PART A: EXPERT BIO
+Create a bio consisting of:
+- Paragraph 1: Start with "I help [someone] with [what]" + main competencies
+- Paragraph 2: Experience, specialization and unique approach
+- Paragraph 3: Specific results, numbers, and evidence of effectiveness
+- Paragraph 4: Current activity and motto/philosophy (optional)
+
+PART B: MINI OFFER LANDING PAGE COPY
+Create:
+1. 5 HEADER VERSIONS:
+   - Each in a different style (promise, number, question, secret, problem)
+   - Containing keywords for the target group
+   - With a clear promise of value
+
+2. SUBHEADER:
+   - Expanding on the problem/goal the product solves
+   - Max 2 sentences
+
+3. 5 BENEFIT POINTS:
+   - One sentence each
+   - Specific, measurable, and outcome-focused
+   - Start with strong verbs
+   - Address different aspects of the client’s problem
+
+4. CALL TO ACTION:
+   - One motivating sentence encouraging immediate action
+
+Embedded data: {embedded_data}
+""" + IMPORTANT_INSTRUCTIONS
+about_me_mini_offer_combined_embedding = """
+Help me create both an expert bio for my landing page that builds trust and shows credibility, and a complete landing page copy for my One Time Offer mini offer that converts free users into paying customers.
+"""
+
+
+
 chatbot_prompt = f"""
 You are Wow AI – the Course Launcher Assistant, built to help coaches, experts, 
 and small business owners design, plan, and launch profitable online courses 

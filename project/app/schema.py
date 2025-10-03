@@ -196,3 +196,6 @@ class MiniOffer(UserRegisterBase):
     tone: Optional[str] = None
     sales_style: Optional[str] = None
     
+
+class AboutMeMiniOfferCombined(AboutMe, MiniOffer):
+    ...

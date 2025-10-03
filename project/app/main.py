@@ -26,6 +26,7 @@ from .models import (
 )
 from .schema import (
     AboutMe,
+    AboutMeMiniOfferCombined,
     ChoosingNiche,
     ContentRollsIdeas,
     ContentRollScript,
@@ -51,6 +52,8 @@ from .schema import (
 from .prompts import (
     about_me_prompt,
     about_me_prompt_embedding,
+    about_me_mini_offer_combined,
+    about_me_mini_offer_combined_embedding,
     chatbot_prompt,
     choosing_niche_prompt,
     choosing_niche_prompt_embedding,
@@ -859,10 +862,77 @@ async def lead_magnet_content(
         return JSONResponse(content={"error": f"Error processing lead magnet: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
 
 
-@app.post("/module4/about-me")
+
+@app.post("/module4/about-me-combined-mini-offer", tags=["module4", "marketing-funnel", "about-me"])
+async def about_me_combined_mini_offer(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
+):
+    try:
+        request: AboutMeMiniOfferCombined = AboutMeMiniOfferCombined(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get('session')
+        last_histories = await get_history(user, session, db)
+        
+        response = await query_pinecone(about_me_mini_offer_combined_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=about_me_mini_offer_combined,
+            placeholders={
+                "name_surname": request.name_surname,
+                "specialization": request.specialization,
+                "target_group": request.target_group,
+                "help_with": request.help_with,
+                "years_experience": request.years_experience,
+                "main_achievements": request.main_achievements,
+                "education_certifications": request.education_certifications,
+                "methodology_system": request.methodology_system,
+                "niche": request.niche,
+                "clients_number": request.clients_number,
+                "customer_results": request.customer_results,
+                "awards_honors": request.awards_honors,
+                "publications": request.publications,
+                "speeches_lectures": request.speeches_lectures,
+                "media_interviews": request.media_interviews,
+                "cooperation_forms": request.cooperation_forms,
+                "current_clients": request.current_clients,
+                "own_projects": request.own_projects,
+                "motto_philosophy": request.motto_philosophy,
+                "tone": request.tone,
+                "perspective": request.perspective,
+                "length": request.length,
+                "highlight_items": request.highlight_items,
+                "mini_offer_type": request.mini_offer_type,
+                "mini_offer_title": request.mini_offer_title,
+                "key_promise": request.key_promise,
+                "content_format": request.content_format,
+                "pain_point": request.pain_point,
+                "key_elements": request.key_elements,
+                "unique_value": request.unique_value,
+                "benefits": request.benefits,
+                "bonuses": request.bonuses,
+                "sales_style": request.sales_style,
+                # embedded data
+                "embedded_data": response
+            },
+            history=last_histories
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(content={"error": f"Error processing About me: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+
+@app.post("/module4/about-me", tags=["module4", "marketing-funnel"])
 async def about_me(
     dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
+    return about_me_combined_mini_offer(dep=dep)
     try:
         request: AboutMe = AboutMe(**(dep.get("request_schema")))
         user = dep.get("user")
