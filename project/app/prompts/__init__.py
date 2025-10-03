@@ -897,7 +897,6 @@ INFORMATION ABOUT THE MINI OFFER:
 - Product type: {mini_offer_type}
 - Product Name: {mini_offer_title}
 - Main topic/niche: {niche}
-- Price: {price}
 - Main promise/result: {key_promise}
 - Format/content: {content_format}
 
