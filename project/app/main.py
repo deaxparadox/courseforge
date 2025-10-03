@@ -932,7 +932,7 @@ async def about_me_combined_mini_offer(
 async def about_me(
     dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
 ):
-    return about_me_combined_mini_offer(dep=dep)
+    return await about_me_combined_mini_offer(dep=dep)
     try:
         request: AboutMe = AboutMe(**(dep.get("request_schema")))
         user = dep.get("user")
