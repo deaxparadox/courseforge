@@ -79,7 +79,7 @@ function ChatModal({
             onClick={() => setShowResetConfirm(true)}
             className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold"
           >
-            Nastawić
+            Reset
           </button>
           <button
             onClick={() => setIsExpanded((prev) => !prev)}

@@ -220,7 +220,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
 
           <div className='w-[30%] flex items-center justify-end'>
             <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
-              Nastawić
+              Reset
             </button>
             <button
               onClick={() => setIsExpanded((prev) => !prev)}

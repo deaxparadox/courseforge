@@ -55,6 +55,16 @@ export const AboutYouLandingPageModal = ({ onClose }) => {
       perspective: formData.perspective || "",
       length: formData.length || "",
       highlight_items: formData.highlight_items || "",
+      mini_offer_type: formData.mini_offer_type || "",
+      mini_offer_title: formData.mini_offer_title || "",
+      key_promise: formData.key_promise || "",
+      content_format: formData.content_format || "",
+      pain_point: formData.pain_point || "",
+      key_elements: formData.key_elements || "",
+      unique_value: formData.unique_value || "",
+      benefits: formData.benefits || "",
+      bonuses: formData.bonuses || "",
+      sales_style: formData.sales_style || "",
       email
     };
     try {
