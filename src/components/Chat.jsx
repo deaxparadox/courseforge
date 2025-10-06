@@ -215,7 +215,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
   if (!messages || messages.length === 0) return;
 
   const chatText = messages
-    .map(msg => (msg.isUser ? "You: " : "Bot: ") + msg.text)
+    .map(msg => (msg.isUser ? "You: " : "Agent: ") + msg.text)
     .join("\n");
   navigator.clipboard.writeText(chatText)
     .then(() => {
