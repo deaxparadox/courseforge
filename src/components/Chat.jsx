@@ -4,16 +4,18 @@ import React, { useState, useRef, useEffect } from "react";
 
 import { ChatMessage } from "./TextFormat";
 import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
+import { FiCopy } from "react-icons/fi";
 
-export const Chatbot = ({ onClose,selectedTitle }) => {
+export const Chatbot = ({ onClose, selectedTitle }) => {
   // const params = new URLSearchParams(location.search);
   // const selectedTitle = params.get('title') || '';
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isTyping, setIsTyping] = useState(false); const [showResetConfirm, setShowResetConfirm] = useState(false);
-  const [resetLoading, setResetLoading] = useState(false)
-  const [message, setMessage] = useState({})
+  const [isTyping, setIsTyping] = useState(false);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
+  const [message, setMessage] = useState({});
   const [isExpanded, setIsExpanded] = useState(false);
 
   const listRef = useRef(null);
@@ -26,72 +28,74 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
     if (message?.sucess) {
       setTimeout(() => {
         setShowResetConfirm(false);
-        setMessage({})
-      }, 2000)
+        setMessage({});
+      }, 2000);
     }
-  }, [message])
+  }, [message]);
 
   useEffect(() => {
-    const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
+    const path =
+      selectedTitle === "wow-ai" ? "response_wow_ai_chat" : "response_wow_ai";
     const saved = localStorage.getItem(path);
     if (saved) {
       setMessages(saved ? JSON.parse(saved) : null);
     } else {
       setMessages([
         {
-
           id: "1",
           text: `Opowiedz mi więcej o sobie, a pomogę Ci rozwinąć Twój biznes online..`,
           isUser: false,
           timestamp: new Date(),
         },
-      ])
+      ]);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (messages?.length > 0) {
-      const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
+      const path =
+        selectedTitle === "wow-ai" ? "response_wow_ai_chat" : "response_wow_ai";
       localStorage.setItem(path, JSON.stringify(messages));
     }
-  }, [messages])
+  }, [messages]);
 
   const handleReset = async () => {
     setResetLoading(true);
     setMessage({});
     const url = `${Baseurl}/create-session`;
-    const email = localStorage.getItem('customerEmail');
+    const email = localStorage.getItem("customerEmail");
     const payload = {
-      email
+      email,
     };
     try {
       const response = await fetch(url, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
       });
       const data = await response.json();
-      console.log(data)
+      console.log(data);
       if (response?.status === 201) {
         setMessage({ sucess: data.message });
-        const path = selectedTitle === "wow-ai" ? 'response_wow_ai_chat' : 'response_wow_ai'
-        localStorage.removeItem(path)
+        const path =
+          selectedTitle === "wow-ai"
+            ? "response_wow_ai_chat"
+            : "response_wow_ai";
+        localStorage.removeItem(path);
         setMessages([
           {
-
             id: "1",
             text: `Opowiedz mi więcej o sobie, a pomogę Ci rozwinąć Twój biznes online..`,
             isUser: false,
             timestamp: new Date(),
           },
-        ])
+        ]);
       } else {
-        setMessage({ error: "Server Error" })
+        setMessage({ error: "Server Error" });
       }
       setResetLoading(false);
-
     } catch (error) {
       setMessage({ error: "Server Error" });
       setResetLoading(false);
@@ -124,12 +128,9 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
     }
   }, [messages, isTyping]);
   const simulateTyping = async (text) => {
-
-
     await new Promise((resolve) =>
       setTimeout(resolve, 500 + Math.random() * 500)
     );
-
 
     const newMessage = {
       id: Date.now().toString(),
@@ -145,9 +146,7 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
       await new Promise((resolve) => setTimeout(resolve, 10));
       setMessages((prev) =>
         prev.map((msg) =>
-          msg.id === newMessage.id
-            ? { ...msg, text: msg.text + text[i] }
-            : msg
+          msg.id === newMessage.id ? { ...msg, text: msg.text + text[i] } : msg
         )
       );
     }
@@ -172,9 +171,9 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
     requestAnimationFrame(() => scrollToBottom(true));
     setIsTyping(true);
 
-    const email = localStorage.getItem('customerEmail');
+    const email = localStorage.getItem("customerEmail");
 
-    const path = selectedTitle === "wow-ai" ? '/demo/chat' : '/chat'
+    const path = selectedTitle === "wow-ai" ? "/demo/chat" : "/chat";
     try {
       const response = await fetch(Baseurl + path, {
         method: "POST",
@@ -184,23 +183,21 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
 
       const data = await response.json();
 
-
-      const botResponse =
-        data.result;
+      const botResponse = data.result;
 
       let text = "";
 
-
-
-      text = botResponse ? botResponse : "Przepraszamy, nie udało mi się wygenerować odpowiedzi. Spróbuj ponownie.";
-
+      text = botResponse
+        ? botResponse
+        : "Przepraszamy, nie udało mi się wygenerować odpowiedzi. Spróbuj ponownie.";
 
       await simulateTyping(text);
     } catch (error) {
-      await simulateTyping("Przepraszamy, coś poszło nie tak. Spróbuj ponownie.");
+      await simulateTyping(
+        "Przepraszamy, coś poszło nie tak. Spróbuj ponownie."
+      );
     } finally {
       setLoading(false);
-
     }
   };
 
@@ -212,35 +209,38 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
   };
 
   const handleCopy = () => {
-  if (!messages || messages.length === 0) return;
+    if (!messages || messages.length === 0) return;
 
-  const chatText = messages
-    .map(msg => (msg.isUser ? "You: " : "Agent: ") + msg.text)
-    .join("\n");
-  navigator.clipboard.writeText(chatText)
-    .then(() => {
-      setMessage({ sucess: "Chat copied to clipboard!" });
-      setShowResetConfirm(true);
-    })
-    .catch(() => {
-      setMessage({ error: "Failed to copy chat." });
-      setShowResetConfirm(true);
-    });
-};
-
+    const chatText = messages
+      .map((msg) => (msg.isUser ? "You: " : "Agent: ") + msg.text)
+      .join("\n");
+    navigator.clipboard
+      .writeText(chatText)
+      .then(() => {
+        setMessage({ sucess: "Chat copied to clipboard!" });
+        setShowResetConfirm(true);
+      })
+      .catch(() => {
+        setMessage({ error: "Failed to copy chat." });
+        setShowResetConfirm(true);
+      });
+  };
 
   return (
-    <div className={`fixed bottom-20 right-6 z-50  ${isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"}   bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
+    <div
+      className={`fixed bottom-20 right-6 z-50  ${
+        isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"
+      }   bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}
+    >
       {/* Header */}
       <div className="flex items-center w-full px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
         <h2 className="text-[15px] font-bold text-white w-[70%]">Wow AI</h2>
         {onClose && (
-
-          <div className='w-[30%] flex items-center justify-end'>
-            <button  onClick={handleCopy}  className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
-              Copy
-            </button>
-            <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold ml-1">
+          <div className="w-[30%] flex items-center justify-end">
+            <button
+              onClick={() => setShowResetConfirm(true)}
+              className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold ml-1"
+            >
               Reset
             </button>
             <button
@@ -269,20 +269,18 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
         {messages.map((message) => (
           <div
             key={message.id}
-            className={`flex ${message.isUser ? "justify-end" : "justify-start"}`}
+            className={`flex ${
+              message.isUser ? "justify-end" : "justify-start"
+            }`}
           >
             <div
-              className={`max-w-[80%] p-3 pb-0 rounded-lg text-sm ${message.isUser
-                ? "bg-[#5035f6] text-white rounded-br-none"
-                : "bg-gray-100 text-gray-800 rounded-bl-none"
-
-                }`
-              }
+              className={`max-w-[80%] p-3 pb-0 rounded-lg text-sm ${
+                message.isUser
+                  ? "bg-[#5035f6] text-white rounded-br-none"
+                  : "bg-gray-100 text-gray-800 rounded-bl-none"
+              }`}
             >
-
-
               <ChatMessage content={message.text}></ChatMessage>
-
             </div>
           </div>
         ))}
@@ -312,18 +310,28 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
 
       {/* Input Form */}
       <div className="p-4 border-t border-gray-100">
-        <form onSubmit={handleSubmit} className="flex space-x-2">
-          <input
-            ref={inputRef}
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onFocus={() => requestAnimationFrame(() => scrollToBottom(true))}
-            placeholder="Wpisz wiadomość..."
-            disabled={loading || isTyping}
-            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5035f6] disabled:bg-gray-50 disabled:cursor-not-allowed"
-          />
+        <form onSubmit={handleSubmit} className="flex space-x-2 items-center">
+          <div className="relative flex-1">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#5035f6] transition-colors cursor-pointer"
+              aria-label="Copy chat"
+            >
+              <FiCopy size={18} />
+            </button>
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onFocus={() => requestAnimationFrame(() => scrollToBottom(true))}
+              placeholder="Wpisz wiadomość..."
+              disabled={loading || isTyping}
+              className="w-full border border-gray-300 rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#5035f6] disabled:bg-gray-50 disabled:cursor-not-allowed"
+            />
+          </div>
           <button
             type="submit"
             disabled={loading || isTyping || !inputValue.trim()}
@@ -340,23 +348,29 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
       {showResetConfirm && (
         <div className="absolute inset-0 bg-black/20 flex rounded-xl justify-center items-center z-50">
           <div className="bg-white flex flex-col gap-3 rounded-lg shadow-xl p-6 w-96 max-w-[80%]">
-            {message?.sucess ? <p className='text-sm text-green-500 py-3'>{message?.sucess}</p> : resetLoading ?
+            {message?.sucess ? (
+              <p className="text-sm text-green-500 py-3">{message?.sucess}</p>
+            ) : resetLoading ? (
               <div className="py-3 flex justify-center items-center">
                 <div className="loader border-4 border-gray-200 border-t-[#5035f6] rounded-full w-8 h-8 animate-spin"></div>
               </div>
-              :
+            ) : (
               <>
                 <h3 className="text-md font-semibold text-gray-800">
-                 Zakończyć sesję i utworzyć nową?</h3>
+                  Zakończyć sesję i utworzyć nową?
+                </h3>
                 <p className="text-sm text-gray-600">
-                  Spowoduje to wyczyszczenie bieżącego formularza i rozpoczęcie nowej sesji.
+                  Spowoduje to wyczyszczenie bieżącego formularza i rozpoczęcie
+                  nowej sesji.
                 </p>
-                {message?.error && <p className='text-red-500 text-sm'>{message?.error}</p>}
+                {message?.error && (
+                  <p className="text-red-500 text-sm">{message?.error}</p>
+                )}
                 <div className="flex justify-end space-x-3">
                   <button
                     onClick={() => {
-                      setShowResetConfirm(false)
-                      setMessage({})
+                      setShowResetConfirm(false);
+                      setMessage({});
                     }}
                     className="px-4 py-2 cursor-pointer text-sm rounded border border-gray-300 hover:bg-gray-100"
                   >
@@ -370,7 +384,8 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
                     Yes
                   </button>
                 </div>
-              </>}
+              </>
+            )}
           </div>
         </div>
       )}
