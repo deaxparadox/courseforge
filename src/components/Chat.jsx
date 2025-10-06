@@ -211,6 +211,24 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
     }
   };
 
+  const handleCopy = () => {
+  if (!messages || messages.length === 0) return;
+
+  const chatText = messages
+    .map(msg => (msg.isUser ? "You: " : "Bot: ") + msg.text)
+    .join("\n");
+  navigator.clipboard.writeText(chatText)
+    .then(() => {
+      setMessage({ sucess: "Chat copied to clipboard!" });
+      setShowResetConfirm(true);
+    })
+    .catch(() => {
+      setMessage({ error: "Failed to copy chat." });
+      setShowResetConfirm(true);
+    });
+};
+
+
   return (
     <div className={`fixed bottom-20 right-6 z-50  ${isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"}   bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
       {/* Header */}
@@ -219,7 +237,10 @@ export const Chatbot = ({ onClose,selectedTitle }) => {
         {onClose && (
 
           <div className='w-[30%] flex items-center justify-end'>
-            <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
+            <button  onClick={handleCopy}  className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
+              Copy
+            </button>
+            <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold ml-1">
               Reset
             </button>
             <button

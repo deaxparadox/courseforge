@@ -64,6 +64,38 @@ function ChatModal({
     }
   };
 
+  const handleCopy = () => {
+  if (!apiResponse || !apiResponse.result) {
+    setMessage({ error: "No response available to copy." });
+    setShowResetConfirm(true);
+    return;
+  }
+
+  const cleanText = apiResponse.result
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')    
+    .replace(/`{1,3}(.*?)`{1,3}/g, '$1') 
+    .replace(/^\s*>\s?/gm, '')          
+    .replace(/^-{3,}/gm, '')           
+    .replace(/^#+\s?(.*)/gm, '$1')      
+    .replace(/!\[.*?\]\(.*?\)/g, '')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .trim();
+
+  navigator.clipboard.writeText(cleanText)
+    .then(() => {
+      setMessage({ sucess: "Response copied to clipboard!" });
+      setShowResetConfirm(true);
+    })
+    .catch(() => {
+      setMessage({ error: "Failed to copy response." });
+      setShowResetConfirm(true);
+    });
+};
+
+
+
   return (
         <div
         className={`fixed bottom-20 right-6 z-50 ${
@@ -76,8 +108,14 @@ function ChatModal({
 
         <div className="w-[30%] flex items-center justify-end">
           <button
-            onClick={() => setShowResetConfirm(true)}
+             onClick={handleCopy} 
             className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold"
+          >
+            Copy
+          </button>
+          <button
+            onClick={() => setShowResetConfirm(true)}
+            className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold ml-1"
           >
             Reset
           </button>

@@ -209,13 +209,46 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
     return <Chatbot onClose={onClose} selectedTitle={heading}></Chatbot>
   }
 
+  const handleCopy = () => {
+  if (!apiResponse || !apiResponse.result) {
+    setMessage({ error: "No response available to copy." });
+    setShowResetConfirm(true);
+    return;
+  }
+
+  const cleanText = apiResponse.result
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/`{1,3}(.*?)`{1,3}/g, '$1')
+    .replace(/^\s*>\s?/gm, '')  
+    .replace(/^-{3,}/gm, '')          
+    .replace(/^#+\s?(.*)/gm, '$1')   
+    .replace(/!\[.*?\]\(.*?\)/g, '')   
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .trim();
+
+  navigator.clipboard.writeText(cleanText)
+    .then(() => {
+      setMessage({ sucess: "Response copied to clipboard!" });
+      setShowResetConfirm(true);
+    })
+    .catch(() => {
+      setMessage({ error: "Failed to copy response." });
+      setShowResetConfirm(true);
+    });
+};
+
   return (
     <div className={`fixed bottom-20 right-6 z-50 ${isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"} bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
       <Toaster position="top-right" />
       <div className="flex items-center w-full px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
         <h2 className="text-[15px] w-[70%] font-bold text-white">{heading}</h2>
         <div className='w-[30%] flex items-center justify-end'>
-          <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
+          <button  onClick={handleCopy}  className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold">
+            Copy
+          </button>
+          <button onClick={() => setShowResetConfirm(true)} className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold ml-1">
             Reset
           </button>
           <button
