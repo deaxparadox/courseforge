@@ -240,7 +240,7 @@ export const ContentModal = ({ heading, onClose, onNicheComplete }) => {
 };
 
   return (
-    <div className={`fixed bottom-20 right-6 z-50 ${isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"} bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
+    <div className={`fixed bottom-20 right-6 z-50 ${isExpanded ? "w-[800px] h-[550px] md:w-[700px] sm:w-[600px] max-[840px]:w-[650px] max-[685px]:w-[480px] max-[560px]:w-[420px] max-[440px]:w-[360px]" : "w-[400px] h-[450px]"} bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}>
       <Toaster position="top-right" />
       <div className="flex items-center w-full px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
         <h2 className="text-[15px] w-[70%] font-bold text-white">{heading}</h2>

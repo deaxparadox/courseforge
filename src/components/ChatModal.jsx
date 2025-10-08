@@ -99,7 +99,7 @@ function ChatModal({
   return (
         <div
         className={`fixed bottom-20 right-6 z-50 ${
-            isExpanded ? "w-[800px] h-[550px]" : "w-[400px] h-[450px]"
+            isExpanded ? "w-[800px] h-[550px] md:w-[700px] sm:w-[600px] max-[840px]:w-[650px] max-[685px]:w-[480px] max-[560px]:w-[420px] max-[440px]:w-[360px]" : "w-[400px] h-[450px]"
         } bg-white rounded-xl shadow-2xl flex flex-col border border-gray-200`}
         >
       <Toaster position="top-right" />
