@@ -111,7 +111,7 @@ function ChatModal({
              onClick={handleCopy} 
             className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold"
           >
-            Copy
+            Kopia
           </button>
           <button
             onClick={() => setShowResetConfirm(true)}
