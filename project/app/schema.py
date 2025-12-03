@@ -199,3 +199,151 @@ class MiniOffer(UserRegisterBase):
 
 class AboutMeMiniOfferCombined(AboutMe, MiniOffer):
     ...
+    
+    
+class BonusList(UserRegisterBase):
+    course_name: Optional[str] = None
+    main_topic: Optional[str] = None
+    target_group: Optional[str] = None
+    starting_point: Optional[str] = None
+    main_objective: Optional[str] = None
+    main_challenges: Optional[str] = None
+    main_modules: Optional[str] = None
+    key_skills: Optional[str] = None
+    related_topics: Optional[str] = None
+    next_steps: Optional[str] = None
+    additional_skills: Optional[str] = None
+    other_problems: Optional[str] = None
+    preferred_formats: Optional[str] = None
+
+
+class SaleVideoScript(UserRegisterBase):
+    # Course Information
+    course_name: Optional[str] = None
+    main_topic: Optional[str] = None
+    target_group: Optional[str] = None
+    main_problem: Optional[str] = None
+    main_promise: Optional[str] = None
+    course_price: Optional[str] = None
+    course_duration: Optional[str] = None
+    course_format: Optional[str] = None
+    
+    # Host Information
+    host_name: Optional[str] = None
+    industry_experience: Optional[str] = None
+    key_competencies: Optional[str] = None
+    breakthrough_story: Optional[str] = None
+    unique_methodology: Optional[str] = None
+    
+    # Results and Social Proof
+    clients_number: Optional[str] = None
+    customer_results: Optional[str] = None
+    best_testimonials: Optional[str] = None
+    case_study: Optional[str] = None
+    awards_honors: Optional[str] = None
+    
+    # Course Content
+    main_modules: Optional[str] = None
+    valuable_elements: Optional[str] = None
+    tools_materials: Optional[str] = None
+    support_description: Optional[str] = None
+    
+    # Bonuses
+    bonuses_list: Optional[str] = None
+    bonuses_value: Optional[str] = None
+    highlight_bonus: Optional[str] = None
+    
+    # Urgency Elements
+    time_limit: Optional[str] = None
+    quantity_limit: Optional[str] = None
+    limit_justification: Optional[str] = None
+    delay_consequences: Optional[str] = None
+    
+    # Competition and Comparisons
+    alternative_solutions_price: Optional[str] = None
+    cost_of_not_solving: Optional[str] = None
+    unique_advantages: Optional[str] = None
+    
+    # Warranty and Security
+    warranty_type: Optional[str] = None
+    warranty_terms: Optional[str] = None
+    additional_assurances: Optional[str] = None
+    
+    # Stylistic Preferences
+    recording_tone: Optional[str] = None
+    communication_style: Optional[str] = None
+    main_emotions: Optional[str] = None
+    
+    # Sample Transcripts (optional)
+    sample_transcripts: Optional[str] = None
+
+
+class WebinarTitleContent(UserRegisterBase):
+    # Course/Product Information
+    course_name: Optional[str] = None
+    main_topics: Optional[str] = None
+    main_promise: Optional[str] = None
+    course_price: Optional[str] = None
+    
+    # Customer Information
+    target_group: Optional[str] = None
+    main_problems: Optional[str] = None
+    main_desires: Optional[str] = None
+    awareness_level: Optional[str] = None  # low/medium/high
+    
+    # Webinar Content Guidelines
+    limiting_beliefs: Optional[str] = None  # mindset barriers to address
+    global_opportunities: Optional[str] = None  # why now is the right time
+    systems_technologies: Optional[str] = None  # specific solution/method
+    
+    # Title Preferences
+    title_type: Optional[str] = None  # number, promise, question, provocation, other
+    keywords: Optional[str] = None
+    tone: Optional[str] = None  # professional, friendly, provocative, educational
+
+
+class SalesPages(UserRegisterBase):
+    # Core context
+    target_group: Optional[str] = None  # description, problems/goals, situations, objections, emotions, frustrations
+    product_name: Optional[str] = None
+    transformation: Optional[str] = None
+    usp: Optional[str] = None
+    brand_value_proposition: Optional[str] = None  # I help (who) (with what) (how)
+    speech_style: Optional[str] = None
+
+    # Additional information
+    core_product_promise: Optional[str] = None
+    product_price: Optional[str] = None
+    main_benefits: Optional[str] = None  # 3-5 most important benefits
+    key_features: Optional[str] = None  # what's included
+    best_testimonials: Optional[str] = None  # 2-3 strongest opinions
+    warranty: Optional[str] = None  # warranty type / terms
+    urgency_elements: Optional[str] = None  # time/quantity constraints
+
+    # Optional style calibration
+    communication_examples: Optional[str] = None  # examples of brand communication to match tone
+
+
+class SalesEmails(UserRegisterBase):
+    # Core context
+    target_group: Optional[str] = None  # description, problems/goals, situations, objections, emotions, frustrations
+    product_name: Optional[str] = None
+    transformation: Optional[str] = None
+    usp: Optional[str] = None
+    brand_value_proposition: Optional[str] = None  # I help (who) (with what) (how)
+    speech_style: Optional[str] = None
+
+    # Additional information
+    core_product_promise: Optional[str] = None
+    product_price: Optional[str] = None
+    main_benefits: Optional[str] = None  # 3-5 most important benefits
+    key_features: Optional[str] = None  # what's included
+    best_testimonials: Optional[str] = None  # 2-3 strongest opinions
+    warranty: Optional[str] = None  # warranty type / terms
+    urgency_elements: Optional[str] = None  # time/quantity constraints
+
+    # Optional style calibration
+    communication_examples: Optional[str] = None  # examples of brand communication to match tone
+
+    # Email specific
+    email_type: Optional[str] = None  # opening, objections, close, testimonials, case-study, soft-sell

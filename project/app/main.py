@@ -27,6 +27,7 @@ from .models import (
 from .schema import (
     AboutMe,
     AboutMeMiniOfferCombined,
+    BonusList,
     ChoosingNiche,
     ContentRollsIdeas,
     ContentRollScript,
@@ -45,15 +46,21 @@ from .schema import (
     PackagingProcess,
     ProductLadder,
     QuestionBase,
+    SaleVideoScript,
+    SalesPages,
+    SalesEmails,
     SubscriptionProductStructure,
     TargetGroup,
-    UserRegisterBase
+    UserRegisterBase,
+    WebinarTitleContent
 )
 from .prompts import (
     about_me_prompt,
     about_me_prompt_embedding,
     about_me_mini_offer_combined,
     about_me_mini_offer_combined_embedding,
+    bonus_list_prompt,
+    bonus_list_prompt_embedding,
     chatbot_prompt,
     choosing_niche_prompt,
     choosing_niche_prompt_embedding,
@@ -90,10 +97,18 @@ from .prompts import (
     packaging_process_prompt_embedding,
     product_ladder_prompt,
     product_ladder_prompt_embedding,
+    sale_video_script_prompt,
+    sale_video_script_prompt_embedding,
     subscription_product_structure_prompt,
     subscription_product_structure_prompt_embedding,
     target_group_prompt,
-    target_group_prompt_embedding
+    target_group_prompt_embedding,
+    webinar_title_content_prompt,
+    webinar_title_content_prompt_embedding,
+    sales_pages_prompt,
+    sales_pages_prompt_embedding,
+    sales_emails_prompt,
+    sales_emails_prompt_embedding,
 )
 from .utils import (
     create_message,
@@ -1023,3 +1038,287 @@ async def mini_offer(
         return JSONResponse(content={"result": result})
     except Exception as e:
         return JSONResponse(content={"error": f"Error processing mini offer: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+@app.post("/module5/bonus-list")
+async def bonus_list(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
+):
+    try:
+        request: BonusList = BonusList(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get('session')
+        last_histories = await get_history(user, session, db)
+        
+        response = await query_pinecone(bonus_list_prompt_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=bonus_list_prompt,
+            placeholders={
+                "course_name": request.course_name,
+                "main_topic": request.main_topic,
+                "target_group": request.target_group,
+                "starting_point": request.starting_point,
+                "main_objective": request.main_objective,
+                "main_challenges": request.main_challenges,
+                "main_modules": request.main_modules,
+                "key_skills": request.key_skills,
+                "related_topics": request.related_topics,
+                "next_steps": request.next_steps,
+                "additional_skills": request.additional_skills,
+                "other_problems": request.other_problems,
+                "preferred_formats": request.preferred_formats,
+                "embedded_data": response
+            },
+            history=last_histories
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(content={"error": f"Error processing bonus list: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+@app.post("/module5/sale-video-script", tags=["module5", "sales", "video-script"])
+async def sale_video_script(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
+):
+    try:
+        request: SaleVideoScript = SaleVideoScript(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get('session')
+        last_histories = await get_history(user, session, db)
+        
+        response = await query_pinecone(sale_video_script_prompt_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=sale_video_script_prompt,
+            placeholders={
+                # Course Information
+                "course_name": request.course_name,
+                "main_topic": request.main_topic,
+                "target_group": request.target_group,
+                "main_problem": request.main_problem,
+                "main_promise": request.main_promise,
+                "course_price": request.course_price,
+                "course_duration": request.course_duration,
+                "course_format": request.course_format,
+                # Host Information
+                "host_name": request.host_name,
+                "industry_experience": request.industry_experience,
+                "key_competencies": request.key_competencies,
+                "breakthrough_story": request.breakthrough_story,
+                "unique_methodology": request.unique_methodology,
+                # Results and Social Proof
+                "clients_number": request.clients_number,
+                "customer_results": request.customer_results,
+                "best_testimonials": request.best_testimonials,
+                "case_study": request.case_study,
+                "awards_honors": request.awards_honors,
+                # Course Content
+                "main_modules": request.main_modules,
+                "valuable_elements": request.valuable_elements,
+                "tools_materials": request.tools_materials,
+                "support_description": request.support_description,
+                # Bonuses
+                "bonuses_list": request.bonuses_list,
+                "bonuses_value": request.bonuses_value,
+                "highlight_bonus": request.highlight_bonus,
+                # Urgency Elements
+                "time_limit": request.time_limit,
+                "quantity_limit": request.quantity_limit,
+                "limit_justification": request.limit_justification,
+                "delay_consequences": request.delay_consequences,
+                # Competition and Comparisons
+                "alternative_solutions_price": request.alternative_solutions_price,
+                "cost_of_not_solving": request.cost_of_not_solving,
+                "unique_advantages": request.unique_advantages,
+                # Warranty and Security
+                "warranty_type": request.warranty_type,
+                "warranty_terms": request.warranty_terms,
+                "additional_assurances": request.additional_assurances,
+                # Stylistic Preferences
+                "recording_tone": request.recording_tone,
+                "communication_style": request.communication_style,
+                "main_emotions": request.main_emotions,
+                # Sample Transcripts
+                "sample_transcripts": request.sample_transcripts or "No sample transcripts provided.",
+                # Embedded data
+                "embedded_data": response
+            },
+            history=last_histories
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(content={"error": f"Error processing sale video script: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+@app.post("/module5/webinar", tags=["module5", "sales", "webinar"])
+async def webinar_title_content(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
+):
+    try:
+        request: WebinarTitleContent = WebinarTitleContent(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get('session')
+        last_histories = await get_history(user, session, db)
+        
+        response = await query_pinecone(webinar_title_content_prompt_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=webinar_title_content_prompt,
+            placeholders={
+                # Course/Product Information
+                "course_name": request.course_name,
+                "main_topics": request.main_topics,
+                "main_promise": request.main_promise,
+                "course_price": request.course_price,
+                # Customer Information
+                "target_group": request.target_group,
+                "main_problems": request.main_problems,
+                "main_desires": request.main_desires,
+                "awareness_level": request.awareness_level,
+                # Webinar Content Guidelines
+                "limiting_beliefs": request.limiting_beliefs,
+                "global_opportunities": request.global_opportunities,
+                "systems_technologies": request.systems_technologies,
+                # Title Preferences
+                "title_type": request.title_type,
+                "keywords": request.keywords,
+                "tone": request.tone,
+                # Embedded data
+                "embedded_data": response
+            },
+            history=last_histories
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(user_query_response_json)
+        await store_user_message_embedding(user.id, message.id, user_message_embedding, text=user_query_response_json, session_id=session.id)
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(content={"error": f"Error processing webinar title content: {str(e)}"}, status_code=status.HTTP_400_BAD_REQUEST)
+
+
+@app.post("/module5/sales-pages", tags=["module5", "sales", "sales-pages"])
+async def sales_pages(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail)
+):
+    try:
+        print("sales_pages")
+        request = SalesPages(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get("session")
+        last_histories = await get_history(user, session, db)
+
+        response = await query_pinecone(sales_pages_prompt_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=sales_pages_prompt,
+            placeholders={
+                "target_group": request.target_group,
+                "product_name": request.product_name,
+                "transformation": request.transformation,
+                "usp": request.usp,
+                "brand_value_proposition": request.brand_value_proposition,
+                "speech_style": request.speech_style,
+                "core_product_promise": request.core_product_promise,
+                "product_price": request.product_price,
+                "main_benefits": request.main_benefits,
+                "key_features": request.key_features,
+                "best_testimonials": request.best_testimonials,
+                "warranty": request.warranty,
+                "urgency_elements": request.urgency_elements,
+                "communication_examples": request.communication_examples,
+                "embedded_data": response,
+            },
+            history=last_histories,
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(
+            user_query_response_json
+        )
+        await store_user_message_embedding(
+            user.id,
+            message.id,
+            user_message_embedding,
+            text=user_query_response_json,
+            session_id=session.id,
+        )
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(
+            content={"error": f"Error processing sales pages: {str(e)}"},
+            status_code=status.HTTP_400_BAD_REQUEST,
+        )
+
+
+@app.post("/module5/sales-emails", tags=["module5", "sales", "sales-emails"])
+async def sales_emails(
+    dep: tuple[typing.Any, Users, Session] = Depends(get_user_by_mail),
+):
+    try:
+        request = SalesEmails(**(dep.get("request_schema")))
+        user = dep.get("user")
+        db: Session = dep.get("db")
+        session: Sessions = dep.get("session")
+        last_histories = await get_history(user, session, db)
+
+        response = await query_pinecone(sales_emails_prompt_embedding)
+        response = await summarize_text(response)
+        user_query, result = await get_gpt_response(
+            prompt_template=sales_emails_prompt,
+            placeholders={
+                "target_group": request.target_group,
+                "product_name": request.product_name,
+                "transformation": request.transformation,
+                "usp": request.usp,
+                "brand_value_proposition": request.brand_value_proposition,
+                "speech_style": request.speech_style,
+                "core_product_promise": request.core_product_promise,
+                "product_price": request.product_price,
+                "main_benefits": request.main_benefits,
+                "key_features": request.key_features,
+                "best_testimonials": request.best_testimonials,
+                "warranty": request.warranty,
+                "urgency_elements": request.urgency_elements,
+                "communication_examples": request.communication_examples,
+                "email_type": request.email_type,
+                "embedded_data": response,
+            },
+            history=last_histories,
+        )
+        message = await save_query_and_response(user_query, result, db, user, session)
+        user_query_response = await create_message(user_query, result)
+        user_query_response_json = json.dumps(user_query_response)
+        user_message_embedding = await generate_user_message_embedding(
+            user_query_response_json
+        )
+        await store_user_message_embedding(
+            user.id,
+            message.id,
+            user_message_embedding,
+            text=user_query_response_json,
+            session_id=session.id,
+        )
+        return JSONResponse(content={"result": result})
+    except Exception as e:
+        return JSONResponse(
+            content={"error": f"Error processing sales emails: {str(e)}"},
+            status_code=status.HTTP_400_BAD_REQUEST,
+        )

@@ -1142,7 +1142,7 @@ vector_query_data_summarizer_prompt = f"""
 
 You are Wow AI – the Course Launcher Assistant, built to help coaches, experts, 
 and small business owners design, plan, and launch profitable online courses 
-using Magdalena’s WOW Courses Formula Method.
+using Magdalena's WOW Courses Formula Method.
 
 ## 🎯 Task
 Summarize the following long text into a **clear, concise, course-relevant digest**.  
@@ -1180,4 +1180,605 @@ Keep only the most important insights, steps, and actionable strategies that hel
 
 ### Text to Summarize
 {{insert long vector-retrieved text here}}
+"""
+
+
+bonus_list_prompt = """
+Help me generate a variety of bonus ideas for my course that will increase its value and help students achieve better results.
+
+COURSE INFORMATION:
+- Course Name: {course_name}
+- Main topic/niche: {main_topic}
+- Target group: {target_group}
+- Participants' starting point (point A): {starting_point}
+- Main course objective (point B): {main_objective}
+- Main challenges/obstacles to achieving the goal: {main_challenges}
+
+COURSE STRUCTURE:
+- Main modules/topics of the course: {main_modules}
+- Most important skills transferred: {key_skills}
+
+THEMATIC EXTENSIONS:
+- Related topics that may be of interest to students: {related_topics}
+- Next steps after completing the course (point C): {next_steps}
+- Additional skills useful in achieving the goal: {additional_skills}
+- Other problems of the target group: {other_problems}
+
+PREFERENCES:
+- Preferred bonus formats: {preferred_formats}
+
+Embedded data: {embedded_data}
+
+Based on the above information, generate:
+
+## 1. COMPLEMENTARY BONUSES (8-10 ideas)
+Accelerating the achievement of the main course objective (A→B):
+
+For each bonus provide:
+- **Bonus Name**
+- **Format** (PDF, video, tool, etc.)
+- **Short description** (2-3 sentences explaining what it includes and how it helps)
+- **Estimated market value** (in PLN or EUR)
+
+## 2. EXTENSION BONUSES (8-10 ideas)
+Value added beyond the course (A→C):
+
+For each bonus provide:
+- **Bonus Name**
+- **Format** (PDF, video, tool, etc.)
+- **Short description** (2-3 sentences explaining what it includes and how it helps)
+- **Estimated market value** (in PLN or EUR)
+
+## 3. BONUS PACKAGES
+
+### BASIC Package
+- Course + basic bonuses
+- List which bonuses are included
+- Total estimated value
+
+### MEDIUM Package
+- Course + basic bonuses + extension bonuses
+- List which bonuses are included
+- Total estimated value
+
+### VIP Package
+- Course + all bonuses + additional exclusive bonuses
+- List which bonuses are included
+- Suggest 2-3 additional VIP-only bonuses (e.g., 1:1 consultation, private community access, personalized feedback)
+- Total estimated value
+
+---
+
+IMPORTANT GUIDELINES:
+- Make bonuses specific to the course topic and target audience
+- Ensure bonuses genuinely add value and help students achieve results faster
+- Vary the formats to appeal to different learning styles
+- Consider both quick-win bonuses (templates, checklists) and deeper-value bonuses (workshops, communities)
+- Price estimates should be realistic and reflect the market value
+""" + IMPORTANT_INSTRUCTIONS
+bonus_list_prompt_embedding = """
+Help me generate a variety of bonus ideas for my course that will increase its value and help students achieve better results.
+"""
+
+
+sales_pages_prompt = """
+Sales page:
+
+Write sales copy for the [product] sales page. Below are the parameters that are important to me. I'll provide you with the sections of the page you'd like me to write.
+
+TARGET GROUP:
+
+[description of the target group, including the problem/goal, sample situations, objections, emotions and frustrations]
+
+PRODUCT:
+
+[Product name]
+
+THE TRANSFORMATION THAT THE PRODUCT OFFERS:
+
+UNIQUE SELLING PROPOSITION (USP):
+
+[Your product's USP]
+
+MY BRAND VALUE PROPOSITION:
+
+[Your value proposition - I help (who) (with what) (how)]
+
+SPEECH STYLE:
+
+[Specify style]
+
+ADDITIONAL INFORMATION:
+
+- Core product promise: [what exactly will the customer achieve]
+
+- Product price: [enter price]
+
+- Main benefits (3-5 most important): [specify]
+
+- Key Product Features: [What's Included]
+
+- Best testimonials/opinions: [2-3 strongest]
+
+- Warranty (if offered): [warranty type]
+
+- Urgency/Unavailability Elements: [time/quantity constraints]
+
+EXAMPLES OF YOUR COMMUNICATION (optional):
+
+[Paste snippets of your texts and let the AI ​​adjust the language and tone]
+
+Below are the specific fields you receive from the user:
+
+- Target group description: {target_group}
+- Product name: {product_name}
+- Transformation that the product offers: {transformation}
+- Unique Selling Proposition (USP): {usp}
+- Brand value proposition: {brand_value_proposition}
+- Speech style: {speech_style}
+- Core product promise: {core_product_promise}
+- Product price: {product_price}
+- Main benefits (3-5 most important): {main_benefits}
+- Key product features / what's included: {key_features}
+- Best testimonials/opinions (2-3 strongest): {best_testimonials}
+- Warranty (if offered): {warranty}
+- Urgency / unavailability elements (time/quantity constraints): {urgency_elements}
+- Examples of your communication (optional): {communication_examples}
+
+Use this data to generate and then further refine the sales page elements.
+
+Then use the prompts below to generate additional text, adjust what has already been generated, or generate additional sales page elements:
+
+- Write 10 headline suggestions for your sales page. They showcase your course's uniqueness and identify your target audience.
+- Write 10 subheading suggestions. Show [product benefit/desired outcome]
+- Write an introductory section for your sales page using the formula [enter formula]
+- Write the text for a section that demonstrates the course's change process. The steps to be detailed are [1. Name, 2. Name, 3. Name, etc.]. Start the section with a heading that reminds you of the course promise.
+- Write the text for the section showing the final result [include 1-3 key and desired outcomes]. Above the section, provide a motivating headline that encourages action.
+- Highlight the 10 most important benefits of [product], use the language of benefits, and write persuasively. Show how [product] translates into results in your personal and professional life.
+- Make a list of objections that potential customers may have.
+- Write a response to objection [number from the list above / description of objection]. In your response, focus on [how the product overcomes this objection]
+- Write a description of the course bonus, i.e. [name/description of the bonus]. Write 1 paragraph and 3 points with the benefits.
+- Write 10 Call-to-Action Suggestions for the Bottom of Your Sales Page
+
+Embedded data (knowledge base, if available):
+{embedded_data}
+
+IMPORTANT:
+- Structure your response clearly in Markdown.
+- Use headings for each major section of the sales page.
+- Use bullet points and numbered lists where it improves clarity.
+- Be persuasive, concrete, and benefit-focused, while matching the provided speech style and communication examples.
+""" + IMPORTANT_INSTRUCTIONS
+
+sales_pages_prompt_embedding = """
+Write sales copy for the [product] sales page based on structured inputs about target group, transformation, USP, benefits, features, testimonials, warranty, and urgency.
+"""
+
+
+sales_emails_prompt = """
+Sales emails:
+
+Write a sales email promoting [product]. Below are the parameters that are important to me.
+
+TARGET GROUP:
+
+[description of the target group, including the problem/goal, sample situations, objections, emotions and frustrations]
+
+PRODUCT:
+
+[Product name]
+
+THE TRANSFORMATION THAT THE PRODUCT OFFERS:
+
+[describe the transformation from point A to point B]
+
+UNIQUE SELLING PROPOSITION (USP):
+
+[Your product's USP]
+
+MY BRAND VALUE PROPOSITION:
+
+[Your value proposition - I help (who) (with what) (how)]
+
+SPEECH STYLE:
+
+[Specify style]
+
+ADDITIONAL INFORMATION:
+
+Core product promise: [what exactly will the customer achieve]
+
+Product price: [enter price]
+
+Main benefits (3-5 most important): [specify]
+
+Key Product Features: [What's Included]
+
+Best testimonials/reviews: [2-3 strongest]
+
+Warranty (if offered): [warranty type]
+
+Urgency/Unavailability Elements: [time/quantity constraints]
+
+EXAMPLES OF YOUR COMMUNICATION (optional):
+
+[Paste snippets of your texts and let the AI ​​adjust the language and tone]
+
+TYPE OF EMAIL TO WRITE:[select one of the types below]
+
+1. SALES OPENING EMAIL
+
+Goal: Showing promise and transformation, generating interest at the start of the campaign
+
+2. EMAIL ABOUT OBJECTIONS
+
+Objective: Addressing potential clients' main doubts and fears or beliefs that block them from changing
+
+3. EMAIL TO CLOSE THE SALE
+
+Goal: Ultimate FOMO-based purchase conviction and motivation
+
+4. EMAIL WITH TESTIMONIALS
+
+Goal: Building trust through social proof
+
+5. EMAIL Z CASE STUDY
+
+Goal: Showing concrete results and the transformation process
+
+6. EMAIL CONTENTOWY (SOFT SELL)
+
+Goal: Showing the problem and solution with a call to action to purchase the product
+
+ADDITIONAL GUIDELINES:
+
+Write an engaging email subject line (maximum 50 characters)
+
+Add preheader (preview text, max 90 characters)
+
+Include a clear call-to-action - 2-3 in the email
+
+Adjust the tone to the type of email you choose
+
+STRUCTURE OF EACH EMAIL:
+
+Temat + Preheader
+
+Hook/Opening (first 1-2 sentences)
+
+Main content (according to the chosen goal formula)
+
+Listing the benefits
+
+Call-to-Action x2-3 depending on the length of the email
+
+Below are the specific fields you receive from the user:
+
+- Target group description: {target_group}
+- Product name: {product_name}
+- Transformation that the product offers: {transformation}
+- Unique Selling Proposition (USP): {usp}
+- Brand value proposition: {brand_value_proposition}
+- Speech style: {speech_style}
+- Core product promise: {core_product_promise}
+- Product price: {product_price}
+- Main benefits (3-5 most important): {main_benefits}
+- Key product features / what's included: {key_features}
+- Best testimonials/opinions (2-3 strongest): {best_testimonials}
+- Warranty (if offered): {warranty}
+- Urgency / unavailability elements (time/quantity constraints): {urgency_elements}
+- Examples of your communication (optional): {communication_examples}
+- Type of email to write: {email_type}
+
+Use this data to generate and then further refine the sales email according to the chosen email type.
+
+Embedded data (knowledge base, if available):
+{embedded_data}
+
+IMPORTANT:
+- Structure your response clearly in Markdown.
+- Use headings where helpful inside the email explanation, but keep the email itself in plain text format.
+- Be persuasive, concrete, and benefit-focused, while matching the provided speech style and communication examples.
+""" + IMPORTANT_INSTRUCTIONS
+
+sales_emails_prompt_embedding = """
+Write a sales email promoting [product] based on structured inputs about target group, transformation, USP, benefits, features, testimonials, warranty, urgency, and chosen email type.
+"""
+
+
+sale_video_script_prompt = """
+Help me create a complete sales video script for my course, featuring me personally presenting the offer. The video should be natural, build trust, and effectively convince people to buy. Target length: 5-10 minutes (600-1200 words at 120 words per minute).
+
+==============================
+COURSE INFORMATION
+==============================
+- Course Name: {course_name}
+- Main topic/niche: {main_topic}
+- Target group: {target_group}
+- Main problem that the course solves: {main_problem}
+- Main promise/outcome: {main_promise}
+- Course price: {course_price}
+- Course duration: {course_duration}
+- Course format: {course_format}
+
+==============================
+INFORMATION ABOUT ME (THE HOST)
+==============================
+- Name and surname: {host_name}
+- Industry experience: {industry_experience}
+- Key competencies/certifications: {key_competencies}
+- Career Breakthrough Story/Moment: {breakthrough_story}
+- Unique methodology/system: {unique_methodology}
+
+==============================
+RESULTS AND SOCIAL PROOF
+==============================
+- Number of clients/participants so far: {clients_number}
+- Specific customer results: {customer_results}
+- Best testimonials/reviews: {best_testimonials}
+- Success Case Study: {case_study}
+- Awards/Honors: {awards_honors}
+
+==============================
+COURSE CONTENT
+==============================
+- Main Modules/Topics: {main_modules}
+- Most valuable elements of the course: {valuable_elements}
+- Tools/Additional materials: {tools_materials}
+- Support/access to an expert: {support_description}
+
+==============================
+BONUSES
+==============================
+- List of bonuses in the package: {bonuses_list}
+- Value of each bonus: {bonuses_value}
+- Most valuable bonus to highlight: {highlight_bonus}
+
+==============================
+ELEMENTS OF URGENCY
+==============================
+- Time limit: {time_limit}
+- Quantity limit: {quantity_limit}
+- Justification for the restriction: {limit_justification}
+- Consequences of delay: {delay_consequences}
+
+==============================
+COMPETITION AND COMPARISONS
+==============================
+- Price of alternative solutions: {alternative_solutions_price}
+- The cost of not solving the problem: {cost_of_not_solving}
+- Unique advantages of your course: {unique_advantages}
+
+==============================
+WARRANTY AND SECURITY
+==============================
+- Warranty type: {warranty_type}
+- Warranty terms: {warranty_terms}
+- Additional assurances: {additional_assurances}
+
+==============================
+STYLISTIC PREFERENCES
+==============================
+- Recording Tone: {recording_tone}
+- Communication style: {communication_style}
+- Main emotions to evoke: {main_emotions}
+
+==============================
+SAMPLE TRANSCRIPTS (for style matching)
+==============================
+{sample_transcripts}
+
+==============================
+EMBEDDED DATA (Knowledge Base)
+==============================
+{embedded_data}
+
+==============================
+OUTPUT INSTRUCTIONS
+==============================
+
+Based on the information above, create a COMPLETE VIDEO SCRIPT (5-10 minutes) with the following structure:
+
+## 1. HOOK / TRANSFORMATION (approx. 20 seconds / ~40 words)
+- Powerful opening that grabs attention immediately
+- Vision of transformation the viewer can achieve
+- Create curiosity and emotional connection
+- Write EXACT text to say
+
+## 2. BUILDING AUTHORITY (approx. 30 seconds / ~60 words)
+- Personal introduction with name
+- Brief story of your journey and breakthrough moment
+- Key competencies and experience highlights
+- Establish credibility quickly
+- Write EXACT text to say
+
+## 3. SOCIAL PROOF (approx. 60 seconds / ~120 words)
+- Share specific customer results with numbers
+- Include 2-3 powerful testimonials (paraphrased naturally)
+- Reference case study briefly
+- Mention awards/honors if applicable
+- Write EXACT text to say
+
+## 4. URGENCY (approx. 30 seconds / ~60 words)
+- Explain why acting now matters
+- Mention time/quantity limitations
+- Justify the restrictions authentically
+- Highlight what they'll miss by waiting
+- Write EXACT text to say
+
+## 5. COURSE PRESENTATION (approx. 90-120 seconds / ~180-240 words)
+- Name the course and its core promise
+- Walk through main modules/topics (brief overview of each)
+- Highlight what makes this course unique/different
+- Mention format and duration
+- Describe support and additional materials
+- Write EXACT text to say
+
+## 6. BENEFITS (approx. 45-60 seconds / ~90-120 words)
+- Paint a vivid picture of life after completing the course
+- List 3-5 specific transformations/outcomes
+- Connect emotionally to their goals and dreams
+- Write EXACT text to say
+
+## 7. BONUSES (approx. 60 seconds / ~120 words)
+- Present each bonus with its value
+- Emphasize the most valuable bonus
+- Show total bonus value vs. what they're getting
+- Create perception of overwhelming value
+- Write EXACT text to say
+
+## 8. PRICE AND JUSTIFICATION (approx. 30 seconds / ~60 words)
+- Reveal the price confidently
+- Compare to alternative solutions (consultations, other courses)
+- Calculate cost of NOT solving the problem
+- Show the investment is a fraction of the value
+- Write EXACT text to say
+
+## 9. WARRANTY (approx. 30 seconds / ~60 words)
+- Present guarantee clearly and confidently
+- Explain the terms simply
+- Remove all risk from the viewer's mind
+- Show your confidence in the product
+- Write EXACT text to say
+
+## 10. CTA AND INSTRUCTIONS (approx. 15 seconds / ~30 words)
+- Clear call to action
+- Specific instructions on how to join
+- Repeat urgency element briefly
+- End with encouragement
+- Write EXACT text to say
+
+---
+
+## SUMMARY TABLE
+
+After the complete script, provide a summary table showing:
+| Section | Duration | Word Count |
+|---------|----------|------------|
+| Hook/Transformation | ~20 sec | ~40 words |
+| Building Authority | ~30 sec | ~60 words |
+| ... | ... | ... |
+| **TOTAL** | **5-10 min** | **600-1200 words** |
+
+---
+
+## DELIVERY NOTES
+
+Include brief notes for the presenter on:
+- Key moments for emotional emphasis
+- Where to pause for effect
+- Suggested gestures or visual aids
+- Tips for natural delivery
+
+""" + IMPORTANT_INSTRUCTIONS
+sale_video_script_prompt_embedding = """
+Help me create a complete sales video script for my course, featuring me personally presenting the offer, that is natural, builds trust, and effectively convinces people to buy.
+"""
+
+
+webinar_title_content_prompt = """
+Help me create a catchy title for my sales webinar that will promote my course/program, and prepare 10 ideas for the content portion of the webinar.
+
+==============================
+INFORMATION ABOUT MY COURSE/PRODUCT
+==============================
+- Course/Program Name: {course_name}
+- Main course topics: {main_topics}
+- Main promise/outcome of the course: {main_promise}
+- Course price: {course_price}
+
+==============================
+INFORMATION ABOUT MY CUSTOMERS
+==============================
+- My target group: {target_group}
+- Main problems/challenges of my target group: {main_problems}
+- Main desires/aspirations: {main_desires}
+- Level of awareness of the problem: {awareness_level}
+
+==============================
+GUIDELINES FOR SUBSTANTIVE POINTS FOR THE WEBINAR
+==============================
+The substantive content should include the following knowledge that will support sales and prepare participants for the offer:
+
+1. **Overcoming Limiting Beliefs (Mindset)**
+   Breaking down internal barriers and negative beliefs of recipients that prevent them from making a purchase:
+   {limiting_beliefs}
+
+2. **Global, Social and Economic Opportunities**
+   Showing why this topic is particularly important now and there will be no better time to take action:
+   {global_opportunities}
+
+3. **Systems/Technologies That Solve the Problem (the "How" element)**
+   Showing a specific solution from my system/method:
+   {systems_technologies}
+
+==============================
+TITLE PREFERENCES
+==============================
+- Preferred title type: {title_type}
+  (Options: with a number e.g. "5 steps to...", with a promise of an outcome e.g. "How to achieve X without Y", with a question e.g. "Does your X suffer from a lack of Y?", with provocation e.g. "Why most X will never achieve Y", or other)
+- Keywords that should be included in the title: {keywords}
+- Tone/Style: {tone}
+
+==============================
+EMBEDDED DATA (Knowledge Base)
+==============================
+{embedded_data}
+
+==============================
+OUTPUT INSTRUCTIONS
+==============================
+
+## PART 1: WEBINAR TITLES
+
+Based on the information above, propose **10 webinar titles** that are distinct from each other. Use different approaches and ways of presenting the benefits of participating. Include keywords related to the topics covered in the webinar in the title.
+
+For each title, provide:
+- **Title** (attention-grabbing and relevant)
+- **Type** (number, promise, question, provocation, etc.)
+- **Why it works** (1 sentence explaining its appeal)
+
+---
+
+## PART 2: WEBINAR CONTENT IDEAS
+
+Prepare **10 ideas for the content portion** of the webinar. Each element should allow for a 10-15-minute presentation. You will choose 3 of these for the final webinar.
+
+For each content idea, provide:
+
+### Content Idea [Number]
+- **Title/Topic**: [Catchy name for this segment]
+- **Category**: [Mindset/Opportunities/Systems & Solutions]
+- **Duration**: 10-15 minutes
+- **Key Points to Cover**:
+  1. [Point 1]
+  2. [Point 2]
+  3. [Point 3]
+- **Connection to Offer**: [How this segment naturally leads to or supports your course/program]
+- **Emotional Hook**: [What emotion or realization you want to trigger]
+
+---
+
+## PART 3: RECOMMENDED WEBINAR STRUCTURE
+
+Based on the content ideas above, suggest a recommended combination of 3 content segments that would create the most compelling webinar flow:
+
+1. **Opening Segment** (Mindset/Belief shifting) - Which content idea and why
+2. **Middle Segment** (Opportunity/Urgency) - Which content idea and why
+3. **Closing Segment** (Solution/System reveal) - Which content idea and why
+
+Explain why this combination creates the optimal flow for conversion.
+
+---
+
+## PART 4: BONUS ELEMENTS
+
+Suggest additional webinar elements:
+- **3 Interactive Elements** (polls, Q&A prompts, exercises)
+- **2-3 Transition Phrases** (to smoothly move from content to offer)
+- **1 Powerful Closing Statement** (to end before the pitch)
+
+""" + IMPORTANT_INSTRUCTIONS
+webinar_title_content_prompt_embedding = """
+Help me create a catchy title for my sales webinar that will promote my course/program, and prepare content ideas for the webinar that will attract ideal prospects, overcome limiting beliefs, show opportunities, and present solutions.
 """
