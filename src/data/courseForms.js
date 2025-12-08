@@ -189,6 +189,137 @@ export const courseForms = {
     { name: "expertise", label: "Ekspertyza", type: "text" },
     { name: "tone", label: "Ton", type: "text" },
     { name: "sales_style", label: "Styl sprzedaży", type: "text" },
-  ]
+  ],
+  
+"Sales page and lead magnet structure": [
+  { label: "Target Group:", name: "target_group", type: "text" },
+  { label: "Product Name:", name: "product_name", type: "text" },
+  { label: "Transformation:", name: "transformation", type: "text" },
+  { label: "USP:", name: "usp", type: "text" },
+  { label: "Brand Value Proposition:", name: "brand_value_proposition", type: "text" },
+  { label: "Speech Style:", name: "speech_style", type: "text" },
+
+  { label: "Core Product Promise:", name: "core_product_promise", type: "text" },
+  { label: "Product Price:", name: "product_price", type: "text" },
+  { label: "Main Benefits:", name: "main_benefits", type: "text" },
+  { label: "Key Features:", name: "key_features", type: "text" },
+  { label: "Best Testimonials:", name: "best_testimonials", type: "text" },
+  { label: "Warranty:", name: "warranty", type: "text" },
+  { label: "Urgency Elements:", name: "urgency_elements", type: "text" },
+
+  { label: "Communication Examples:", name: "communication_examples", type: "text" }
+]
+,
+
+
+  "How to create bonuses": [
+  { label: "Course Name:", name: "course_name", type: "text" },
+  { label: "Main Topic:", name: "main_topic", type: "text" },
+  { label: "Target Group:", name: "target_group", type: "text" },
+  { label: "Starting Point:", name: "starting_point", type: "text" },
+  { label: "Main Objective:", name: "main_objective", type: "text" },
+  { label: "Main Challenges:", name: "main_challenges", type: "text" },
+  { label: "Main Modules:", name: "main_modules", type: "text" },
+  { label: "Key Skills:", name: "key_skills", type: "text" },
+  { label: "Related Topics:", name: "related_topics", type: "text" },
+  { label: "Next Steps:", name: "next_steps", type: "text" },
+  { label: "Additional Skills:", name: "additional_skills", type: "text" },
+  { label: "Other Problems:", name: "other_problems", type: "text" },
+  { label: "Preferred Formats:", name: "preferred_formats", type: "text" },
+],
+"Elements of a webinar campaign": [
+  { label: "Target Group:", name: "target_group", type: "text" },
+  { label: "Product Name:", name: "product_name", type: "text" },
+  { label: "Transformation:", name: "transformation", type: "text" },
+  { label: "USP:", name: "usp", type: "text" },
+  { label: "Brand Value Proposition:", name: "brand_value_proposition", type: "text" },
+  { label: "Speech Style:", name: "speech_style", type: "text" },
+
+  { label: "Core Product Promise:", name: "core_product_promise", type: "text" },
+  { label: "Product Price:", name: "product_price", type: "text" },
+  { label: "Main Benefits:", name: "main_benefits", type: "text" },
+  { label: "Key Features:", name: "key_features", type: "text" },
+  { label: "Best Testimonials:", name: "best_testimonials", type: "text" },
+
+  { label: "Warranty:", name: "warranty", type: "text" },
+  { label: "Urgency Elements:", name: "urgency_elements", type: "text" },
+
+  { label: "Communication Examples:", name: "communication_examples", type: "text" },
+
+  { label: "Email Type:", name: "email_type", type: "text" }
+],
+"Sales webinar – content": [
+  { label: "Course Name:", name: "course_name", type: "text" },
+  { label: "Main Topics:", name: "main_topics", type: "text" },
+  { label: "Main Promise:", name: "main_promise", type: "text" },
+  { label: "Course Price:", name: "course_price", type: "text" },
+
+  { label: "Target Group:", name: "target_group", type: "text" },
+  { label: "Main Problems:", name: "main_problems", type: "text" },
+  { label: "Main Desires:", name: "main_desires", type: "text" },
+  { label: "Awareness Level:", name: "awareness_level", type: "text" },
+
+  { label: "Limiting Beliefs:", name: "limiting_beliefs", type: "text" },
+  { label: "Global Opportunities:", name: "global_opportunities", type: "text" },
+  { label: "Systems & Technologies:", name: "systems_technologies", type: "text" },
+
+  { label: "Title Type:", name: "title_type", type: "text" },
+  { label: "Keywords:", name: "keywords", type: "text" },
+  { label: "Tone:", name: "tone", type: "text" }
+],
+"Sales video – diagram": [
+  { label: "Course Name:", name: "course_name", type: "text" },
+  { label: "Main Topic:", name: "main_topic", type: "text" },
+  { label: "Target Group:", name: "target_group", type: "text" },
+  { label: "Main Problem:", name: "main_problem", type: "text" },
+  { label: "Main Promise:", name: "main_promise", type: "text" },
+  { label: "Course Price:", name: "course_price", type: "text" },
+  { label: "Course Duration:", name: "course_duration", type: "text" },
+  { label: "Course Format:", name: "course_format", type: "text" },
+
+  { label: "Host Name:", name: "host_name", type: "text" },
+  { label: "Industry Experience:", name: "industry_experience", type: "text" },
+  { label: "Key Competencies:", name: "key_competencies", type: "text" },
+  { label: "Breakthrough Story:", name: "breakthrough_story", type: "text" },
+  { label: "Unique Methodology:", name: "unique_methodology", type: "text" },
+
+  { label: "Number of Clients:", name: "clients_number", type: "text" },
+  { label: "Customer Results:", name: "customer_results", type: "text" },
+  { label: "Best Testimonials:", name: "best_testimonials", type: "text" },
+  { label: "Case Study:", name: "case_study", type: "text" },
+  { label: "Awards & Honors:", name: "awards_honors", type: "text" },
+
+  { label: "Main Modules:", name: "main_modules", type: "text" },
+  { label: "Valuable Elements:", name: "valuable_elements", type: "text" },
+  { label: "Tools & Materials:", name: "tools_materials", type: "text" },
+  { label: "Support Description:", name: "support_description", type: "text" },
+
+  { label: "Bonuses List:", name: "bonuses_list", type: "text" },
+  { label: "Bonuses Value:", name: "bonuses_value", type: "text" },
+  { label: "Highlight Bonus:", name: "highlight_bonus", type: "text" },
+
+  { label: "Time Limit:", name: "time_limit", type: "text" },
+  { label: "Quantity Limit:", name: "quantity_limit", type: "text" },
+  { label: "Limit Justification:", name: "limit_justification", type: "text" },
+  { label: "Delay Consequences:", name: "delay_consequences", type: "text" },
+
+  { label: "Alternative Solutions Price:", name: "alternative_solutions_price", type: "text" },
+  { label: "Cost of Not Solving:", name: "cost_of_not_solving", type: "text" },
+  { label: "Unique Advantages:", name: "unique_advantages", type: "text" },
+
+  { label: "Warranty Type:", name: "warranty_type", type: "text" },
+  { label: "Warranty Terms:", name: "warranty_terms", type: "text" },
+  { label: "Additional Assurances:", name: "additional_assurances", type: "text" },
+
+  { label: "Recording Tone:", name: "recording_tone", type: "text" },
+  { label: "Communication Style:", name: "communication_style", type: "text" },
+  { label: "Main Emotions:", name: "main_emotions", type: "text" },
+
+  { label: "Sample Transcripts:", name: "sample_transcripts", type: "text" }
+]
+
+
+
+
   
 }; 

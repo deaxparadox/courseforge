@@ -23,6 +23,11 @@ import MarketingFunnelModal from './module_4/MarketingFunnelModal';
 import PremiumOffer from './module_5/PremiumOffer';
 import FactualFilms from './module_4/FactualFilms';
 import { ExpertActionsArticlesModal } from './module_3/ExpertActionsArticlesModal';
+import { SalesModal } from './module_6/SalesModal';
+import {BonusListModal} from './module_6/BonusListModal'
+import { SalesEmailsModal } from './module_6/SalesEmailsModal';
+import { WebinarTitleContentModal } from './module_6/WebinarTitleContentModal';
+import { SaleVideoScriptModal } from './module_6/SaleVideoScriptModal';
 
 const DashboardLayout = () => {
   // const location = useLocation();
@@ -142,7 +147,14 @@ function closeModal() {
             <AboutYouLandingPageModal onClose={closeModal} />
           ) : selectedTitle === 'Mini offer' ? (
             <MiniOfferModal onClose={closeModal} />
-          ) 
+          ) :selectedTitle === 'Sales page and lead magnet structure' ? (
+            <SalesModal onClose={closeModal} />):selectedTitle === 'How to create bonuses' ? (
+            <BonusListModal onClose={closeModal} />):selectedTitle === 'Elements of a webinar campaign' ? (
+            <SalesEmailsModal onClose={closeModal} />)
+            :selectedTitle === 'Sales video – diagram' ? (
+            <SaleVideoScriptModal onClose={closeModal} />)
+            :selectedTitle === 'Sales webinar – content' ? (
+            <WebinarTitleContentModal onClose={closeModal} />)
            : selectedTitle==='A series of factual films'?
        (    <FactualFilms onClose={closeModal}></FactualFilms>)
           : (
