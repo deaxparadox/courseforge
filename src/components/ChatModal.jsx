@@ -51,7 +51,8 @@ function ChatModal({
       const data = await response.json();
       console.log(data);
       if (response?.status === 201) {
-        setMessage({ sucess: data.message });
+        setMessage({ sucess:
+         "Odpowiedź skopiowana" });
         localStorage.removeItem(`response_${title}`);
         setApiResponse(null);
       } else {
@@ -111,7 +112,7 @@ function ChatModal({
              onClick={handleCopy} 
             className="cursor-pointer text-xs p-2 rounded-lg bg-white text-red-500 shadow-2xl font-bold"
           >
-            Kopia
+            Skopiuj
           </button>
           <button
             onClick={() => setShowResetConfirm(true)}
@@ -196,7 +197,7 @@ function ChatModal({
       </div>
       {showResetConfirm && (
         <div className="absolute inset-0 bg-black/20 flex rounded-xl justify-center items-center z-50">
-          <div className="bg-white flex flex-col gap-3 rounded-lg shadow-xl p-6 w-96 max-w-[80%]">
+          <div className="bg-white flex flex-col gap-3 rounded-lg shadow-xl p-6 w-96 max-w-[80%] text-center">
             {message?.sucess ? (
               <p className="text-sm text-green-500 py-3">{message?.sucess}</p>
             ) : resetLoading ? (

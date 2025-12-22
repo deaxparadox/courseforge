@@ -6,7 +6,7 @@ import ChatModal from '../ChatModal';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const MiniOfferModal = ({ onClose }) => {
-  const formConfig = courseForms['Premium Offer'] || [];
+  const formConfig = courseForms['Mini offer'] || [];
   const [formData, setFormData] = useState({});
   const [apiResponse, setApiResponse] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -33,9 +33,9 @@ export const MiniOfferModal = ({ onClose }) => {
     e.preventDefault();
     setLoading(true);
     setApiResponse(null);
+    const email = localStorage.getItem('customerEmail');
     // Use the API_BASE_URL variable for the endpoint
     const url = `${API_BASE_URL}/module5/mini-offer`;
-    const email = localStorage.getItem('customerEmail');
     const payload = {
       mini_offer_type: formData.mini_offer_type || "",
       mini_offer_title: formData.mini_offer_title || "",
@@ -88,7 +88,7 @@ export const MiniOfferModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Preminum offer" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Oferta premium" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

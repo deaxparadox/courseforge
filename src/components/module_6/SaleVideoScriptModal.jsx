@@ -125,7 +125,7 @@ export const SaleVideoScriptModal = ({ onClose }) => {
 
     return (
         <>
-            <ChatModal title="Sales video – diagram" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+            <ChatModal title="Skrypt wideo sprzedażowego" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
         </>
     );
 

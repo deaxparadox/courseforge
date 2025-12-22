@@ -6,7 +6,7 @@ import ChatModal from '../ChatModal';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 
-export const SalesEmailsModal = ({ onClose }) => {
+export const  SalesEmailsModal = ({ onClose }) => {
     const formConfig = courseForms['Elements of a webinar campaign'] || [];
     const [formData, setFormData] = useState({});
     const [apiResponse, setApiResponse] = useState(null);
