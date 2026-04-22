@@ -78,7 +78,7 @@ export const ProductLadderModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Product Ladder" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Product Ladder" displayTitle="Drabina produktów" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

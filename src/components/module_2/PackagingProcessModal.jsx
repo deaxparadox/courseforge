@@ -78,7 +78,7 @@ export const PackagingProcessModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Packaging in the process" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Packaging in the process" displayTitle="Opakowanie w proces" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

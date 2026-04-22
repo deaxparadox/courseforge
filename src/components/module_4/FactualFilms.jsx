@@ -93,7 +93,7 @@ export const FactualFilms = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Factual Films" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Factual Films" displayTitle="Seria filmów merytorycznych" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   )
 }

@@ -84,7 +84,7 @@ export const SubscriptionProductModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="How to create a structure for a subscription website" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="How to create a structure for a subscription website" displayTitle="Jak stworzyć strukturę pod stronę abonamentową" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

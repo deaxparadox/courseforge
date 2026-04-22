@@ -71,7 +71,7 @@ export const ExpertActionsArticlesModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="3 expert actions" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="3 expert actions" displayTitle="3 działania eksperta" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

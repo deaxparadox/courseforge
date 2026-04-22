@@ -103,7 +103,7 @@ export const AboutYouLandingPageModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Marketing Funnel" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Marketing Funnel" displayTitle="Tekst O TOBIE na stronie docelowej" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
 
   );

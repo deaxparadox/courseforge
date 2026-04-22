@@ -74,7 +74,7 @@ export const ExpertAvatarLifeStoryModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Expert Avatar" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Expert Avatar" displayTitle="Awatar eksperta" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

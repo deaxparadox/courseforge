@@ -81,7 +81,7 @@ export const LiveProductIdeasModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Types of live online product" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse}/>
+      <ChatModal title="Types of live online product" displayTitle="Rodzaje produktów internetowych na żywo" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} responseRef={responseRef} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse}/>
     </>
   );
 };

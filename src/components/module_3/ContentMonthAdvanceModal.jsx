@@ -81,7 +81,7 @@ export const ContentMonthAdvanceModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Creating content a month in advance" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Creating content a month in advance" displayTitle="Tworzenie kontentu na miesiąc wprzód" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };

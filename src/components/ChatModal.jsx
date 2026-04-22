@@ -5,6 +5,7 @@ import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 
 function ChatModal({
   title,
+  displayTitle,
   onClose,
   formRef,
   handleSubmit,
@@ -105,7 +106,7 @@ function ChatModal({
         >
       <Toaster position="top-right" />
       <div className="flex items-center w-full  px-4 py-3 border-b border-gray-100 bg-[#5035f6] rounded-t-xl">
-        <h2 className="text-[15px] font-bold text-white w-[70%]">{title}</h2>
+        <h2 className="text-[15px] font-bold text-white w-[70%]">{displayTitle ?? title}</h2>
 
         <div className="w-[30%] flex items-center justify-end">
           <button

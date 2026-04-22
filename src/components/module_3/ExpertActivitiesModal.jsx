@@ -79,7 +79,7 @@ export const ExpertActivitiesModal = ({ onClose }) => {
 
   return (
     <>
-      <ChatModal title="Expert Activities - Articles, Offline Appearances, Interviews" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
+      <ChatModal title="Expert Activities - Articles, Offline Appearances, Interviews" displayTitle="3 działania eksperta - artykuły, pojawienia się offline, wywiady" onClose={onClose} formRef={formRef} handleSubmit={handleSubmit} formConfig={formConfig} formData={formData} handleChange={handleChange} loading={loading} apiResponse={apiResponse} handleRegenerate={handleRegenerate} setApiResponse={setApiResponse} />
     </>
   );
 };
